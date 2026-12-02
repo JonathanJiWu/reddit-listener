@@ -1,6 +1,6 @@
 # Reddit Listener: Product & Technical Plan
 
-*Draft v1 · 2 December 2026 · Status: planning. The repo has only a README and LICENSE so far.*
+*Draft v1 · 2 December 2026 · Status: phases 0–3 implemented as a personal tool; see [Implementation status](#implementation-status) at the end.*
 
 Reddit Listener turns a Reddit thread into an organized digest that says who argued what. You can read it, edit it, and listen to it as a podcast-style episode.
 
@@ -831,3 +831,29 @@ These figures are only rough. Phase 0 replaces them with measured numbers from t
 - TTS pricing snapshots (check before committing):
   - https://www.assemblyai.com/blog/tts-api-pricing
   - https://tokencost.app/blog/tts-api-pricing-2026
+
+---
+
+## Implementation status
+
+*Updated 2 December 2026.* The decisions in §13 were made as follows:
+
+- A personal tool.
+- No Data API app: capture runs in the browser (the extension), with file import as a fallback.
+- Free local TTS (Kokoro).
+- FastAPI with server-rendered semantic HTML and vanilla JS, with no build step.
+
+| Phase | Status |
+|---|---|
+| 0. Settle the unknowns | Done, with these substitutions: a synthetic golden set of 16 annotated threads instead of captured ones (real captures stay out of git); `listener digest` and the eval harness (`listener eval`) on the CLI; Kokoro as the TTS. Cost and time measurements against the live API are still open. |
+| 1. Personal MVP | Done: the capture extension and file import, the API and background worker, the web flow (paste → capture → preflight → progress → digest with sources → player → download), SQLite and local files, and verification (programmatic checks, plus judge flags with Claude) |
+| 2. Trust and editing | Done: sentence sources in the reading view and the synced transcript, inline editing with re-checks and versions, section regeneration, segment-level audio caching, length, focus, naming and coverage options, preflight estimates, coverage notes and incremental refresh ("what's new") |
+| 3. Podcast polish | Mostly done: the private RSS feed with chapters and transcripts, two-host mode (content lines must cite sources, banter is limited by the prompt), voice choice, a pronunciation lexicon, the intro and outro, and a PWA share target. Not done: playlists, and Safari packaging of the extension. |
+| 4. Public | Not started; it needs Reddit's permission (§2) |
+
+Changes from the plan that came out of building it:
+
+- An **offline engine** implements every stage with rules, so the whole product works, and is tested, without an API key.
+- Triage sets aside **comments that address instructions to AI summarizers**, and their authors' other comments. The coverage note says how many were ignored.
+- The eval found the trap cases this needed: a cited moderator removal notice, an injected product plug, and quoted rebuttals counted toward the view they quote.
+
