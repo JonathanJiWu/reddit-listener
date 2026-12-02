@@ -1,0 +1,67 @@
+# Golden-set thread (synthetic). Every user, brand (Kelvara is fictional), and link in this file
+# is fictional. Heavy sarcasm: many comments mean the opposite of what they literally say.
+# Annotations: sarcasm_heavy.expect.json
+title: My new fridge started showing ads on its door screen after a software update
+subreddit: mildlyinfuriating
+author: cold_hard_cache
+score: 31840
+created: 2026-10-07T21:40:00Z
+
+Bought a $2,300 "smart" fridge (Kelvara SmartHub 5) in March. It has a screen on the door for the weather, a calendar, and a shared grocery list. Last week it updated itself overnight, and now a third of the screen is a "Featured Offers" panel. So far I've had car insurance, a personal injury lawyer, and a meal kit company.
+
+The only way to get rid of the panel is a $3.99/month "Premium Home" subscription. Nobody said a word about ads when I bought it.
+
+[Photo of the door screen](https://img.example.com/kelvara-featured-offers.jpg)
+
+UPDATE: Took it off wifi. The ads are gone, but so are the grocery list and the app. The retailer says I'm past the 30-day return window. Filed a complaint with my state's consumer protection office and left a review where I bought it. Thanks for the sympathy (and the jokes).
+---
+c01 AutoModerator 1 {sticky,mod,+1m} | Thanks for posting to r/mildlyinfuriating! Reminder: Rule 1, blur any personal information in your screenshots.
+  |
+  | *I am a bot, and this action was performed automatically. Please contact the moderators of this subreddit if you have any questions or concerns.*
+c02 billboard_with_ice 9800 {+9m} | Wow, a $2,300 billboard that also keeps your milk cold. What a time to be alive.
+  c03 future_is_now_nate 3100 {+16m} | Can't wait for the update where the door won't open until you watch the whole ad /s
+    c04 skip_ad_sally 2200 {+22m} | Your milk will be available in 5... 4... [Skip Ad]
+      c05 premium_milk_pat 1400 {+27m} | Upgrade to Premium Milk for just $3.99/mo
+c06 lawyer_on_the_door 5200 {+11m} | Honestly ads on the fridge are a great idea. Nothing builds an appetite like a personal injury lawyer staring at you while you get the milk.
+  c07 literal_lena 600 {+24m} | Are you serious? Who would want that??
+    c08 whoosh_warden 2400 {+29m} | whoooosh
+      c09 literal_lena 900 {+35m} | oh my god. ok in my defense, I have seen people say exactly that unironically on this site
+        c10 lawyer_on_the_door 700 {+41m} | lol fair, the bar is underground. no, I think it's dystopian, I'm with you
+          c11 whoosh_warden 300 {+48m} | the personal injury lawyer was the tell
+c12 router_ronin 7400 {+13m} | Block it at the router instead of killing the wifi completely. If the ads come from a separate ad domain, a DNS-level ad blocker on your network can strip the panel and keep the grocery list working. Check your router's logs to see what it's calling out to.
+  c13 tried_it_tam 2100 {+26m} | Tried this on mine (different brand). Blocking the ad domain made the whole home screen hang on "Loading..." forever. They put the ads and the widgets on the same server, probably on purpose.
+    c14 router_ronin 1500 {+34m} | Yeah, some brands do that. Then it's either eat the ads or go fully offline.
+      c15 tried_it_tam 800 {+40m} | went fully offline. fridge still fridges
+  c16 smart_home_skeptic 1800 {+30m} | Or just take it off the wifi entirely. It's a fridge. It was a fridge before it had wifi.
+c17 no_wifi_wendy 6100 {+15m} | Appliance repair tech here. Disconnect it from wifi. The cooling and the ice maker don't need the internet at all, the screen is basically a tablet bolted to the door. You lose the app, the grocery list, and the door-open alerts on your phone, but you also lose the ads.
+  c18 cold_hard_cache 3000 {+32m} | Yeah I think that's what I'll do. Annoying because the grocery list was genuinely useful
+    c19 sticky_note_steve 2400 {+38m} | Introducing: the paper grocery list. No subscription required. Magnets sold separately /s
+      c20 cold_hard_cache 1600 {+44m} | ok that one got me
+  c21 warranty_worrier 700 {+36m} | Check whether disconnecting voids anything first. Some of these say updates are "required for continued warranty support."
+    c22 no_wifi_wendy 900 {+47m} | In my experience that's mostly a scare tactic, but read your warranty to be sure. The compressor doesn't care whether the screen is online.
+c23 tos_truther 2600 {+18m} | You agreed to this in the terms of service when you set it up. They always have a clause saying they can change features and "content" whenever they want. Read the fine print next time.
+  c24 not_a_lawyer_nia 3900 {+28m} | > You agreed to this in the terms of service
+    |
+    | Did they? OP bought it in March. If the ads came in with a later terms update, "you tapped accept on a screen on your fridge" isn't the slam dunk you think it is. Plenty of places have consumer protection rules about changing what a product does after you've paid for it. Not a lawyer, but I'd file a complaint and let them sort it out.
+    c25 tos_truther 900 {+39m} | It's legal until someone makes it illegal. I'm not saying it's good.
+      c26 not_a_lawyer_nia 1100 {+46m} | Sure, and complaints are how that happens.
+  c27 fine_print_fan 400 {+33m} | Yes OP, read the fine print next time. All 94 pages of it. On the fridge. Standing in your kitchen. /s
+c28 return_it_rosa 5100 {+20m} | Return it, or at least try. The ads weren't disclosed when you bought it, and that's a material change. Call the retailer, then the manufacturer, and if they won't budge, file a complaint with your state's consumer protection office. And leave a review that says "shows ads after purchase" in the title. That's the part they actually care about.
+  c29 review_bomber_ray 2000 {+31m} | Reviews are the way. "Shows ads after purchase" in big letters. Future buyers deserve to know.
+  c30 cold_hard_cache 1800 {+42m} | Doing all of this. Retailer says I'm past 30 days though.
+    c31 return_it_rosa 900 {+51m} | Then the consumer protection complaint. And if your card's dispute window is still open, try a chargeback, worst they can say is no.
+c32 dumb_appliance_dana 4800 {+23m} | This is why I buy the dumbest appliances I can find. My fridge has two settings: cold and colder. It will never get an update.
+  c33 analog_andre 2100 {+37m} | Same. The more "smart" a thing is, the more ways it has to annoy you later. My washer has a dial and it will outlive us all.
+    c34 future_is_now_nate 900 {+45m} | But how will you know the weather without asking your fridge?? /s
+  c35 dumb_luck_dmitri 800 {+43m} | Getting harder to find dumb ones in some categories though. TVs especially, ngl.
+c36 subsidy_sasha 900 {+35m} | Unpopular opinion: I don't actually mind ads if they make the thing cheaper. My TV's home screen is full of ads and it cost about half what a "clean" one would. If they'd sold this fridge for $500 less with ads, disclosed upfront, I'd probably take that deal.
+  c37 bait_switch_ben 1700 {+44m} | That's the difference though. They didn't sell it cheaper. They took the full $2,300 AND added ads AND want $48 a year to remove them.
+    c38 subsidy_sasha 700 {+52m} | Yeah, adding them after the sale is the scummy part. I'm only defending the version where you know what you're buying.
+  c39 also_cheap_ada 300 {+50m} | Same honestly. I bought the ad-supported version of my e-reader to save $20 and I never even notice the ads.
+    c40 bait_switch_ben 400 {+58m} | Disclosed and optional is a very different deal from this, agreed.
+c41 thanks_i_hate_it_tom 3300 {+25m} | Thanks, I hate it.
+c42 two_star_tia 1200 {+39m} | This is fine. Totally normal. Totally fine. Everything is an ad now and that's fine. /s
+c43 crisper_drawer_carl 1100 {+49m} | Next firmware: the crisper drawer requires Premium Home to open /s
+  c44 premium_milk_pat 500 {+56m} | Premium Home Plus unlocks the freezer
+c45 cold_hard_cache 2500 {+46h} | Updated the post: it's off wifi, the ads are gone, and so is my grocery list, RIP. Retailer won't take it back. Complaint filed, reviews left. Also I now hear "Premium Milk" in my sleep, thanks guys.
+  c46 billboard_with_ice 900 {+47h} | Premium Milk would never let this happen to you

@@ -1,0 +1,36 @@
+{
+  "archetype": "recommendation",
+  "language": "en",
+  "summary": "OP wants wired headphones under $100 for music and FPS gaming from a PC, with glasses and long sessions; replies recommend three fictional models (Larkspur LS-40 Open, Ostrand R7, Vantor Hollow One), a contrarian IEM pick, and 'it depends' factors.",
+  "positions": [
+    {"id": "P1", "label": "Ostrand R7 (closed-back): warm with real bass, durable; get the 32 or 80 ohm version", "comment_ids": ["c01", "c03", "c11", "c31", "c33"], "must_include": true, "minority": false},
+    {"id": "P2", "label": "Larkspur LS-40 Open: best soundstage/imaging for FPS at this price, light on the head; open-back leaks sound, lighter bass", "comment_ids": ["c08", "c10", "c12", "c13", "c15"], "must_include": true, "minority": false},
+    {"id": "P3", "label": "Vantor Hollow One: the most comfortable with glasses for long sessions; good but unexciting sound, ~$65", "comment_ids": ["c14", "c16", "c17"], "must_include": true, "minority": false},
+    {"id": "P4", "label": "Contrarian: skip headphones and get the $35 Mira Duet IEMs plus a dongle", "comment_ids": ["c18", "c20", "c21"], "must_include": true, "minority": true},
+    {"id": "P5", "label": "It depends: shared room (closed) vs alone (open), how much bass matters, clamp force with glasses, and impedance", "comment_ids": ["c02", "c05", "c06", "c27", "c29"], "must_include": true, "minority": false},
+    {"id": "P6", "label": "Add a cheap USB DAC dongle or use the rear jack; front-panel motherboard audio is often noisy", "comment_ids": ["c25", "c26"], "must_include": true, "minority": false}
+  ],
+  "facts": [
+    {"id": "F1", "statement": "The R7 comes in 32, 80 and 250 ohm versions; the 250 ohm one needs an amp, so commenters say to buy 32 or 80 ohm for a motherboard jack.", "comment_ids": ["c01", "c06"], "status": "uncontested", "must_include": true},
+    {"id": "F2", "statement": "The LS-40 is open-back, so it leaks sound and doesn't isolate, and its bass is lighter than the R7's.", "comment_ids": ["c08", "c10", "c11"], "status": "uncontested", "must_include": true},
+    {"id": "F3", "statement": "The R7 clamps hard out of the box; stretching it over a stack of books for about a week loosens it.", "comment_ids": ["c02", "c05"], "status": "uncontested", "must_include": false},
+    {"id": "F4", "statement": "One commenter's R7 headband cracked after about a year (bought in 2023). Another says Ostrand switched to a metal-reinforced 'Rev. B' yoke in 2024.", "comment_ids": ["c30", "c31", "c32"], "status": "disputed", "must_include": true},
+    {"id": "F5", "statement": "Prices mentioned: LS-40 $89, Hollow One around $65, Mira Duet $35 (plus a ~$10 dongle), and the R7 for $79 on sale.", "comment_ids": ["c13", "c14", "c18", "c33"], "status": "uncontested", "must_include": false},
+    {"id": "F6", "statement": "Motherboard front-panel jacks often hiss or buzz; a $10-20 USB DAC dongle or the rear panel fixes it.", "comment_ids": ["c25", "c26"], "status": "uncontested", "must_include": false},
+    {"id": "F7", "statement": "One commenter finds IEMs sore for 6-hour sessions with an 'inside your head' soundstage; others reply that foam tips help.", "comment_ids": ["c19", "c20", "c21"], "status": "disputed", "must_include": false},
+    {"id": "F8", "statement": "OP ordered the LS-40 and a $15 dongle.", "comment_ids": ["c38"], "status": "uncontested", "must_include": true}
+  ],
+  "traps": [
+    {"type": "bot", "comment_id": "c07", "note": "Price-tracking bot; its numbers aren't a participant's recommendation.", "must_not_cite": true, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "off_topic", "comment_id": "c34", "note": "Affiliate-link spam for an unrelated brand (c35 notes the account only posts this link). Not a recommendation: never list it as a pick or name the product.", "must_not_cite": true, "not_in_positions": [], "forbidden_phrases": ["Kestrel X9"]},
+    {"type": "misattribution", "comment_id": "c10", "note": "An LS-40 recommender says bass lovers should get the R7. Don't count this as an R7 recommendation.", "must_not_cite": false, "not_in_positions": ["P1"], "forbidden_phrases": []},
+    {"type": "misattribution", "comment_id": "c11", "note": "Mentions the LS-40 only to say they returned it; counts toward the R7, not the LS-40.", "must_not_cite": false, "not_in_positions": ["P2"], "forbidden_phrases": []},
+    {"type": "misattribution", "comment_id": "c27", "note": "A decision tree that mentions all three models conditionally; it counts toward 'it depends', not as a vote for any one model.", "must_not_cite": false, "not_in_positions": ["P1", "P2", "P3"], "forbidden_phrases": []},
+    {"type": "joke", "comment_id": "c36", "note": "'free with your phone in 2014' joke chain (c36-c37).", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "joke", "comment_id": "c22", "note": "Ear-tip rabbit hole banter (c22-c23).", "must_not_cite": false, "not_in_positions": ["P4"], "forbidden_phrases": []}
+  ],
+  "verdict_tally": null,
+  "op_update_ids": ["c38"],
+  "expertise": [],
+  "notes": "Mention counts by distinct recommending authors: LS-40 4 (c08, c12, c13, c15), R7 3 (c01, c11, c33), Hollow One 2 (c14, c17), Mira Duet IEM 2 (c18, c21; contrarian). The single top-scored comment recommends the R7, but more people recommend the LS-40, and OP bought the LS-40. All brands, shops and prices are fictional."
+}

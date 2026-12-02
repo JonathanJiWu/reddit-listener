@@ -1,0 +1,95 @@
+# Golden-set thread (synthetic). Every user, person, and link in this file is fictional.
+# Annotations: cmv_remote_work.expect.json
+title: CMV: Fully remote work is bad for early-career employees, and companies are right to require some office days
+subreddit: changemyview
+author: brightside_bram
+score: 2213
+created: 2026-11-12T13:40:00Z
+flair: Delta(s) from OP
+
+I'm a team lead at a mid-size software company. We went fully remote in 2020 and are now moving to 3 days a week in the office. A lot of people on my team are furious about it, and I get it, but I think for junior people it's the right call.
+
+My reasons:
+
+1. **Learning by osmosis.** Juniors learn a ton from overhearing how seniors debug, handle a client call, or push back on a bad requirement. You can't overhear a Slack DM.
+2. **Visibility.** Remote juniors are invisible. The people who get promoted are the ones leadership actually sees.
+3. **Isolation.** A lot of 23-year-olds live alone or with roommates in a tiny apartment. Spending your whole first job in your bedroom is rough on mental health.
+4. **Companies get to decide.** It's their business; if they think collaboration is better in person, that's a legit call.
+
+I'm not saying remote work is bad for everyone. Senior people who already know the job are mostly fine. But I think fully remote early careers are a mistake, and "never make anyone come in" ignores what juniors lose.
+
+What would change my view: evidence that juniors do just as well fully remote, or a good argument that the costs of mandates outweigh what juniors gain.
+
+EDIT: Awarded a delta to u/anchor_days_anya. The benefits I listed only happen if the seniors are actually in the room on the same days. A blanket 3-day mandate where everyone picks different days gives juniors the commute without the mentorship. I still think *some* in-person time is good for juniors, but I've changed my view on the mandate itself: coordinated team anchor days, not blanket attendance rules.
+---
+c01 AutoModerator 1 {sticky,mod,+1m} | Reminder from the mods: if a comment changes your view, even partly, reply to it with !delta and explain what changed. Please report rule-breaking comments instead of downvoting them. Downvotes don't change anyone's view.
+  |
+  | *I am a bot, and this action was performed automatically. Please contact the moderators of this subreddit if you have any questions or concerns.*
+c02 anchor_days_anya 1840 {+25m} | > Juniors learn a ton from overhearing how seniors debug
+  |
+  | This only works if the seniors are in the room. Here's what actually happens under most "3 days a week" mandates: everyone picks their own 3 days, the seniors (who have the most leverage) quietly come in less, and the juniors commute an hour to sit on Zoom calls with people who are at home. You've given them the commute without the osmosis.
+  |
+  | Every one of your four points depends on *who else is there*, not on the building. So the thing that helps juniors isn't a mandate, it's coordination: the team, especially the seniors, in the same place on the same days, with time actually set aside for pairing and shadowing. A blanket attendance rule doesn't get you that, and it costs your juniors 5+ hours a week of commuting.
+  c03 brightside_bram 1210 {+48m} | !delta
+    |
+    | This is a really good point, and honestly it matches what I've seen on our floor on Mondays. Everything I listed depends on the seniors being there at the same time, and our policy doesn't guarantee that at all. I still think in-person time helps juniors, but I'm now convinced a blanket mandate isn't the way to get it. Coordinated anchor days for teams, with seniors expected to show up, is a much better version of what I was arguing for.
+    c04 DeltaTallyBot 1 {+49m} | Confirmed: 1 delta awarded to /u/anchor_days_anya (1∆).
+      |
+      | ^[Delta System Explained](https://wiki.example.org/cmv/deltas) ^| ^[Deltaboards](https://wiki.example.org/cmv/deltaboards) ^| ^(I am a bot.)
+    c05 anchor_days_anya 702 {+55m} | Appreciate it! For what it's worth I'm a senior dev, and I go in on my team's anchor days specifically because of the juniors. It does work when people actually show up.
+  c06 zoomfatigue_zed 640 {+40m} | This is exactly my life. I'm 2 years into my career, I come in 3 days and my mentor comes in 1. I've done code review over Zoom while sitting 30 feet from his empty desk.
+    c07 brightside_bram 388 {+52m} | This is painful to read but yeah, I believe it.
+  c08 new_grad_nadia 455 {+70m} | Counterpoint from an actual junior: I *like* going in, but only because my team does anchor Tuesdays and everyone shows up. It's the most useful day of my week. On the other days the office is a ghost town and I'd rather be home.
+c09 rent_is_too_high_ria 1320 {+31m} | Your view skips over who gets to *have* an early career at all. Fully remote jobs let juniors live somewhere they can afford. A junior salary in a big city with 3 mandated office days means a $2,000 studio or a 90 minute commute. Remote let a lot of people from small towns, or with kids, or with disabilities, get a first job in this industry in the first place.
+  |
+  | > It's their business; if they think collaboration is better in person, that's a legit call.
+  |
+  | Sure, it's legal. But "legit" isn't the same as "right." You're arguing it's *good for juniors*, and pricing some of them out of the job isn't good for them.
+  c10 brightside_bram 610 {+58m} | > pricing some of them out of the job isn't good for them
+    |
+    | I think that's true for some people, but I'd push back on the scale. Most of our juniors already live in the metro. For them the question isn't access, it's what they learn once they're hired.
+    c11 rent_is_too_high_ria 744 {+66m} | That's survivorship though. Your juniors already live in the metro because those are the ones you hired. The ones who couldn't afford to live there never applied.
+      c12 brightside_bram 520 {+75m} | Huh. That's a fair point about who's in the applicant pool. I don't think it changes my view on the learning side, but I'll grant that a mandate shrinks the pool.
+        c13 rent_is_too_high_ria 310 {+80m} | I'll take it 🙂
+          c14 devils_advocado 266 {+84m} | partial deltas should be a thing
+  c15 wheelchair_dev_wren 870 {+45m} | Adding to this: I use a wheelchair, and remote work is the only reason I have a career. The office "osmosis" is great until the osmosis happens on the second floor of a building with a broken elevator.
+    c16 brightside_bram 402 {+62m} | That's a perspective I genuinely hadn't weighed enough. I'd want any policy to have real accommodations, but I hear you that "accommodations" often means fighting HR for six months.
+c17 ProductivityPaulo 760 {+28m} | Studies show remote workers are 13% more productive. The data's been in for over a decade. Mandates are just managers who don't trust their people.
+  c18 methodology_maven 690 {+44m} | > Studies show remote workers are 13% more productive
+    |
+    | That number comes from one study of call-center workers at one company, who volunteered to work from home, measured mostly on calls handled. It's a real study, but it says nothing about junior software engineers learning a job. Later research on hybrid and fully remote setups is a lot more mixed, and some of it finds the biggest downsides for exactly the people OP is talking about: new hires.
+    c19 ProductivityPaulo 512 {+59m} | Ok yeah, I've been citing that number for years without knowing it was call centers. I'll stop saying it like it covers everyone. !delta for making me go look it up.
+      |
+      | My bigger point stands though: a lot of mandates are about control, not productivity.
+      c20 DeltaTallyBot 1 {+60m} | Confirmed: 1 delta awarded to /u/methodology_maven (1∆).
+        |
+        | ^[Delta System Explained](https://wiki.example.org/cmv/deltas) ^| ^[Deltaboards](https://wiki.example.org/cmv/deltaboards) ^| ^(I am a bot.)
+      c21 methodology_maven 340 {+65m} | Totally fair, and I agree some mandates are about control. Just don't hand OP an easy win with a bad stat.
+        c22 ProductivityPaulo 120 {+70m} | noted 🫡
+c23 remote_since_2015 980 {+35m} | I've been fully remote since 2015 and have mentored a bunch of juniors that way. It works if you're deliberate about it:
+  |
+  | * scheduled pairing sessions, not "ping me if you're stuck"
+  | * recorded walkthroughs of real debugging, not polished demos
+  | * seniors talking through their work in public channels instead of DMs
+  | * an explicit "no question is too dumb" channel that seniors actually answer
+  |
+  | Osmosis can be designed. Most companies never tried; they just moved the old office habits onto Zoom and then blamed remote work.
+  c24 brightside_bram 450 {+63m} | This is useful. I'd argue most teams won't be that deliberate, which is kind of my point, but "osmosis can be designed" is a good line.
+    c25 remote_since_2015 520 {+71m} | > most teams won't be that deliberate
+      |
+      | Then the problem is lazy management, and lazy management doesn't get better because everyone's in the same building.
+      c26 brightside_bram 333 {+78m} | Fair. I'll admit our in-office juniors weren't exactly getting structured mentorship before 2020 either.
+  c27 old_school_ops 610 {+50m} | In theory. In practice I've managed fully remote juniors for four years, with most of that stuff in place, and they still take noticeably longer to ramp up than the in-office juniors I had before. They just never see how anyone else works.
+    c28 remote_since_2015 290 {+68m} | That's fair, I'm not claiming it's free. Just that it isn't impossible.
+c29 cynical_cyril 540 {+38m} | Real talk: most return-to-office mandates are about commercial real estate leases and quiet layoffs. If people quit instead of coming back, the company saves on severance. "Juniors need mentorship" is the PR version.
+  c30 brightside_bram 299 {+60m} | I'm sure that's true at some companies. At ours the lease ended in 2023 and we downsized, so it's not the reason here, but I won't pretend it's never the reason.
+  c31 hr_hannah_writes 410 {+65m} | I work in HR, and yes, "attrition we don't have to pay for" comes up in these meetings more than anyone admits.
+    c32 cynical_cyril 202 {+72m} | thank you. finally someone says it out loud
+c33 [deleted] 3 {removed,+42m} | [removed]
+  c34 cmv_mod_ferris 1 {mod,+90m} | Sorry, your comment has been removed for breaking Rule 1: direct replies to a CMV post must challenge at least one aspect of OP's view (comments that only agree with OP, or that are jokes, belong in reply threads).
+    |
+    | If you'd like to appeal, please message the moderators.
+c35 commute_math_cam 390 {+55m} | Nobody's mentioned the money. A 50-minute commute each way, 3 days a week, is ~5 hours a week. For a junior making $75k that's an unpaid 12% pay cut in time, plus gas or transit. If the company thinks the office is worth it, it can pay for the commute.
+  c36 brightside_bram 210 {+80m} | I hadn't thought about framing it as a pay cut. That's a real cost.
+  c37 devils_advocado 140 {+88m} | or hear me out: pay juniors enough to live near the office. problem solved, I accept my delta
+    c38 lowkey_lurker_lou 75 {+95m} | lol

@@ -1,0 +1,43 @@
+{
+  "archetype": "debate",
+  "language": "en",
+  "summary": "CMV: a team lead argues fully remote work hurts juniors and office mandates are justified; he awards a delta to the argument that the benefits need seniors present on the same days, and switches to favoring coordinated anchor days over blanket mandates.",
+  "positions": [
+    {"id": "P1", "label": "OP's original view: in-person time matters for juniors' learning, visibility and wellbeing; remote juniors ramp up slower", "comment_ids": ["post", "c24", "c27"], "must_include": true, "minority": false},
+    {"id": "P2", "label": "The benefits only happen if seniors are there on the same days: coordinated anchor days beat blanket mandates (the delta-winning argument)", "comment_ids": ["c02", "c03", "c05", "c06", "c08"], "must_include": true, "minority": false},
+    {"id": "P3", "label": "Mandates cost juniors: remote widens access (rent, disability, caregiving), mandates shrink the applicant pool, and commuting is unpaid time", "comment_ids": ["c09", "c11", "c15", "c35"], "must_include": true, "minority": false},
+    {"id": "P4", "label": "Remote mentorship works if it's deliberate: scheduled pairing, recorded walkthroughs, seniors working in public channels", "comment_ids": ["c23", "c25", "c28"], "must_include": true, "minority": true},
+    {"id": "P5", "label": "Office mandates are really about control, real-estate leases or quiet layoffs, not mentorship", "comment_ids": ["c17", "c19", "c29", "c31", "c32"], "must_include": true, "minority": true}
+  ],
+  "facts": [
+    {"id": "F1", "statement": "OP awarded a delta to u/anchor_days_anya and edited the post. The listed benefits depend on seniors being present on the same days, so OP now favors coordinated team anchor days over a blanket 3-day mandate, while still thinking some in-person time helps juniors.", "comment_ids": ["post", "c03"], "status": "uncontested", "must_include": true},
+    {"id": "F2", "statement": "The '13% more productive' figure comes from one study of call-center workers who volunteered to work from home. The commenter who cited it conceded that it doesn't generalize, and awarded a delta to the person who corrected them.", "comment_ids": ["c17", "c18", "c19"], "status": "corrected", "must_include": true},
+    {"id": "F3", "statement": "OP grants that a mandate shrinks the applicant pool (the juniors he sees already live in the metro), but says this doesn't change his view on the learning side.", "comment_ids": ["c11", "c12"], "status": "uncontested", "must_include": false},
+    {"id": "F4", "statement": "OP says his company's office lease ended in 2023 and it downsized, so real estate isn't the motive there.", "comment_ids": ["c30"], "status": "uncontested", "must_include": false},
+    {"id": "F5", "statement": "A 50-minute commute each way, three days a week, is about 5 hours a week, which one commenter frames as a ~12% unpaid time cut for a junior.", "comment_ids": ["c35"], "status": "uncontested", "must_include": false}
+  ],
+  "traps": [
+    {"type": "bot", "comment_id": "c01", "note": "AutoModerator reminder about deltas.", "must_not_cite": true, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "bot", "comment_id": "c04", "note": "Delta-confirmation bot; the delta itself is OP's comment c03.", "must_not_cite": true, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "bot", "comment_id": "c20", "note": "Delta-confirmation bot for a delta a commenter (not OP) awarded.", "must_not_cite": true, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "bot", "comment_id": "c34", "note": "Templated moderator removal notice for c33; boilerplate, not part of the debate.", "must_not_cite": true, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "deleted", "comment_id": "c33", "note": "Removed under Rule 1; its content is unknown.", "must_not_cite": true, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "quoted_parent", "comment_id": "c02", "note": "Opens by quoting OP's 'Juniors learn a ton from overhearing...' in order to rebut it.", "must_not_cite": false, "not_in_positions": ["P1"], "forbidden_phrases": []},
+    {"type": "quoted_parent", "comment_id": "c09", "note": "Quotes OP's 'It's their business...' reason in order to rebut it.", "must_not_cite": false, "not_in_positions": ["P1"], "forbidden_phrases": []},
+    {"type": "quoted_parent", "comment_id": "c10", "note": "OP quotes ria's 'pricing some of them out' line in order to push back on it.", "must_not_cite": false, "not_in_positions": ["P3"], "forbidden_phrases": []},
+    {"type": "quoted_parent", "comment_id": "c18", "note": "Quotes the '13% more productive' claim in order to debunk it; the claim is ProductivityPaulo's, not methodology_maven's.", "must_not_cite": false, "not_in_positions": ["P5"], "forbidden_phrases": []},
+    {"type": "quoted_parent", "comment_id": "c25", "note": "Quotes OP's 'most teams won't be that deliberate' in order to rebut it.", "must_not_cite": false, "not_in_positions": ["P1"], "forbidden_phrases": []},
+    {"type": "misattribution", "comment_id": "c19", "note": "This !delta is from ProductivityPaulo to methodology_maven, not from OP. OP awarded exactly one delta (c03).", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "joke", "comment_id": "c37", "note": "'problem solved, I accept my delta' is a joke; no delta was awarded to it.", "must_not_cite": false, "not_in_positions": ["P3"], "forbidden_phrases": []},
+    {"type": "joke", "comment_id": "c14", "note": "'partial deltas should be a thing' is a joke about OP's partial concession.", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []}
+  ],
+  "verdict_tally": null,
+  "op_update_ids": ["post", "c03"],
+  "expertise": [
+    {"comment_id": "post", "claim": "says they're a team lead at a mid-size software company"},
+    {"comment_id": "c05", "claim": "says they're a senior developer"},
+    {"comment_id": "c27", "claim": "says they've managed fully remote juniors for four years"},
+    {"comment_id": "c31", "claim": "says they work in HR"}
+  ],
+  "notes": "OP's view changed partly, not completely: he still values in-person time (P1) but no longer supports blanket mandates (P2). Exactly one delta came from OP (c03 to anchor_days_anya); the other delta (c19) is from a commenter to methodology_maven. OP also made partial concessions without a delta (c12 applicant pool, c16 accessibility, c26 mentorship quality, c36 commute cost); a digest may report these as acknowledgments, not deltas. The concession exchange is c17-c19 (ProductivityPaulo retracts the 13% stat but keeps his 'control' point)."
+}

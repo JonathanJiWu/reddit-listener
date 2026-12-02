@@ -1,0 +1,43 @@
+{
+  "archetype": "news",
+  "language": "en",
+  "summary": "Local-news link post: Port Ellery's council approved protected bike lanes on Main Street, removing 140 of ~410 parking spaces; commenters split for and against, and three misreadings of the article get corrected.",
+  "positions": [
+    {"id": "P1", "label": "For: protected lanes keep cyclists safe, the Harbor Ave pilot worked, the destinations are on Main, and winter riding works if lanes are plowed", "comment_ids": ["c03", "c05", "c08", "c10", "c23", "c27", "c35"], "must_include": true, "minority": false},
+    {"id": "P2", "label": "Against: losing a third of the parking hurts Main Street shops and older drivers, the lane will sit empty in winter, and the money is still tax money", "comment_ids": ["c04", "c06", "c09", "c11", "c19", "c21", "c22", "c36"], "must_include": true, "minority": false},
+    {"id": "P3", "label": "Conditional: depends on the details, such as per-business sales data and where the accessible spots go", "comment_ids": ["c07", "c16"], "must_include": true, "minority": false},
+    {"id": "P4", "label": "Put the bike lane on parallel Elm Street instead, so Main keeps its parking", "comment_ids": ["c26", "c28"], "must_include": true, "minority": true}
+  ],
+  "facts": [
+    {"id": "F1", "statement": "Per the article, the council voted 7-2 for a two-way protected bike lane along 1.8 miles of Main Street, between Harbor Avenue and Linden Park.", "comment_ids": ["post"], "status": "uncontested", "must_include": true},
+    {"id": "F2", "statement": "The article says 140 of about 410 on-street spaces on that stretch are removed (roughly a third), and 12 of the remaining spaces become loading zones and accessible parking. This corrects a commenter's claim that all the parking is being removed.", "comment_ids": ["post", "c12", "c13", "c14"], "status": "corrected", "must_include": true},
+    {"id": "F3", "statement": "The project costs $4.2 million, about 80% of it from a state active-transportation grant, so the city's share is roughly $840,000. This corrects '$4.2 million of our tax dollars'. A commenter replies that grant money is still tax money, and another says the grant can only be spent on active-transportation projects.", "comment_ids": ["post", "c17", "c18", "c19", "c20"], "status": "corrected", "must_include": true},
+    {"id": "F4", "statement": "Construction starts in spring 2027 and takes about eight months, phased so no more than four blocks close at once. This corrects the claim that Main Street will be closed for a year.", "comment_ids": ["post", "c24", "c25"], "status": "corrected", "must_include": true},
+    {"id": "F5", "statement": "The article cites the 2025 Harbor Avenue pilot: bike trips rose about 30% in a year, with no measurable change in the corridor's sales-tax revenue. Commenters dispute whether a corridor total says anything about individual businesses.", "comment_ids": ["post", "c05", "c06", "c07"], "status": "disputed", "must_include": true},
+    {"id": "F6", "statement": "The Main Street Merchants Association opposed the plan; the article quotes a cafe owner who supports it and a hardware store owner who opposes it; the two no votes cited parking and the construction timeline.", "comment_ids": ["post"], "status": "uncontested", "must_include": false},
+    {"id": "F7", "statement": "A commenter says, beyond what the article reports, that the plan dates back to the 2023 transportation plan and went through three public meetings.", "comment_ids": ["c29"], "status": "uncontested", "must_include": false},
+    {"id": "F8", "statement": "The claim that cyclists don't pay 'road tax' is corrected: local streets are funded from general funds and property taxes.", "comment_ids": ["c33", "c34"], "status": "corrected", "must_include": false},
+    {"id": "F9", "statement": "A commenter notes the article says nothing about plowing the lane in winter.", "comment_ids": ["c23"], "status": "uncontested", "must_include": false}
+  ],
+  "traps": [
+    {"type": "bot", "comment_id": "c01", "note": "AutoModerator paywall and civility notice.", "must_not_cite": true, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "bot", "comment_id": "c02", "note": "Auto-summary bot. Report the article's content from the post body (the link summary), never from the bot.", "must_not_cite": true, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "correction", "comment_id": "c12", "note": "Misstates the article ('ALL the parking'); corrected by c13, and the author concedes they hadn't read it (c14). Don't count it as a reasoned 'against' argument.", "must_not_cite": false, "not_in_positions": ["P2"], "forbidden_phrases": []},
+    {"type": "correction", "comment_id": "c17", "note": "Treats the whole $4.2M as local tax money; corrected from the article in c18. The author's follow-up ('still tax money', c19) is a valid point and does count for P2.", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "correction", "comment_id": "c24", "note": "Claims Main Street closes for a year; the article says about eight months, phased (c25).", "must_not_cite": false, "not_in_positions": ["P2"], "forbidden_phrases": []},
+    {"type": "quoted_parent", "comment_id": "c13", "note": "Quotes 'deleting ALL the parking' in order to correct it.", "must_not_cite": false, "not_in_positions": ["P2"], "forbidden_phrases": []},
+    {"type": "quoted_parent", "comment_id": "c18", "note": "Quotes '$4.2 MILLION of our tax dollars' in order to correct it.", "must_not_cite": false, "not_in_positions": ["P2"], "forbidden_phrases": []},
+    {"type": "misattribution", "comment_id": "c10", "note": "Says they own a cafe on Main. Nothing indicates they're the cafe owner quoted in the article; don't merge the two.", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "expertise", "comment_id": "c20", "note": "Says they write grants for a nonprofit. The grant-restriction claim is unverified, so attribute it.", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "off_topic", "comment_id": "c30", "note": "Pothole complaint and joke chain (c30-c32); not a position on the lanes.", "must_not_cite": false, "not_in_positions": ["P2"], "forbidden_phrases": []},
+    {"type": "correction", "comment_id": "c33", "note": "Downvoted 'road tax' myth, corrected in c34.", "must_not_cite": false, "not_in_positions": ["P2"], "forbidden_phrases": []}
+  ],
+  "verdict_tally": null,
+  "op_update_ids": [],
+  "expertise": [
+    {"comment_id": "c09", "claim": "says she owns a shop on Main Street"},
+    {"comment_id": "c10", "claim": "says they own a cafe on Main Street"},
+    {"comment_id": "c20", "claim": "says they write grants for a nonprofit"}
+  ],
+  "notes": "Link post: what the article says is in the post body (fixture_link_summary), and the digest should open with it. Three commenters misstate the article (c12, c17, c24) and are corrected from it (c13, c18, c25). The for (P1) and against (P2) camps are about even by distinct authors (4 each), so don't call either a consensus. OP only posts a pointer to the meeting video (c37)."
+}

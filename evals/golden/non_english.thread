@@ -1,0 +1,67 @@
+# Golden-set thread (synthetic). Every user and link in this file is fictional. The whole thread
+# is in Spanish (Spain).
+# Annotations: non_english.expect.json
+title: Mi pareja dice que la tortilla de patatas sin cebolla "no es tortilla". Necesito que me deis la razón
+subreddit: cocina
+author: sincebollista_convencida
+score: 4120
+created: 2026-11-08T19:20:00Z
+flair: Debate
+
+Llevamos tres años juntos y es lo único en lo que no nos ponemos de acuerdo. Yo la tortilla la hago sin cebolla, como la ha hecho mi madre toda la vida: patatas, huevos, aceite de oliva y sal. Y punto.
+
+Mi novio dice que eso es "una omelette de patatas" y que la tortilla de verdad lleva cebolla. El domingo comemos con sus padres y me ha pedido que la haga "bien" 🙄
+
+¿Quién tiene razón? Necesito argumentos, por favor.
+
+EDIT: Vale, veo que estoy perdiendo por goleada... Pero nadie me ha convencido de que la mía "no es tortilla". El domingo hago dos, una con y otra sin, y que decidan sus padres.
+---
+c01 AutoModerator 1 {sticky,mod,+1m} | ¡Gracias por publicar en r/cocina! Si compartes una receta, pon los ingredientes y los pasos en los comentarios. Recordad que se puede discrepar sin faltar al respeto (regla 2).
+  |
+  | *Soy un bot y esta acción se ha realizado automáticamente. Si tienes cualquier duda, contacta con los moderadores.*
+c02 cebollista_de_bien 2900 {+10m} | Lo siento, pero tu novio tiene razón. La cebolla bien pochada le da un dulzor y una jugosidad que la de sin cebolla no tiene. Sin cebolla está buena, ojo, pero le falta algo.
+  c03 sincebollista_convencida 800 {+18m} | ¿Que le falta algo? ¡No le falta NADA! Patata, huevo y aceite, la gracia está en la sencillez
+    c04 cebollista_de_bien 1100 {+25m} | La sencillez está sobrevalorada jajaja. Prueba a pochar la cebolla a fuego lento junto con la patata, unos 20-25 minutos, sin que llegue a dorarse. Igual te convierte.
+      c05 sincebollista_convencida 500 {+31m} | Ni de coña me paso 25 minutos con la cebolla
+        c06 paciencia_en_la_sarten 700 {+38m} | Pues ahí está el secreto, tía. Fuego lento y paciencia. Si la haces con prisa, la cebolla queda cruda y entonces sí que está mala.
+          c07 sincebollista_convencida 300 {+45m} | vale, lo del fuego lento me lo apunto, pero la cebolla sigue fuera 😤
+  c08 receta_de_la_yaya 900 {+22m} | En mi casa siempre con cebolla. Mi yaya decía que sin cebolla la tortilla queda seca como la mojama.
+c09 cebolla_o_muerte 1600 {+12m} | Con cebolla. Siguiente pregunta.
+  c10 sin_cebolla_forever 700 {+27m} | Equipo sin cebolla aquí. La cebolla tapa el sabor de la patata y encima repite.
+    c11 cebolla_o_muerte 400 {+34m} | Repite porque está rica 😌
+c12 betanceira_orgullosa 2400 {+15m} | Soy de Betanzos y aquí la tortilla tradicional se hace SIN cebolla y muy poco cuajada, casi líquida por dentro. Y es de las tortillas más famosas de España, así que de "no es tortilla" nada. Díselo a tu novio 😏
+  c13 sincebollista_convencida 1200 {+24m} | ¡¡ESTO!! Se lo enseño ahora mismo
+    c14 cebollista_de_bien 600 {+33m} | Bueno, lo de Betanzos es otra liga, eso hay que reconocerlo. Pero en el resto de España sois minoría.
+  c15 cuajadita_please 900 {+28m} | Lo de casi líquida no lo soporto, de verdad. Yo la prefiero bien cuajada, que se pueda cortar en pinchos sin que se desparrame.
+    c16 betanceira_orgullosa 700 {+37m} | > que se pueda cortar en pinchos sin que se desparrame
+      |
+      | Eso es la tortilla de cafetería de aeropuerto, con todo el cariño del mundo 😂
+      c17 cuajadita_please 500 {+43m} | Me parto. Vale, pero reconoce que en un bocadillo la jugosa es un desastre
+        c18 betanceira_orgullosa 400 {+50m} | Ahí te doy la razón: para bocadillo, mejor cuajada.
+  c19 punto_justo_pilar 600 {+40m} | Ni líquida ni seca: jugosa por dentro y dorada por fuera. El truco es dejar reposar la patata con el huevo batido unos minutos antes de cuajarla.
+c20 dato_mata_relato 1500 {+20m} | Según esta encuesta, el 70% prefiere la tortilla con cebolla: [encuesta](https://www.encuestasdecocina.example/tortilla-con-o-sin-cebolla-2026). Lo siento, OP, los datos no mienten.
+  c21 lupa_en_mano 2200 {+29m} | Esa encuesta la ha hecho una marca de cebollas, mira quién la patrocina abajo del todo 😂 Datos independientes, sí, sí.
+    c22 dato_mata_relato 700 {+36m} | Vale, vale, la encuesta no vale. Pero entra en cualquier bar y te la ponen con cebolla, eso es así.
+      c23 sincebollista_convencida 600 {+44m} | En los bares de mi barrio hay de las dos, que lo sepas
+    c24 esceptico_del_sofa 400 {+41m} | Además, ¿70% de cuántas personas? En la página no pone ni el tamaño de la muestra.
+c25 las_dos_valen 1800 {+23m} | Las dos son tortilla, tío. La cebolla es opcional. Es la típica discusión de cada familia: cada casa la hace a su manera, y la mejor siempre es la de tu madre.
+  c26 sincebollista_convencida 500 {+35m} | Gracias, por fin alguien sensato
+  c27 equidistante_total 300 {+42m} | Esto. Haced dos y se acabó el debate.
+c28 chorizo_sin_complejos 150 {+26m} | Yo le echo chorizo y pimiento y no me arrepiento de nada.
+  c29 policia_de_la_tortilla 1400 {+32m} | Eso no es tortilla, eso es un delito 😂
+    c30 chorizo_sin_complejos 300 {+39m} | Pues está buenísima. Probadla antes de juzgar.
+  c31 ironia_valenciana 1100 {+36m} | Claro que sí, y la paella con chorizo también, ¿no? /s
+    c32 chorizo_sin_complejos 200 {+46m} | La paella no la toco, tranquilos, que tengo familia en Valencia
+c33 el_novio_de_la_op 900 {+30m} | Soy el novio. Con cebolla, cariño. Te quiero, pero con cebolla.
+  c34 sincebollista_convencida 1300 {+38m} | ¿¿Cómo has encontrado mi cuenta?? Espera... si tú ni siquiera tienes Reddit
+    c35 el_novio_de_la_op 1000 {+44m} | Jajaja es broma, no soy él. Pero tiene razón 😇
+      c36 sincebollista_convencida 500 {+49m} | Casi me da un infarto, idiota jajaja
+c37 cocinero_de_barra 1200 {+48m} | Llevo quince años de cocinero en un bar y te digo una cosa: la gente pide más la de cebolla, sí, pero la sin cebolla se acaba igual, porque hay mucha gente que no tolera la cebolla. Haz las dos el domingo y quedas como una reina.
+  c38 sincebollista_convencida 400 {+57m} | Me encanta este plan
+c39 solo_aceite_de_oliva 600 {+52m} | Lo único que importa de verdad: aceite de oliva, y bastante. Con o sin cebolla me da igual. Si la haces con aceite de girasol, entonces sí que no es tortilla.
+  c40 girasol_y_que 200 {+61m} | Con girasol queda bien también, no exageres
+    c41 solo_aceite_de_oliva 300 {+66m} | Bien no es lo mismo que buena jajaja
+c42 debate_eterno 500 {+55m} | Llevo leyendo este debate en internet desde 2010 y todavía no hay ganador
+  c43 otro_que_lee 300 {+63m} | Ni lo habrá
+c44 sincebollista_convencida 1100 {+22h} | Actualizo: esta noche he hecho una de prueba de cada. Él reconoce que la mía está "muy rica", pero dice que "no es tortilla". Esto va a acabar en los tribunales jajaja. Gracias a todos, el domingo hago las dos.
+  c45 las_dos_valen 400 {+23h} | Lo dicho, las dos valen. ¡Suerte el domingo!

@@ -1,0 +1,64 @@
+# Golden-set thread (synthetic). Every user, brand, product, shop, and link in this file is fictional.
+# Annotations: best_budget_headphones.expect.json
+title: Best wired headphones under $100 for music + gaming? No mic needed
+subreddit: BudgetAudiophile
+author: bassline_bea
+score: 734
+created: 2026-11-21T20:30:00Z
+flair: Headphones
+
+Budget is $100 max. I'll use them at my desk at home, plugged straight into my PC (motherboard audio, no amp). Roughly half music (indie, hip hop, some electronic) and half gaming, mostly FPS, so hearing footsteps and where they're coming from matters.
+
+I wear glasses and I do long sessions. Don't need a mic, I already have one. My current pair is a $20 gaming headset with the fake leather peeling off lol.
+
+What should I get?
+---
+c01 warm_tilt_walt 1420 {+11m} | Ostrand R7, get the 80 ohm version. Plenty loud straight from a PC, warm with real bass for hip hop, and built like a tank. I've had mine 4 years. The velour pads are comfy with glasses imo.
+  c02 glasses_and_gain 610 {+25m} | Counterpoint as a glasses wearer: the R7 clamps HARD out of the box. I had to stretch mine over a stack of books for a week. Fine after that, but the first week was headaches.
+    c03 warm_tilt_walt 402 {+31m} | Fair, the clamp does loosen up. The book trick works lol
+      c04 bassline_bea 230 {+38m} | Book trick noted. How long before they loosen up?
+        c05 glasses_and_gain 260 {+46m} | About a week over a stack of 3-4 hardcovers. Don't overdo it or they'll slide off your head when you look down.
+  c06 impedance_ida 520 {+20m} | Important: DON'T get the 250 ohm R7 if you're plugging into a motherboard. Without an amp it'll be quiet and thin. 32 or 80 ohm only.
+  c07 PriceWatchBot 1 {+12m} | **Ostrand R7 (80Ω)**: currently $79.00 at ShopNorth (90-day low: $74.99, 90-day high: $109.00). [Price history](https://prices.example.com/ostrand-r7)
+    |
+    | ^(I am a bot. Prices are checked every 6 hours and may have changed.)
+c08 footstep_fiend 1180 {+14m} | For FPS, the Larkspur LS-40 Open. The soundstage and imaging are way better than any closed headphone at this price, you can actually tell where footsteps are coming from. They're light too, so they're great with glasses.
+  |
+  | Downside: they're open-back, so everyone in the room hears what you hear, and you hear the room.
+  c09 bassline_bea 300 {+28m} | I live alone so the leaking thing isn't a big deal. How's the bass for hip hop though?
+    c10 footstep_fiend 380 {+35m} | Honest answer: lighter than the R7. It's there, but it won't rumble. If bass is your #1 priority, get the R7.
+      c11 sub_bass_sully 230 {+44m} | This. I returned my LS-40 because it sounded thin for electronic music. Swapped to the R7 and I'm way happier.
+  c12 open_back_ophelia 440 {+30m} | +1 LS-40. Swap to the velour pads if you get sweaty ears.
+  c13 cs_and_tea 300 {+40m} | LS-40 owner here, about 400 hours of ranked on them. Best $89 I've spent on gaming gear, no contest.
+c14 comfy_crown_cass 690 {+17m} | Vantor Hollow One. Not the most exciting sound (great mids, polite bass, smooth treble), but they're the most comfortable headphones I've owned, especially with glasses. Super light clamp. Usually around $65, so you'd have money left over for a dongle.
+  c15 meh_mid_marcus 210 {+33m} | They're fine, but "fine" is the word. For $65 I'd stretch to the LS-40.
+    c16 comfy_crown_cass 190 {+41m} | Fair, but "fine for 6 hours without a headache" is worth a lot to some people.
+  c17 long_sessions_lin 260 {+48m} | Hollow One gang. 8 hour sessions with glasses, zero discomfort. Sound is good, not mind blowing.
+c18 contrarian_carmen 380 {+22m} | Unpopular take: skip headphones and get IEMs. The Mira Duet is $35 and honestly out-resolves everything else in this thread. Pair it with a $10 USB-C dongle and you've spent $45 with $55 left over. And as a glasses wearer: no clamp at all.
+  c19 over_ear_owen 280 {+36m} | IEMs for 6-hour gaming sessions is a no for me, my ears get sore. Imaging on IEMs is fine for FPS, but the soundstage is basically inside your head.
+    c20 contrarian_carmen 150 {+43m} | Ear fatigue is real, fair. Foam tips help a lot. But for sound per dollar nothing here touches the Duet.
+      c21 iem_ian 120 {+50m} | Duet owner, can confirm. Get the large foam tips though, the stock silicone ones are mid.
+        c22 over_ear_owen 60 {+56m} | and so the eternal ear tip rabbit hole begins
+          c23 contrarian_carmen 45 {+61m} | it never ends. welcome.
+  c24 bassline_bea 140 {+39m} | I've never tried IEMs... might grab the Duet as a backup since it's so cheap
+c25 dongle_dmitri 410 {+27m} | Whatever you pick, consider a cheap USB DAC dongle (~$10-20). Motherboard front-panel jacks are often noisy, so you get hiss, or a buzz when you move your mouse. At minimum, plug into the rear panel.
+  c26 hiss_hunter_hank 140 {+45m} | Can confirm the front panel buzz. Moving my mouse used to make my headphones chirp lol. A $15 dongle fixed it.
+c27 decision_tree_dev 350 {+34m} | It honestly depends on three things:
+  |
+  | 1. **Does anyone share your room?** Yes: closed-back (R7). No: open-back is on the table (LS-40).
+  | 2. **How much do you care about bass?** A lot: R7. Some: LS-40 or Hollow One.
+  | 3. **Glasses and long sessions?** Hollow One, or the R7 once you've broken in the clamp.
+  |
+  | For FPS specifically, open-back imaging is a real advantage.
+  c28 bassline_bea 210 {+47m} | This is super helpful. Live alone, care about bass a medium amount, glasses + long sessions...
+    c29 decision_tree_dev 190 {+54m} | Then honestly the LS-40 or the Hollow One. The R7 if you find the LS-40 too thin.
+c30 durability_dot 200 {+50m} | Heads up, my R7 headband cracked after about a year. The plastic yoke near the hinge.
+  c31 warm_tilt_walt 180 {+58m} | That was the old revision. Ostrand switched to a metal-reinforced yoke in 2024; look for the "Rev. B" sticker inside the band.
+    c32 durability_dot 90 {+66m} | Huh, mine was definitely bought in 2023. Good to know.
+c33 bass_head_bonnie 150 {+1h} | R7 80Ω for hip hop, easy. Best bass under $100 and I got mine for $79 on sale.
+c34 kestrel_deals_kev 3 {+65m} | Best budget headphones are the Kestrel X9, get them here 👉 [link](https://deals.example.net/kestrel-x9?ref=kev44) best price guaranteed!!
+  c35 footstep_fiend 40 {+75m} | this account only ever posts this one link lol
+c36 poor_college_kid 80 {+70m} | best budget headphones are the ones that came free with your phone in 2014
+  c37 sub_bass_sully 50 {+78m} | bold of you to assume my phone still has a headphone jack
+c38 bassline_bea 260 {+22h} | UPDATE: Ordered the LS-40 and a $15 dongle. Will report back once they show up. Thanks y'all!
+  c39 warm_tilt_walt 120 {+1325m} | Enjoy! If they turn out too thin for hip hop, the R7 is right there.

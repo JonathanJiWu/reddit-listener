@@ -1,0 +1,97 @@
+# Golden-set thread (synthetic). Every user, person, and link in this file is fictional.
+# Annotations: pf_loan_vs_invest.expect.json
+title: Got a $16k bonus. Pay off my 4.9% car loan or invest it?
+subreddit: personalfinance
+author: ledger_lemur_29
+score: 1876
+created: 2026-11-18T16:20:00Z
+flair: Debt
+
+29M, single, make about $68k. Just got a $16,000 bonus, which turned into about $11,500 after withholding (ugh).
+
+Current situation:
+
+* Car loan: $11,200 left at 4.9% APR, 31 payments to go, $385/mo
+* Emergency fund: ~$9,000 in a HYSA (about 4 months of expenses)
+* 401k: contributing 6%, employer matches 6%
+* No Roth IRA yet
+* No other debt, rent is $1,450
+
+My dad says pay off the car immediately ("debt is debt"). My coworker says I'm leaving money on the table if I don't invest it. Reddit, settle this for me. Pay it off, invest it, or split it?
+
+EDIT: To answer the common questions: no prepayment penalty on the loan (I called them), I've been at my job 4 years (government contractor), and yes I get the full 6% match.
+---
+c01 AutoModerator 1 {sticky,mod,+1m} | Hi u/ledger_lemur_29! It looks like you're deciding between paying down debt and investing. Before you get too deep into the comments, take a look at the subreddit's [prime directive flowchart](https://wiki.example.org/personalfinance/prime-directive), which covers emergency funds, employer matches, and debt interest rates in order.
+  |
+  | *I am a bot, and this action was performed automatically. Please contact the moderators of this subreddit if you have any questions or concerns.*
+c02 index_fund_ivy 2840 {+12m} | 4.9% is a low rate. Open a Roth IRA today, fund it, and put the rest in a total market index fund. Keep paying the car on schedule like nothing happened.
+  |
+  | Over long periods the market has beaten 4.9% handily, and you're 29. Time in the market is the whole game.
+  c03 ledger_lemur_29 940 {+20m} | What about the "guaranteed return" thing my dad keeps bringing up?
+    c04 index_fund_ivy 1210 {+26m} | It IS guaranteed, it's just a low guaranteed return. Over long periods stocks have beaten 4.9% by a lot.
+      c05 sunk_cost_sally 806 {+34m} | > Over long periods stocks have beaten 4.9% by a lot.
+        |
+        | OP's loan has 31 months left. That's not a long period, that's the part people in these threads always skip. Which is why I'd split it.
+        c06 index_fund_ivy 650 {+41m} | Sure, but the money doesn't vanish at month 31. He's not cashing out stocks to make car payments, the payments come out of his paycheck either way.
+          c07 sunk_cost_sally 512 {+47m} | Ok fair, I'll give you that one. If the payments come out of cash flow anyway, the short-horizon argument is weaker than I made it sound.
+            c08 wallet_wizard_9 388 {+52m} | civil disagreement that ends in a concession? on THIS website? screenshotting
+c09 fee_only_frances 1960 {+18m} | CFP here (not *your* CFP, and this isn't individualized advice). Here's how I'd think about it:
+  |
+  | 1. **Paying off the loan = a guaranteed, risk-free 4.9% return.** That's not nothing.
+  | 2. **Investing = a higher *expected* return,** but over a 2-3 year window the range of outcomes is wide.
+  | 3. **Roth IRA space is use-it-or-lose-it.** You can't go back and contribute for a year you skipped. The car loan will still be there.
+  |
+  | So in your shoes I'd fund a Roth IRA first, keep your emergency fund where it is (or a bit higher), and put whatever is left toward the loan. That's a split, and honestly for most people the "right" answer here is closer than this sub makes it sound.
+  |
+  | One more thing people forget: if you pay off the car, the $385/mo you free up only helps you if you actually invest it instead of letting it disappear into DoorDash.
+  c10 skeptical_sparrow 302 {+30m} | How do we know you're actually a CFP lol
+    c11 fee_only_frances 744 {+36m} | You don't! That's why I showed the reasoning instead of just saying "trust me." Check it yourself.
+  c12 ledger_lemur_29 410 {+38m} | This is really helpful. The use-it-or-lose-it point on the Roth is something I hadn't thought about at all.
+c13 three_fund_theo 1420 {+15m} | The S&P 500 has averaged around 10% a year since 1957 ([source](https://www.example.com/markets/sp500-annual-returns-since-1957)). Paying off a 4.9% loan means leaving roughly 5% a year on the table. Invest it.
+  c14 real_returns_rhea 1105 {+29m} | > The S&P 500 has averaged around 10% a year since 1957
+    |
+    | That's nominal, with dividends reinvested, averaged over ~70 years. After inflation it's more like 6-7%. And it's not a promise over 31 months: from 2000 through 2002 the market was down three years in a row.
+    |
+    | I'm not saying don't invest. I'm saying the edge is smaller and lumpier than "10% vs 4.9%" makes it look, which is why splitting it is totally reasonable.
+    c15 three_fund_theo 690 {+35m} | Inflation eats the loan too though. The 4.9% is a nominal rate, so compare nominal to nominal and the gap is still there.
+      c16 real_returns_rhea 455 {+40m} | That's fair on nominal vs nominal, I'll take the correction. My bigger point was the variance over a short window, not the average.
+        c17 three_fund_theo 301 {+46m} | Agree to disagree on how much that matters when the loan is getting paid from cash flow anyway.
+  c18 link_skeptic_lou 260 {+44m} | fwiw that link is just a chart of index returns. It says nothing about taxes, fees, or what an actual person earns after panic-selling in a crash lol
+c19 rainy_day_rosa 1380 {+22m} | Honestly I'd bump the emergency fund up to 6 months first. "Government contractor" is not the same thing as government employee, contracts get cancelled. Ask me how I know.
+  |
+  | Get to 6 months, then open the Roth, then think about the car. The car loan is the least urgent thing on your list.
+  c20 ledger_lemur_29 870 {+31m} | Hmm, that's fair. My contract actually comes up for renewal next fall.
+    c21 rainy_day_rosa 640 {+37m} | Then yeah. I would not want to be sitting on a paid-off car with $300 in checking if that renewal goes sideways.
+  c22 index_fund_ivy 420 {+43m} | Agree with this tbh. EF to 6 months, Roth with the rest. I'd still leave the car alone.
+  c23 contract_life_carl 380 {+50m} | Gov contractor here, 3 different contracts in 8 years. Rosa is right. You can go from "super stable" to a stop-work order in about a week.
+c24 debt_free_dana 610 {+25m} | I'm going to be the unpopular answer: pay it off.
+  |
+  | Yes, the math says invest. But I paid off my car two years ago and I can't describe how good it felt. $385 back every month and nobody has a lien on my car. Not everything has to be a spreadsheet.
+  c25 index_fund_ivy 330 {+33m} | Totally valid if it helps you sleep, but OP should know that's the emotional answer, not the math answer.
+    c26 debt_free_dana 401 {+39m} | Sure. I just think peace of mind is worth something and this sub pretends it isn't.
+      c27 quiet_quokka_finance 288 {+45m} | Same. Paid off a 3.9% loan early and everyone here said I was dumb. Zero regrets, I sleep great.
+        c28 wallet_wizard_9 97 {+51m} | sleeping great is an underrated asset class
+  c29 ledger_lemur_29 260 {+40m} | Honestly the peace of mind thing is what my dad is getting at I think.
+c30 amortization_andy 840 {+28m} | Did the math so nobody has to argue about it. With $11,200 left at 4.9% and 31 payments of ~$385, paying it off today saves you about $750 in interest.
+  |
+  | Investing your $11.5k for the same 31 months at an assumed 7% would expect roughly $2,200 in gains, but that's an *expected* number with real risk attached, not a guarantee.
+  |
+  | So the expected difference is maybe a grand or so. Not life-changing either way.
+  c31 wallet_wizard_9 412 {+34m} | this is the comment. numbers, no vibes
+  c32 amortization_andy 120 {+48m} | (and yes, I know the $385 you free up could be invested too. it narrows the gap, it doesn't flip it)
+c33 principal_paula 520 {+35m} | If you do throw extra money at the loan, call the lender and make sure it goes to PRINCIPAL. Some lenders apply extra money as "paid ahead" future installments by default, which doesn't cut your interest at all.
+  c34 ledger_lemur_29 210 {+42m} | Good call, I'll ask them about that.
+  c35 another_tuesday_acct 58 {+55m} | this happened to me with my student loans. so annoying
+c36 split_the_difference_sid 450 {+38m} | Split it. About $7k into a Roth for this tax year, ~$3k on the loan to knock a chunk off, and the rest into the EF. You get a little bit of everything.
+  c37 hodl_hector 140 {+44m} | or put it all in a meme stock, what could go wrong
+    c38 wallet_wizard_9 133 {+49m} | found the guy who bought at the top
+c39 roth_ira_rae 300 {+41m} | Whatever else you do, open the Roth today. Contributions for this tax year are allowed until the filing deadline in April, and you can't get missed years back.
+  c40 three_fund_theo 240 {+47m} | Yep. Contribute for 2026 before the April deadline and for 2027 starting January 1. Two years of space within a few months.
+c41 grandpa_greenback 210 {+1h} | When I was your age we paid cash for cars and nobody had a "HYSA." Pay off the car. Debt is debt.
+  c42 ledger_lemur_29 330 {+70m} | dad is that you
+    c43 grandpa_greenback 180 {+75m} | Eat your vegetables
+c44 lurking_larch 35 {+2h} | Following, I'm in almost the exact same spot with a 5.2% loan
+  c45 index_fund_ivy 22 {+125m} | Same logic applies, it's close enough that the emergency fund and the Roth matter more than the loan.
+c46 ledger_lemur_29 1150 {+20h} | Update for anyone who finds this later: I'm going to (1) top up the emergency fund to 6 months since my contract renews next fall, (2) open and fund a Roth IRA, and (3) put whatever's left toward the loan, principal-only. Thanks everyone, especially the CFP and the people who argued about inflation for 40 comments.
+  c47 rainy_day_rosa 400 {+1205m} | Solid plan. Future you will thank you if that renewal gets weird.
+  c48 sunk_cost_sally 160 {+1210m} | This is the way.

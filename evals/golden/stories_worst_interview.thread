@@ -1,0 +1,62 @@
+# Golden-set thread (synthetic). Every user, person, company, and story in this file is fictional.
+# Annotations: stories_worst_interview.expect.json
+title: What's the worst job interview you've ever had?
+subreddit: AskReddit
+author: quiet_kettle_88
+score: 31840
+created: 2026-11-16T22:47:00Z
+
+---
+c01 inkjet_avenger 18400 {edited,+12m} | I showed up for an IT support interview at a small accounting firm. The office manager spent about 20 minutes describing the role, then said, "Before we continue, we like candidates to demonstrate their skills." She walked me over to their big office printer, which had been jammed and throwing an error for "about two weeks."
+  |
+  | I fixed it. Took maybe 25 minutes: a torn label stuck in the fuser area, plus a driver problem on two of their PCs. She thanked me, shook my hand, and said: "Great! Well, we actually filled the position last week. We just really needed the printer fixed."
+  |
+  | I just stood there. She offered me a granola bar on the way out.
+  |
+  | EDIT: Since a lot of you are asking: yes, I sent them an invoice for an hour of on-site labor at my freelance rate. And they paid it. Took 6 weeks and two reminder emails, but they paid it.
+  |
+  | EDIT 2: No, I will not name the firm lol
+  c02 granola_bar_truther 6200 {+40m} | "She offered me a granola bar on the way out" is sending me
+    c03 inkjet_avenger 4100 {+52m} | It was oats and honey. The crunchy kind. Crumbs everywhere. Adding insult to injury.
+      c04 crumbs_of_justice 2000 {+60m} | the crunchy kind is a war crime in an office setting
+  c05 invoice_everything 3300 {+45m} | Huge respect for invoicing them. More people should do this when an "interview" is really just free work.
+    c06 hr_throwaway_2026 900 {+75m} | HR person here. This happens way more than you'd think at small businesses, and yes, invoicing is the right move.
+  c07 skeptic_steve_ar 450 {+90m} | this is a repost, I've seen this exact story on here like 5 times
+    c08 inkjet_avenger 1200 {+100m} | Respectfully, it happened to me in March. Maybe printers are just universally broken
+      c09 printer_whisperer 700 {+110m} | printers ARE universally broken, that part checks out
+c10 trial_shift_tara 9800 {+20m} | Restaurant "interview" that turned into a "trial shift." I worked a full Friday dinner rush, 6 hours, unpaid. At the end they said they'd "be in touch." A friend who worked there told me later that they ran trial shifts every Friday and never hired anyone from them. Free labor for the busiest night of the week.
+  c11 labor_law_larry 2400 {+50m} | Depending on where you live that's illegal. In a lot of places, if you do actual productive work for a business they have to pay you, "trial" or not.
+    c12 jurisdiction_jules 800 {+65m} | It really varies by country. Some places allow a short unpaid trial if it's genuinely just an assessment and not real work. A whole Friday rush is real work though.
+      c13 labor_law_larry 400 {+80m} | Fair, "a lot of places" was carrying that sentence. But six hours on the line is definitely real work.
+  c14 mlm_escapee_mo 5100 {+35m} | Group interview for a "marketing assistant" role. Twenty of us in a room. It turned out to be a pitch for us to buy a $500 "starter kit" of kitchen knives to sell to our friends and family. The "interviewer" had a headset mic. A HEADSET MIC.
+    c15 cutlery_cutie 900 {+70m} | the knives one!! I went to one of those too. they called it "direct marketing" and made us role play selling to our grandmas
+c16 wrong_name_wendy 7600 {+25m} | Interviewer introduced himself as Ken. For 45 minutes I called him Kevin. At the end he said "It's Ken, by the way." Then he told me he'd been waiting the whole time to see if I'd notice. I did not get the job.
+  c17 kevin_not_ken 2100 {+55m} | As a Kevin I feel this deeply
+    c18 actual_ken_42 1800 {+63m} | As a Ken, I have been called Kevin my whole life. The pain is real.
+      c19 wrong_name_wendy 900 {+72m} | Ken if you're reading this I'm sorry
+        c20 keith_probably 300 {+85m} | it's Keith actually
+          c45 kenneth_formal_only 180 {+92m} | I'm a Kenneth and this thread is my villain origin story
+c21 zoom_zombie_zara 6800 {+28m} | Video interview, I thought I was muted. I was not muted. They heard me tell my cat "this guy is SO boring" while the VP was walking through their org chart.
+  c22 cat_tax_collector 1100 {+58m} | did you get the job tho
+    c23 zoom_zombie_zara 1600 {+67m} | Weirdly, I got a second round. The VP said "well, at least you're honest." I didn't take it though. He really was boring.
+c24 coffee_catastrophe_carl 4200 {+31m} | Spilled an entire iced coffee across the interviewer's desk and onto her keyboard in the first two minutes. She was super nice about it. I was so rattled that when she asked why I wanted to work there, I couldn't remember the name of the company.
+  c25 same_energy_sam 700 {+66m} | forgetting the company name is my literal recurring nightmare
+c26 eats_lunch_eli 5500 {+33m} | The interviewer ate an entire bowl of pho during my interview. Slurping. No apology, no explanation, just slurped and asked me about my "greatest weakness." I said "patience" and I meant it.
+  c27 broth_bandit 1500 {+61m} | "I said patience and I meant it" is the best answer to that question I've ever heard
+c28 unprepared_una 3900 {+38m} | Interviewer opened with "So, tell me what job you applied for." He hadn't read my resume or even the job posting. Then he took two personal phone calls during the interview. One was very clearly his mom.
+  c29 momsplaining 600 {+69m} | at least he picks up when his mom calls 🥲
+c30 illegal_q_ivy 3300 {+41m} | Got asked whether I was planning on having kids "in the next few years" because "the last girl got pregnant and it was a whole thing." I was 26.
+  c31 labor_law_larry 1700 {+71m} | Asking that is a big legal risk for the company in a lot of places, since hiring decisions can't be based on pregnancy plans. You could have reported it.
+    c32 illegal_q_ivy 900 {+82m} | Oh I know. I withdrew and left a very polite, very detailed review.
+c33 pen_test_pablo 4700 {+36m} | Interviewer handed me a pen and said "sell me this pen." I said "no thanks, I'd rather keep it" and put it in my pocket. He laughed, then got weirdly mad when I didn't give it back. I kept the pen. Still have it. It's a nice pen.
+  c34 pen_pals_pat 1300 {+64m} | the pen was the real job offer all along
+c35 trash_test_tilly 3000 {+44m} | There was a crumpled piece of paper on the floor by the door. Afterwards the interviewer told me I'd "passed" because I picked it up and threw it away, and that half the candidates had stepped over it. I just didn't want to slip on it.
+  c36 mind_games_mila 1100 {+73m} | I hate those "secret tests" so much. Just ask me a normal question.
+    c37 trash_test_tilly 700 {+81m} | honestly same. it felt like a gotcha. I didn't take the job in the end.
+c38 spirit_animal_seth 2600 {+47m} | "If you were an animal, what animal would you be and why?" For a database admin job. I said "a sloth, because I make sure nothing moves too fast in production." Got the job. Still don't know if that was the right answer.
+  c39 sloth_dba_fan 800 {+77m} | this is the correct answer for a DBA and I will not be taking questions
+c40 silver_lining_sol 2900 {+50m} | Honestly, every terrible interview I've had saved me from a terrible job. The way they treat you in the interview is the best they'll ever treat you.
+  c41 red_flag_ranger 1400 {+79m} | This. My worst interview was at a place that went under eight months later. Dodged a bullet.
+  c42 contrarian_kai 500 {+88m} | Eh, sometimes the interviewer is just having a bad day. My first interview at my current job was rough and I've been happily working here for 6 years.
+c43 take_home_tim 2100 {+53m} | Take-home "assignment": build a feature for their app. It took me about 15 hours. Two months later I saw my exact feature, same UI and everything, in their app's update notes. Never heard back from them.
+  c44 dev_with_receipts 600 {+84m} | Put a license on your take-home repos lol. Or just refuse anything that takes more than 3-4 hours.

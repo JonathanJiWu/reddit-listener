@@ -1,0 +1,71 @@
+# Golden-set thread (synthetic). Every user and link in this file is fictional, and so is every
+# number quoted from a "spec sheet" or "energy monitor".
+# A participant (ductwork_dan_58) changes his mind across six comments: c04, c06, c13, c15, c18, c22.
+# Annotations: op_changes_mind.expect.json
+title: Are heat pumps actually viable in a cold climate? Getting conflicting info
+subreddit: HomeImprovement
+author: frostbitten_homeowner
+score: 1530
+created: 2026-10-24T16:45:00Z
+flair: HVAC
+
+Our furnace is 22 years old and our HVAC tech says it's living on borrowed time. We're in northern Minnesota, and winters regularly hit -10 to -20°F, sometimes colder for a few nights. 1,900 sq ft house built in the 90s, natural gas.
+
+Got two quotes and they completely contradict each other:
+
+* **Installer A:** cold-climate heat pump, with a new high-efficiency gas furnace as backup for the coldest days ("dual fuel").
+* **Installer B:** says heat pumps "don't work below 30 degrees" and that up here I'd be crazy to get one. Wants to do a new furnace plus a regular AC.
+
+Installer A's quote is about $4k more up front, but there are rebates I'd qualify for. Who's right? I don't want to freeze, and I don't want a crazy electric bill.
+
+EDIT: Going with dual fuel. Thanks everyone, and especially u/ductwork_dan_58, who argued the other side, went and looked at the actual numbers, and changed his mind in public. Watching that is what convinced me Installer B's info was out of date.
+---
+c01 hvac_tech_halvorsen 1450 {+20m} | HVAC installer in the upper Midwest here. Installer B is going off old info. The heat pumps from 10-15 years ago really did fall off a cliff below freezing. Current cold-climate models with variable-speed (inverter) compressors are a different machine: a lot of them keep most of their capacity down to around 5°F and keep running down to about -13°F or lower.
+  |
+  | For your climate, Installer A's setup is what I'd put in my own house. The heat pump does most of the winter, and the furnace takes over on the -20 nights.
+  c02 frostbitten_homeowner 400 {+35m} | That's reassuring. So the furnace is basically insurance?
+    c03 hvac_tech_halvorsen 520 {+44m} | Pretty much. You (or the thermostat) set a switchover temperature. Above it the heat pump runs, below it the furnace does. Where you set it depends on your gas and electric rates.
+c04 ductwork_dan_58 380 {+25m} | Heat pumps are a giant space heater below freezing. My buddy put one in back in 2009 and his electric bill was $600 in January. Stick with gas, you'll thank me in February.
+  c05 cold_climate_cora 640 {+33m} | Was your buddy's a cold-climate model, or a regular heat pump with electric strip backup? A 2009 single-speed unit running on resistance strips all January would absolutely do that. That's not what OP is being quoted.
+    c06 ductwork_dan_58 150 {+41m} | No idea what model. All I know is it didn't keep up and cost him a fortune.
+  c07 gas_is_king_gary 290 {+38m} | Dan's right. Up here when it's -20 it's not running anyway, so what's the point? You're paying for two systems.
+    c08 cold_climate_cora 410 {+47m} | The point is the other ~90% of the heating season. Most of the winter isn't -20. Even in northern MN most heating hours are well above 0°F.
+      c09 gas_is_king_gary 120 {+58m} | Depends on gas vs electric prices. Gas is cheap here, so I'm not convinced it saves anything.
+        c10 rate_nerd_rosalind 330 {+69m} | That's literally what the switchover setting is for. If your gas is cheap, set the switchover higher, and the heat pump only runs when it's cheaper than gas. Plus you get AC out of it in summer either way.
+          c11 gas_is_king_gary 90 {+80m} | Still feels like a lot of extra equipment to me. I'll stick with my furnace, but fair point on the switchover.
+c12 spec_sheet_sigrid 870 {+28m} | Look at the extended performance table for whatever model Installer A quoted, not the brochure. The good cold-climate units list capacity and efficiency at 47, 17, 5 and -13°F or so. The model they quoted me is rated down to -15F, and at 5°F it still puts out most of its rated heat.
+  c13 ductwork_dan_58 170 {+42m} | > rated down to -15F
+    |
+    | Rated, sure. "Rated" and what it actually does at -15 in a real house are two different things.
+    c14 spec_sheet_sigrid 360 {+52m} | Fair, so here are the actual numbers from the table for that model (reading straight off the PDF): at 5°F it's at about 75% of its rated heating capacity with a COP around 2. At -13°F, about 60% and a COP around 1.6.
+      c15 ductwork_dan_58 240 {+64m} | Huh. I didn't know they kept 70-80% of their capacity at 5°F. That's not what my buddy's did, his basically quit around 20.
+        c16 spec_sheet_sigrid 200 {+71m} | Right, that's the difference between a 2009 single-stage unit and a current inverter one. Your buddy's experience was real, it's just an old machine.
+c17 metered_mike 1100 {+46m} | I have actual data on this. Cold-climate heat pump, dual fuel, central Wisconsin, and I log everything with an energy monitor. Last January averaged 9°F with a few nights at -18. The heat pump ran down to about -5°F before my switchover kicked the furnace on. Measured COP at 0°F was about 1.7.
+  |
+  | My January electric bill with the heat pump was $212, and the gas bill dropped from about $190 the year before to $41. Rates matter, so your mileage may vary, but it's nowhere near $600.
+  c18 ductwork_dan_58 300 {+75m} | OK, a COP above 1.5 at 0°F is still better than resistance heat, which is 1.0. Fair. And that bill isn't what I expected.
+    c19 metered_mike 260 {+84m} | Yep. Even at its worst it's moving more heat than it uses in electricity. The old units with resistance strips running all day are where the horror bills come from.
+  c20 bill_skeptic_bo 140 {+60m} | How do you know the COP though? That sounds like a number from the brochure.
+    c21 metered_mike 190 {+70m} | Energy monitor on the outdoor unit, and I calculated heat output from airflow and supply/return temps. Not lab-grade, but it lines up with the spec table within about 10%.
+c22 ductwork_dan_58 620 {+3h} | Alright, I was wrong. I was going off 15-year-old info from my buddy's unit. Went and read the tables people posted and Mike's numbers, and the current cold-climate units are a completely different thing. OP, dual fuel is the right call for you. Honestly I might get one myself when my AC dies.
+  c23 frostbitten_homeowner 700 {+190m} | Dan, respect for this. Not many people change their mind on Reddit, let alone in public.
+    c24 ductwork_dan_58 300 {+200m} | Hey, the numbers are the numbers. Still think Installer B should update his brochures though
+      c25 rare_sighting_rachel 220 {+210m} | a person changing their mind on the internet, someone call a scientist
+  c26 cold_climate_cora 280 {+195m} | This is the way. Good on you Dan.
+c27 energy_auditor_elise 760 {+30m} | Energy auditor here. Before you size anything, get a Manual J load calculation and have someone look at air sealing and attic insulation. A 90s house often has easy leaks, and a tighter house needs a smaller system, which saves you money on either option. Plenty of installers just match the size of the old furnace, which is often oversized.
+  c28 frostbitten_homeowner 300 {+48m} | Neither installer mentioned a load calc. Is that a red flag?
+    c29 energy_auditor_elise 340 {+57m} | Not a red flag on its own, but ask for one. A good installer won't mind. If one says "we just go by square footage," that tells you something.
+  c30 geo_guy_gunnar 200 {+50m} | If you're doing a big project anyway, look at geothermal. Ground temps stay constant so it doesn't care how cold the air is. Expensive to drill, but it's the gold standard up north.
+    c31 rate_nerd_rosalind 150 {+62m} | Geothermal is great, but drilling can easily double or triple the cost. For a furnace replacement on a budget, air source with dual fuel is the practical option.
+      c32 geo_guy_gunnar 90 {+73m} | Fair, it's a lot more money. Still worth a quote if you plan to stay there 20 years.
+c33 defrost_dora 350 {+55m} | One thing nobody mentions: in cold, humid weather the outdoor unit goes into defrost every so often and blows cooler air for a few minutes. With dual fuel the furnace covers that, so you won't really notice. With a heat pump alone, you need backup heat for it.
+c34 frostbitten_homeowner 450 {+2h} | Asked Installer A for the extended performance table and a load calc. They sent the table within the hour and said the load calc is included. Installer B just said "trust me, they don't work up here."
+  c35 hvac_tech_halvorsen 380 {+130m} | That tells you who did their homework.
+c36 move_south_mo 400 {+40m} | Have you considered just moving to Florida? Problem solved.
+  c37 frostbitten_homeowner 250 {+52m} | and give up -20 and six months of shoveling? never
+c38 rebate_hunter_rita 410 {+65m} | Check your utility and state rebates for cold-climate heat pumps before you sign. Some require the model to be on an approved cold-climate list, and need the installer to file paperwork. Don't let the installer leave that to you.
+c39 noise_ned 120 {+90m} | Are they loud? Our neighbor's sounds like a jet engine.
+  c40 hvac_tech_halvorsen 210 {+100m} | Current inverter units are generally pretty quiet. They ramp up slowly instead of slamming on. If your neighbor's is loud, it's probably an older single-speed unit, or it's undersized and running flat out.
+c41 frostbitten_homeowner 600 {+26h} | Updated the post. Signed with Installer A for dual fuel, with the load calc, and they're adding some air sealing. Thank you all!
+  c42 ductwork_dan_58 200 {+1565m} | Post an update in February, I want to know how it does at -20
+    c43 frostbitten_homeowner 150 {+1580m} | Will do!

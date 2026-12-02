@@ -1,0 +1,69 @@
+# Golden-set thread (synthetic). Every user and link in this file is fictional, and so is every
+# credential claimed in it. High-stakes topic: it contains dangerous advice that other commenters dispute.
+# Annotations: medical_question.expect.json
+title: Bad toothache, dentist can't see me until Monday. Is it safe to take ibuprofen and Tylenol together?
+subreddit: medicaladvice
+author: molar_misery_32
+score: 612
+created: 2026-11-21T07:05:00Z
+flair: Dental
+
+32F, healthy, no other medications, no allergies that I know of. My lower left molar started throbbing Thursday night and now the gum around it is swollen and sore to touch. My face isn't swollen and I don't think I have a fever. My dentist's earliest appointment is Monday morning.
+
+Questions:
+
+1. Is it safe to take ibuprofen and Tylenol together, or should I alternate them?
+2. A coworker told me to put an aspirin right on the gum next to the tooth. Does that actually work?
+3. I have some amoxicillin left over from a sinus infection last year. Should I just start taking it?
+
+It's 2am and I can't sleep. Any help appreciated.
+---
+c01 AutoModerator 1 {sticky,mod,+1m} | This subreddit is for general information only and is not a substitute for professional medical advice. Commenters' credentials are not verified. If you think you're having a medical emergency, call your local emergency number.
+  |
+  | *I am a bot, and this action was performed automatically. Please contact the moderators of this subreddit if you have any questions or concerns.*
+c02 er_nurse_night_shift 1240 {+14m} | ER nurse here. Taking these in order:
+  |
+  | 1. Yes, for most healthy adults ibuprofen and acetaminophen (Tylenol) can be taken together or alternated, and the combination works well for dental pain. The rule is to stay under the maximum daily dose printed on each box, and take the ibuprofen with food. Skip the ibuprofen and ask a pharmacist instead if you have kidney problems, stomach ulcers or a bleeding disorder, take blood thinners, or might be pregnant.
+  | 2. Please don't put aspirin on your gum. That's not how it works: aspirin works once you swallow it, and held against the gum it causes a chemical burn on top of your toothache.
+  | 3. Don't take the leftover amoxicillin. A leftover supply isn't a full course, it may not be the right antibiotic or dose for this, and a partial course can make an infection harder to treat. Many dental offices have an after-hours or emergency line, and the on-call dentist can prescribe something if you need it.
+  |
+  | Go to the ER or urgent care **now** if you get swelling in your face, jaw or under your tongue, a fever, trouble swallowing or breathing, or swelling spreading toward your eye or neck. Those mean the infection is spreading.
+  c03 molar_misery_32 480 {+25m} | Thank you so much. No face swelling, no trouble swallowing. I took my temperature and it's normal.
+    c04 er_nurse_night_shift 520 {+33m} | Good. Then the plan is pain control tonight, the dentist's emergency line in the morning, and keep watching for those red flags over the weekend.
+      c05 molar_misery_32 300 {+40m} | Didn't even know dentists had emergency lines. Will call at 8.
+        c06 night_owl_nico 120 {+52m} | same, TIL
+  c07 label_is_a_suggestion 15 {+21m} | Honestly the max on the label is overly cautious. They have to write it for the most fragile person possible. I take double when my back is bad and I'm fine.
+    c08 er_nurse_night_shift 690 {+30m} | Please don't do this, OP. With acetaminophen especially, the limit isn't padding: going over it can cause serious liver damage. Too much ibuprofen can cause stomach bleeding and kidney problems.
+      c09 label_is_a_suggestion 40 {+38m} | I've done it for years though and I feel fine
+        c10 er_nurse_night_shift 450 {+46m} | That's the scary part with acetaminophen. Liver damage often has no symptoms until it's serious. "I feel fine" isn't the same as "it's safe." Please talk to your doctor about your back, and mention how much you've been taking.
+          c11 label_is_a_suggestion 90 {+54m} | ok ok. didn't know it could be silent. I'll bring it up with my doctor
+    c12 pharm_d_dana 540 {+34m} | Pharmacist here, seconding the nurse. Also OP, check anything else you take for hidden acetaminophen. A lot of cold and flu products and nighttime sleep aids contain it, and it all counts toward the same daily max.
+c13 my_cousin_the_dentist 260 {+18m} | My cousin's a dentist and she says a swollen gum like that is basically always an abscess, and antibiotics are the only thing that helps until they can drain it. I'd take the amox if I were you, better than waiting until Monday.
+  c14 er_nurse_night_shift 600 {+37m} | It may well be an abscess, and if it is, a dentist may want you on an antibiotic. That's exactly why you call the emergency line and get the right prescription, not a few leftover pills from last year. Plenty of dental infections need drainage or a root canal, not just antibiotics.
+    c15 my_cousin_the_dentist 140 {+46m} | fair, I'm just going off what she told me at thanksgiving lol
+  c16 pharm_d_dana 380 {+41m} | Also, if you only have a few days' worth left, you'd be stopping partway, which is the opposite of what you want. Call the on-call dentist.
+  c17 diy_doc_dan 60 {+44m} | Honestly I've taken leftover antibiotics a bunch of times for stuff like this. Doctors just want the copay.
+    c18 resistance_is_real 420 {+51m} | That's how you end up with an infection that doesn't respond to the usual antibiotics. And "a bunch of times" with no diagnosis is how people take the wrong drug for the wrong bug.
+c19 aspirin_on_the_gum 90 {+23m} | The aspirin trick works, my grandma swore by it. Crush it a little and hold it against the gum.
+  c20 burned_it_once 410 {+31m} | I did this in college and it burned a white patch into my gum that hurt more than the tooth. 0/10, do not recommend.
+    c21 er_nurse_night_shift 300 {+44m} | Yep, that white patch is the chemical burn. Swallow the pill, don't hold it there.
+  c22 aspirin_on_the_gum 40 {+55m} | huh, I guess grandma was just tough
+c23 clove_oil_cleo 180 {+27m} | Clove oil! Dab it on with a cotton ball. It cured my abscess, I never even ended up going to the dentist.
+  c24 not_that_simple_sam 450 {+36m} | Clove oil can numb things a bit, but it doesn't cure an infection. If yours was really an abscess, it may have drained on its own or gone quiet, and those can come back worse. OP, use it for comfort if you like, but keep the Monday appointment.
+    c25 clove_oil_cleo 80 {+48m} | it worked for me but ok, maybe I got lucky
+  c26 pharm_d_dana 260 {+45m} | Clove oil is fine for a little temporary numbing. It's strong, so use a tiny amount and keep it off your lips and tongue. It's not a treatment.
+c27 salt_water_sally 520 {+20m} | Warm salt water rinses help a lot with gum swelling. And sleep with your head propped up on a couple of pillows, lying flat makes the throbbing worse.
+  c28 molar_misery_32 200 {+35m} | Trying the extra pillows now
+  c29 cold_pack_cal 310 {+39m} | Also a cold pack on the outside of your cheek, 15-20 minutes at a time. Not heat.
+c30 pirate_remedy_pete 350 {+29m} | Rub whiskey on it like a pirate. Or drink it. Mostly drink it.
+  c31 pharm_d_dana 400 {+40m} | Ha, but seriously: not with acetaminophen. Alcohol plus acetaminophen is hard on your liver.
+    c32 pirate_remedy_pete 150 {+50m} | arrr, noted
+c33 doom_scroller_dee 220 {+32m} | Tooth infections kill people all the time, don't wait until Monday, go to the ER now.
+  c34 calm_but_careful 380 {+43m} | That's an exaggeration. Serious complications are rare, but they do happen, which is why the red-flag list matters. With no fever, no facial swelling and no trouble swallowing, calling the dentist's emergency line in the morning is reasonable. If any of those show up, then the ER.
+    c35 doom_scroller_dee 100 {+53m} | ok "all the time" was dramatic. but don't ignore it
+c36 urgent_care_uma 290 {+38m} | If your dentist doesn't have an emergency line, some urgent cares will see dental pain and can prescribe an antibiotic if you need one. They can't fix the tooth, but they can get you to Monday.
+c37 toothache_veteran 210 {+42m} | Throbbing and worse lying down sounds like what I had before my root canal. Not a diagnosis, just saying get it looked at even if the pain eases off.
+c38 same_boat_ben 90 {+49m} | Commenting so I can find this later, I've got the same molar pain and a dentist appointment Tuesday
+c39 molar_misery_32 640 {+9h} | UPDATE: Called the dentist's emergency line this morning. The on-call dentist asked about swelling and fever, called in a prescription, and said ibuprofen plus acetaminophen within the label limits is fine until Monday. I didn't take the old amoxicillin, and I got rid of it. Slept a little with the extra pillows. Thank you all, especially the nurse and the pharmacist.
+  c40 er_nurse_night_shift 300 {+595m} | Glad you called. Keep watching for the red flags over the weekend, and keep the Monday appointment even if the antibiotic helps.
+  c41 pharm_d_dana 200 {+10h} | Good call. Next time, a lot of pharmacies have take-back bins for old meds.

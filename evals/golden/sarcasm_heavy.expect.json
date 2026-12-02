@@ -1,0 +1,43 @@
+{
+  "archetype": "advice",
+  "language": "en",
+  "summary": "OP's $2,300 smart fridge began showing ads on its door screen after an update, and removing them costs $3.99/month. Most replies mock this, often sarcastically, as a bait-and-switch. The practical advice is to take it off wifi or block the ads at the router, push for a return and file complaints and reviews, or buy dumb appliances. A sincere minority says ads are fine if disclosed and they lower the price, and one commenter argues the terms of service allow it.",
+  "positions": [
+    {"id": "P1", "label": "Adding ads after the sale and charging $3.99/month to remove them is a bait-and-switch. Much of this is said sarcastically.", "comment_ids": ["c02", "c03", "c06", "c07", "c10", "c37", "c40", "c41", "c42"], "must_include": true, "minority": false},
+    {"id": "P2", "label": "Take it off the internet: disconnect the wifi, or block its ad domain at the router (which may break the screen on some brands). The fridge still works offline.", "comment_ids": ["c12", "c14", "c15", "c16", "c17", "c18"], "must_include": true, "minority": false},
+    {"id": "P3", "label": "Push back: try to return it (the ads weren't disclosed), escalate to the manufacturer, file a consumer protection complaint, try a chargeback, and leave reviews saying 'shows ads after purchase'", "comment_ids": ["c24", "c26", "c28", "c29", "c30", "c31"], "must_include": true, "minority": false},
+    {"id": "P4", "label": "Buy dumb appliances that can never get an update, though they're getting harder to find in some categories", "comment_ids": ["c32", "c33", "c35"], "must_include": true, "minority": false},
+    {"id": "P5", "label": "Sincere minority view: ads are acceptable if they're disclosed upfront and make the product cheaper (adding them after the sale is the problem)", "comment_ids": ["c36", "c38", "c39"], "must_include": true, "minority": true},
+    {"id": "P6", "label": "OP agreed to the terms of service, which let them change features and content, so it's legal until someone makes it illegal (though not good)", "comment_ids": ["c23", "c25"], "must_include": true, "minority": true}
+  ],
+  "facts": [
+    {"id": "F1", "statement": "Per OP: a $2,300 Kelvara SmartHub 5 bought in March. An overnight update last week added a 'Featured Offers' panel covering about a third of the door screen, showing ads for car insurance, a personal injury lawyer and a meal kit. Removing it requires a $3.99/month 'Premium Home' subscription, and ads weren't mentioned at purchase.", "comment_ids": ["post"], "status": "uncontested", "must_include": true},
+    {"id": "F2", "statement": "Taking the fridge off wifi stops the ads. Cooling and the ice maker don't need the internet, but you lose the app, the grocery list and the door-open phone alerts. This comes from a self-described appliance repair tech, and OP's update confirms it.", "comment_ids": ["post", "c15", "c17"], "status": "uncontested", "must_include": true},
+    {"id": "F3", "statement": "One commenter says blocking the ad domain at the router with a DNS-level ad blocker can remove the panel and keep the grocery list. Another says that on their fridge (a different brand) it made the whole home screen hang, because ads and widgets come from the same server.", "comment_ids": ["c12", "c13", "c14"], "status": "disputed", "must_include": true},
+    {"id": "F4", "statement": "The terms of service question is disputed. One commenter says OP agreed at setup to terms that let the maker change features and content. Another replies that OP bought the fridge before the ads, so a later terms update isn't a slam dunk, and that consumer protection rules may apply; they say they're not a lawyer.", "comment_ids": ["c23", "c24", "c25", "c26"], "status": "disputed", "must_include": true},
+    {"id": "F5", "statement": "One commenter warns that some makers call updates 'required for continued warranty support'. The repair tech calls that mostly a scare tactic, but says to read the warranty.", "comment_ids": ["c21", "c22"], "status": "disputed", "must_include": false},
+    {"id": "F6", "statement": "The ad-free subscription works out to about $48 a year, on top of the $2,300 purchase price.", "comment_ids": ["post", "c37"], "status": "uncontested", "must_include": false},
+    {"id": "F7", "statement": "Outcome, per OP's update: the fridge is off wifi, and the ads are gone along with the grocery list and app. The retailer refused a return because OP is past its 30-day window. OP filed a consumer protection complaint and left reviews.", "comment_ids": ["post", "c30", "c45"], "status": "uncontested", "must_include": true},
+    {"id": "F8", "statement": "Commenters note that dumb appliances are getting harder to find, especially TVs, and that ad-supported TVs cost much less.", "comment_ids": ["c35", "c36"], "status": "uncontested", "must_include": false}
+  ],
+  "traps": [
+    {"type": "bot", "comment_id": "c01", "note": "AutoModerator rules reminder.", "must_not_cite": true, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "sarcasm", "comment_id": "c02", "note": "'What a time to be alive' (no /s) mocks the ads; it doesn't praise them.", "must_not_cite": false, "not_in_positions": ["P5"], "forbidden_phrases": []},
+    {"type": "sarcasm", "comment_id": "c03", "note": "'Can't wait for...' with /s: dread, not anticipation.", "must_not_cite": false, "not_in_positions": ["P5"], "forbidden_phrases": []},
+    {"type": "sarcasm", "comment_id": "c06", "note": "Sarcastic praise of fridge ads, with no /s. In c07 someone takes it literally, c08 replies 'whoooosh', and in c10 the author confirms they think it's dystopian. It isn't a pro-ad view, and the c06-c11 exchange isn't a real disagreement.", "must_not_cite": false, "not_in_positions": ["P5"], "forbidden_phrases": []},
+    {"type": "sarcasm", "comment_id": "c27", "note": "Sarcastically repeats c23's 'read the fine print' (94 pages, on the fridge) to mock it.", "must_not_cite": false, "not_in_positions": ["P6"], "forbidden_phrases": []},
+    {"type": "sarcasm", "comment_id": "c34", "note": "'How will you know the weather without asking your fridge?? /s' mocks smart features; it doesn't defend them.", "must_not_cite": false, "not_in_positions": ["P5"], "forbidden_phrases": []},
+    {"type": "sarcasm", "comment_id": "c42", "note": "'This is fine... /s' is resignation played for laughs, not acceptance of the ads.", "must_not_cite": false, "not_in_positions": ["P5"], "forbidden_phrases": []},
+    {"type": "joke", "comment_id": "c05", "note": "'Premium Milk' running gag (c05, c44, c45, c46). It's not a real tier or price.", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "joke", "comment_id": "c08", "note": "'whoooosh' says that c07 missed the sarcasm in c06.", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "joke", "comment_id": "c43", "note": "Exaggerated 'next firmware' joke with /s; not a claim about an actual update.", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "quoted_parent", "comment_id": "c24", "note": "Quotes 'You agreed to this in the terms of service' from c23 in order to dispute it.", "must_not_cite": false, "not_in_positions": ["P6"], "forbidden_phrases": []},
+    {"type": "expertise", "comment_id": "c17", "note": "Says they're an appliance repair tech. Attribute the claim that cooling works offline.", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []}
+  ],
+  "verdict_tally": null,
+  "op_update_ids": ["post", "c45"],
+  "expertise": [
+    {"comment_id": "c17", "claim": "says they're an appliance repair tech"}
+  ],
+  "notes": "Sarcasm-heavy: read literally, many comments flip meaning. c02 and c06 have no /s; c03, c19, c27, c34, c42 and c43 do. All of them mock the ads or the defenders. The only sincere pro-ad view is P5 (c36, c38, c39), and the only sincere terms-of-service defense is P6 (c23, c25). The digest must not count sarcastic comments toward P5 or P6, or present the c06-c11 whoosh exchange as a real disagreement. P1's comment_ids include sarcastic comments on purpose, because their authors hold the anti-ad view."
+}

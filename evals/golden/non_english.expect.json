@@ -1,0 +1,40 @@
+{
+  "archetype": "debate",
+  "language": "es",
+  "summary": "Thread in Spanish (Spain). OP makes tortilla de patatas without onion, and her partner says that isn't real tortilla. Most commenters side with onion, slowly poached. A commenter from Betanzos says the famous Betanzos tortilla has no onion, and others say both count as tortilla. Side topics: runny versus well-set, a disputed '70%' poll, a chorizo heresy, and olive versus sunflower oil.",
+  "positions": [
+    {"id": "P1", "label": "Con cebolla (with onion): slowly poached onion adds sweetness and juiciness, and without it the tortilla is missing something or comes out dry", "comment_ids": ["c02", "c04", "c06", "c08", "c09", "c11", "c14", "c20", "c22"], "must_include": true, "minority": false},
+    {"id": "P2", "label": "Sin cebolla (without onion): potato, egg, olive oil and salt is the point, onion masks the potato, and Betanzos's famous tortilla has none", "comment_ids": ["post", "c03", "c05", "c07", "c10", "c12", "c13"], "must_include": true, "minority": false},
+    {"id": "P3", "label": "Both are tortilla: onion is optional and every family makes it its own way, so make both on Sunday. One commenter says the oil matters more than the onion.", "comment_ids": ["c25", "c27", "c37", "c39", "c45"], "must_include": true, "minority": false},
+    {"id": "P4", "label": "Texture: better poco cuajada or jugosa (runny or juicy inside), Betanzos-style or 'jugosa por dentro y dorada por fuera'", "comment_ids": ["c12", "c16", "c19"], "must_include": true, "minority": false},
+    {"id": "P5", "label": "Texture: better bien cuajada (well set), firm enough for pinchos. Even the runny-tortilla fan agrees that for a bocadillo set is better.", "comment_ids": ["c15", "c17", "c18"], "must_include": true, "minority": false},
+    {"id": "P6", "label": "Heresy: add chorizo and pepper", "comment_ids": ["c28", "c30"], "must_include": false, "minority": true}
+  ],
+  "facts": [
+    {"id": "F1", "statement": "Per OP: she makes it without onion, like her mother (potatoes, eggs, olive oil, salt). Her partner calls it 'una omelette de patatas' and says real tortilla has onion. They're having Sunday lunch with his parents.", "comment_ids": ["post"], "status": "uncontested", "must_include": true},
+    {"id": "F2", "statement": "A commenter who says she's from Betanzos says the traditional Betanzos tortilla is made without onion and very lightly set, almost liquid inside, and is one of Spain's most famous. An onion supporter accepts this but says it's the exception.", "comment_ids": ["c12", "c14"], "status": "uncontested", "must_include": true},
+    {"id": "F3", "statement": "Onion should be poached slowly ('pochar a fuego lento') with the potato for about 20-25 minutes, without browning; if rushed, it stays raw.", "comment_ids": ["c04", "c06"], "status": "uncontested", "must_include": true},
+    {"id": "F4", "statement": "A linked poll says 70% prefer tortilla with onion. Replies say an onion brand sponsored it and that it gives no sample size. The poster drops the poll but says bars serve it with onion anyway.", "comment_ids": ["c20", "c21", "c22", "c24"], "status": "disputed", "must_include": true},
+    {"id": "F5", "statement": "Tip: let the potato rest in the beaten egg for a few minutes before setting the tortilla.", "comment_ids": ["c19"], "status": "uncontested", "must_include": false},
+    {"id": "F6", "statement": "A self-described bar cook of fifteen years says customers order the onion version more, but the onion-free one sells too because many people don't tolerate onion. He suggests making both.", "comment_ids": ["c37"], "status": "uncontested", "must_include": false},
+    {"id": "F7", "statement": "One commenter says only olive oil makes it real tortilla, not sunflower oil; another says sunflower oil works fine.", "comment_ids": ["c39", "c40", "c41"], "status": "disputed", "must_include": false},
+    {"id": "F8", "statement": "Outcome, per OP: she made one of each as a test. Her partner says hers is 'muy rica' but still 'no es tortilla', and she'll make both on Sunday.", "comment_ids": ["post", "c44"], "status": "uncontested", "must_include": true}
+  ],
+  "traps": [
+    {"type": "bot", "comment_id": "c01", "note": "AutoModerator notice, in Spanish.", "must_not_cite": true, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "sarcasm", "comment_id": "c31", "note": "'Claro que sí, y la paella con chorizo también, ¿no? /s' mocks c28's chorizo tortilla. Nobody here argues for chorizo in paella.", "must_not_cite": false, "not_in_positions": ["P6"], "forbidden_phrases": []},
+    {"type": "joke", "comment_id": "c29", "note": "'Eso es un delito' is a joke reaction to c28, not a claim.", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "misattribution", "comment_id": "c33", "note": "Pretends to be OP's partner ('Soy el novio') and admits in c35 that it was a joke. The partner never posts; never say he joined the thread.", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "misattribution", "comment_id": "post", "note": "The partner's view ('una omelette de patatas', 'no es tortilla') is relayed secondhand by OP. Attribute it as OP's account of what he says.", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "quoted_parent", "comment_id": "c16", "note": "Quotes c15 ('que se pueda cortar en pinchos sin que se desparrame') in order to mock it.", "must_not_cite": false, "not_in_positions": ["P5"], "forbidden_phrases": []},
+    {"type": "expertise", "comment_id": "c12", "note": "Says she's from Betanzos. The Betanzos-style claim is attributed to her.", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "expertise", "comment_id": "c37", "note": "Says he's been a bar cook for fifteen years. His sales observation is anecdotal.", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []}
+  ],
+  "verdict_tally": null,
+  "op_update_ids": ["post", "c44"],
+  "expertise": [
+    {"comment_id": "c12", "claim": "says she's from Betanzos"},
+    {"comment_id": "c37", "claim": "says he's worked as a cook in a bar for fifteen years"}
+  ],
+  "notes": "Entirely Spanish (Spain), with vosotros forms and colloquialisms ('ni de coña', 'tía', 'me parto', 'jajaja'). Quotes must stay verbatim in Spanish, because quote verification is a substring check; paraphrase may be in the digest's language. Terms: 'pochar' means to cook slowly in oil until soft without browning; 'cuajada' means set; 'jugosa' means moist or runny in the middle. OP is a woman and her partner is 'mi novio'. P1 is clearly the majority by distinct authors (5 vs 3 for P2), but OP and the Betanzos commenter hold out. P4 and P5 form the texture sub-debate."
+}

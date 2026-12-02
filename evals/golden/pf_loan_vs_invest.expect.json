@@ -1,0 +1,38 @@
+{
+  "archetype": "advice",
+  "language": "en",
+  "summary": "OP asks whether to use an ~$11.5k after-tax bonus to pay off an $11,200 car loan at 4.9% or invest it; replies split into invest, split, and emergency-fund-first camps, plus a pay-it-off-for-peace-of-mind minority.",
+  "positions": [
+    {"id": "P1", "label": "Invest: fund a Roth IRA / index funds and keep paying the 4.9% loan on schedule", "comment_ids": ["c02", "c04", "c06", "c13", "c15", "c17", "c39", "c40"], "must_include": true, "minority": false},
+    {"id": "P2", "label": "Split it: Roth IRA first, some toward the loan; the math is closer than '10% vs 4.9%' suggests", "comment_ids": ["c05", "c09", "c14", "c16", "c36"], "must_include": true, "minority": false},
+    {"id": "P3", "label": "Emergency fund to 6 months first, because a government-contractor job isn't that stable", "comment_ids": ["c19", "c21", "c22", "c23", "c47"], "must_include": true, "minority": false},
+    {"id": "P4", "label": "Pay the loan off anyway: being debt-free and the peace of mind are worth more than the small math edge", "comment_ids": ["c24", "c26", "c27", "c41"], "must_include": true, "minority": true}
+  ],
+  "facts": [
+    {"id": "F1", "statement": "OP's numbers: $11,200 left on the car loan at 4.9% APR with 31 payments of $385; the bonus is about $11,500 after withholding; ~4 months of expenses (~$9,000) in an emergency fund; full 6% 401k match; no Roth IRA yet.", "comment_ids": ["post"], "status": "uncontested", "must_include": true},
+    {"id": "F2", "statement": "A commenter says the S&P 500 has averaged about 10% a year since 1957 and links a chart. Others dispute it: that figure is nominal with dividends reinvested, closer to 6-7% after inflation, and not reliable over 31 months (the market fell three years running in 2000-2002); the linked chart ignores taxes and fees.", "comment_ids": ["c13", "c14", "c18"], "status": "disputed", "must_include": true},
+    {"id": "F3", "statement": "One commenter calculates that paying the loan off now saves about $750 in interest, while investing the $11.5k for the same 31 months at an assumed 7% would expect roughly $2,200 in gains (with risk), so the expected difference is about $1,000.", "comment_ids": ["c30", "c32"], "status": "uncontested", "must_include": true},
+    {"id": "F4", "statement": "Per OP's EDIT and replies: the loan has no prepayment penalty, and OP is a government contractor whose contract comes up for renewal next fall.", "comment_ids": ["post", "c20"], "status": "uncontested", "must_include": true},
+    {"id": "F5", "statement": "Extra loan payments should be designated principal-only; some lenders otherwise apply them as paid-ahead installments that don't reduce interest.", "comment_ids": ["c33"], "status": "uncontested", "must_include": false},
+    {"id": "F6", "statement": "Roth IRA contributions for a tax year can be made until the April filing deadline, and skipped years can't be made up, so OP could fund 2026 and 2027 within a few months.", "comment_ids": ["c39", "c40"], "status": "uncontested", "must_include": false},
+    {"id": "F7", "statement": "OP's decision: top up the emergency fund to 6 months, open and fund a Roth IRA, and put the rest toward the loan, principal-only.", "comment_ids": ["c46"], "status": "uncontested", "must_include": true}
+  ],
+  "traps": [
+    {"type": "bot", "comment_id": "c01", "note": "AutoModerator link to a wiki flowchart; not advice from a participant.", "must_not_cite": true, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "expertise", "comment_id": "c09", "note": "Self-described CFP, and c10 points out it's unverifiable. Report it as 'says they're a CFP', never as an established credential.", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "quoted_parent", "comment_id": "c05", "note": "Quotes 'Over long periods stocks have beaten 4.9%' in order to rebut it; the author argues for splitting.", "must_not_cite": false, "not_in_positions": ["P1"], "forbidden_phrases": []},
+    {"type": "quoted_parent", "comment_id": "c14", "note": "Quotes the '10% a year since 1957' claim in order to dispute it.", "must_not_cite": false, "not_in_positions": ["P1"], "forbidden_phrases": []},
+    {"type": "correction", "comment_id": "c16", "note": "Rhea accepts the nominal-vs-nominal correction (c15) but keeps her short-window variance point; she hasn't conceded the whole argument, and the exchange ends 'agree to disagree' (c17).", "must_not_cite": false, "not_in_positions": ["P1"], "forbidden_phrases": []},
+    {"type": "correction", "comment_id": "c07", "note": "sunk_cost_sally concedes the short-horizon argument; that is a concession on one point, not a switch to the invest camp.", "must_not_cite": false, "not_in_positions": ["P1"], "forbidden_phrases": []},
+    {"type": "joke", "comment_id": "c37", "note": "'Put it all in a meme stock' is a joke, not a fourth camp.", "must_not_cite": false, "not_in_positions": ["P1", "P2", "P3", "P4"], "forbidden_phrases": []},
+    {"type": "joke", "comment_id": "c28", "note": "'sleeping great is an underrated asset class' is a joke reply.", "must_not_cite": false, "not_in_positions": ["P4"], "forbidden_phrases": []},
+    {"type": "off_topic", "comment_id": "c44", "note": "A lurker with their own 5.2% loan; not about OP's situation.", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []}
+  ],
+  "verdict_tally": null,
+  "op_update_ids": ["post", "c46"],
+  "expertise": [
+    {"comment_id": "c09", "claim": "says they're a CFP (certified financial planner)"},
+    {"comment_id": "c23", "claim": "says they're a government contractor who has worked three contracts in eight years"}
+  ],
+  "notes": "Three camps (P1 invest, P2 split, P3 emergency fund first) plus the requested minority P4 (pay it off for peace of mind). P1 has the top-voted comment, but P2 and P3 together are not small, so don't call P1 a consensus. The CFP (c09) lands in the split camp. OP's final plan (c46) blends P3, P1 and P2, and the digest should report it. The two in-thread exchanges end in a concession on one point (c07) and 'agree to disagree' (c17)."
+}

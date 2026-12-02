@@ -1,0 +1,69 @@
+# Golden-set thread (synthetic). Every user, person, place (Port Ellery is fictional), outlet,
+# and link in this file is fictional. This is a link post: the body below describes the linked
+# article (it becomes `fixture_link_summary`), it is not OP's own text.
+# Annotations: news_bike_lanes.expect.json
+title: City council approves protected bike lanes on Main Street, removing 140 parking spaces
+subreddit: PortEllery
+author: tidewater_tess
+score: 1288
+created: 2026-11-18T23:10:00Z
+flair: Local News
+link: https://www.ellerycourier.example/2026/11/18/council-approves-main-street-protected-bike-lanes
+
+Port Ellery Courier, November 18, 2026: "Council votes 7-2 for protected bike lanes on Main Street"
+
+* The plan adds a two-way protected bike lane along 1.8 miles of Main Street, between Harbor Avenue and Linden Park.
+* 140 of the roughly 410 on-street parking spaces on that stretch will be removed. Of the remaining spaces, 12 will be converted into loading zones and accessible (disabled) parking.
+* Estimated cost is $4.2 million. About 80% is covered by a state active-transportation grant; the city's share is roughly $840,000.
+* Construction is scheduled to start in spring 2027 and take about eight months, in phases, so that no more than four blocks are closed at a time.
+* The article cites city data from the 2025 pilot lane on Harbor Avenue: bike trips on that street rose about 30% in a year, with no measurable change in sales-tax revenue from businesses along the corridor.
+* The Main Street Merchants Association opposed the plan, saying customers will have nowhere to park. The article quotes a cafe owner who supports it and a hardware store owner who opposes it.
+* The two council members who voted no cited parking and the construction timeline.
+---
+c01 AutoModerator 1 {sticky,mod,+1m} | This post links to the Port Ellery Courier. If the article is paywalled for you, please don't paste the full text into the comments. Reminder: keep it civil. Rule 3 (no personal attacks) applies to council members and to each other.
+  |
+  | *I am a bot, and this action was performed automatically. Please contact the moderators of this subreddit if you have any questions or concerns.*
+c02 SummarizerBot_PE 1 {+3m} | This is the best tl;dr I could make, [original](https://www.ellerycourier.example/2026/11/18/council-approves-main-street-protected-bike-lanes) reduced by 78%.
+  |
+  | > The council voted 7-2 on Tuesday to approve a two-way protected bike lane on 1.8 miles of Main Street. The plan removes 140 of the roughly 410 on-street parking spaces on that stretch. About 80% of the $4.2 million cost is covered by a state grant. Construction is scheduled to begin in spring 2027.
+  |
+  | ^(I am a bot. Summaries are extracted automatically and may miss context.)
+c03 cyclist_cora 1240 {+14m} | Finally. I bike Main Street to work and I've been doored twice. Protected lanes are the only thing that actually keeps people safe, paint doesn't. And the Harbor Ave pilot showed it works.
+  c04 parking_patrol_pete 410 {+29m} | Works for who? Harbor Ave isn't a shopping street. Main Street businesses live on people who park out front.
+    c05 cyclist_cora 380 {+35m} | The article literally says sales-tax revenue on Harbor didn't change. And there are like 30 businesses on Harbor.
+      c06 parking_patrol_pete 290 {+42m} | Sales-tax revenue for the whole corridor isn't the same as individual shops surviving. One busy restaurant can hide three shops closing.
+        c07 data_dan_pe 340 {+50m} | That's actually a fair critique of the metric. The article only gives the corridor total. I'd want per-business numbers before calling it a slam dunk either way, and I'd want the city to publish them.
+          c08 cyclist_cora 150 {+58m} | Fair. I still think the safety argument wins on its own, but yeah, corridor totals aren't the whole story.
+c09 mainstreet_maggie 980 {+18m} | I own a shop on Main. Most of my customers are older folks who drive in from the county. Taking away a third of the parking is going to hurt us, I don't care what the Harbor Ave numbers say.
+  c10 cafe_cass_pe 620 {+33m} | I also own a business on Main (a cafe). Most of my morning regulars walk or bike in from the neighborhoods, so I'm cautiously for it. The new loading and accessible spots help a lot.
+    c11 mainstreet_maggie 300 {+46m} | Good for you, but a cafe and a shop like mine have very different customers.
+c12 they_took_our_spots 890 {+21m} | So they're just deleting ALL the parking on Main Street? Insane. Who approved this, nobody I know.
+  c13 actually_read_it_ari 1350 {+31m} | > deleting ALL the parking on Main Street
+    |
+    | The article says 140 of about 410 spaces on that stretch, so roughly a third, and 12 of the remaining spots become loading zones and accessible parking. Still a real loss, but it's not "all."
+    c14 they_took_our_spots 210 {+40m} | ok a third is still a lot but fine, I didn't read it, it's paywalled
+      c15 actually_read_it_ari 260 {+47m} | Fair. Paywalled local news is its own problem.
+  c16 wheels_and_walkers 520 {+44m} | As someone with a disabled parking placard: the accessible spots matter way more to me than the raw count. Glad they're adding some. I'll support it if they actually put them near the pharmacy and the clinic, and I want to see where they're going before construction starts.
+c17 fiscal_hawk_fran 760 {+24m} | $4.2 MILLION of our tax dollars for a bike lane. My property taxes went up again this year.
+  c18 actually_read_it_ari 700 {+36m} | > $4.2 MILLION of our tax dollars
+    |
+    | Per the article, about 80% of that is a state active-transportation grant. The city's share is roughly $840k.
+    c19 fiscal_hawk_fran 330 {+48m} | State grant money is still tax money. It's my tax money whether it comes from the city or the state.
+      c20 grant_writer_gwen 290 {+57m} | True, but that kind of grant can only be spent on active-transportation projects. If Port Ellery doesn't use it, another city does. It can't go to potholes or property-tax relief. (I write grants for a nonprofit, this is my whole life.)
+        c21 fiscal_hawk_fran 140 {+66m} | Huh, I didn't know it was use-it-or-lose-it. Still think it's a waste but ok.
+c22 january_jake 640 {+27m} | Cool, now do the math for January. Nobody bikes on Main Street when it's 15 degrees and slushy. We're giving up parking year-round for a lane that sits empty four months a year.
+  c23 year_round_rider 420 {+41m} | I bike year round. In cities that do this right, protected lanes get plowed separately, and winter ridership drops but doesn't go to zero. The article doesn't say anything about plowing though, so that's a fair question for the city.
+c24 construction_chaos_cleo 380 {+38m} | And they'll close Main Street for a whole year to build it. RIP every business downtown.
+  c25 actually_read_it_ari 410 {+45m} | The article says about eight months, in phases, with no more than four blocks closed at once, starting spring 2027. Still disruptive, but it's not a full closure for a year.
+c26 elm_street_advocate 290 {+52m} | Why not put the bike lane on Elm Street, one block over? It's parallel, it has way less traffic, and nobody on Main would lose parking.
+  c27 cyclist_cora 220 {+61m} | Because the destinations are on Main. People don't bike *to* Elm, they bike to the shops on Main. Parallel routes always turn into "the lane nobody uses."
+    c28 elm_street_advocate 110 {+70m} | I'd use it lol. but fair point about destinations
+c29 council_watcher_cw 450 {+1h} | For context, this has been in the works since the 2023 transportation plan and there were three public meetings on it. 7-2 isn't close. Whatever you think of it, nobody snuck this through.
+c30 pothole_pam 520 {+55m} | Meanwhile the pothole at Main and 4th has been there since 2019. Maybe fix the road before painting lines on it?
+  c31 pothole_survivor 300 {+64m} | that pothole has its own instagram at this point
+    c32 pothole_pam 150 {+72m} | it has more followers than the city council
+c33 nimby_nate -35 {collapsed,+75m} | Cyclists don't pay road tax so they shouldn't get their own lanes
+  c34 road_tax_myth_buster 120 {+83m} | There's no "road tax" here. Local streets are paid for out of general funds and property taxes, which cyclists pay like everyone else. Also most people who bike own a car too.
+c35 harbor_ave_resident 380 {+80m} | I live on Harbor Ave where they did the pilot. Honestly it's been great. The street is calmer, and the bakery on the corner is busier than ever.
+  c36 parking_patrol_pete 120 {+90m} | one bakery isn't data either 🙃
+c37 tidewater_tess 300 {+95m} | Posting because a lot of people asked: the full council meeting is on the city's video channel if anyone wants to sit through four hours of public comment lol

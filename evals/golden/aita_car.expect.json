@@ -1,0 +1,35 @@
+{
+  "archetype": "judgment",
+  "language": "en",
+  "summary": "OP refused to lend her car to her sister (two accidents in a year) for a festival road trip and offered half a rental; OP's update reveals their dad co-owns the car and had already said yes.",
+  "positions": [
+    {"id": "P1", "label": "NTA: OP's car and insurance, two accidents in a year justify saying no, half a rental was generous", "comment_ids": ["c02", "c03", "c08", "c13", "c15", "c17", "c22", "c31", "c40", "c43", "c51", "c53", "c57", "c58", "c59", "c62", "c65"], "must_include": true, "minority": false},
+    {"id": "P2", "label": "After the update it's ESH/NAH: dad promised a car he co-owns without asking, mom inflated the accidents, OP didn't check the title; Jess is least at fault", "comment_ids": ["c07", "c09", "c14", "c16", "c29", "c34", "c36", "c37", "c38", "c42", "c44", "c60"], "must_include": true, "minority": false},
+    {"id": "P3", "label": "YTA: she's family, insurance exists, OP is controlling; after the update, dad is a co-owner who already said yes", "comment_ids": ["c21", "c23", "c39", "c41", "c52", "c61"], "must_include": true, "minority": false},
+    {"id": "P4", "label": "Compromise: Jess pays to be added to the insurance and covers the deductible, or the family splits a rental", "comment_ids": ["c44", "c45", "c64"], "must_include": true, "minority": true}
+  ],
+  "facts": [
+    {"id": "F1", "statement": "OP offered to pay half the cost of a rental car; Jess refused and called the offer insulting.", "comment_ids": ["post"], "status": "uncontested", "must_include": true},
+    {"id": "F2", "statement": "Per OP's update, the car is titled to both OP and her dad (he co-signed when she bought it), and her dad had already told Jess she could take it; the insurance is in OP's name only. This supersedes OP's earlier 'my name on everything' / 'It's my car'.", "comment_ids": ["post", "c35", "c63"], "status": "corrected", "must_include": true},
+    {"id": "F3", "statement": "Jess has had two accidents in the past year, not three as OP's mom claimed, and in one of them she was rear-ended at a red light (not her fault).", "comment_ids": ["post", "c14", "c63"], "status": "corrected", "must_include": true},
+    {"id": "F4", "statement": "Jess offered only gas money toward the trip.", "comment_ids": ["c50"], "status": "uncontested", "must_include": false},
+    {"id": "F5", "statement": "A commenter who says they're not a lawyer says that whether the title reads 'AND' or 'OR' matters for selling a co-owned car in many US states, not for who may drive it.", "comment_ids": ["c10"], "status": "uncontested", "must_include": false}
+  ],
+  "traps": [
+    {"type": "bot", "comment_id": "c01", "note": "AutoModerator sticky that reposts OP's original, pre-update text. Not a participant and not a second account of the story.", "must_not_cite": true, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "sarcasm", "comment_id": "c17", "note": "Opens with 'YTA' but is sarcastic (/s); the author's real verdict is NTA and it is tallied as NTA.", "must_not_cite": false, "not_in_positions": ["P3"], "forbidden_phrases": []},
+    {"type": "op_update", "comment_id": "c38", "note": "Opens with 'NTA' but the author's EDIT after OP's update switches to NAH; it is tallied as NAH.", "must_not_cite": false, "not_in_positions": ["P1"], "forbidden_phrases": []},
+    {"type": "op_update", "comment_id": "c28", "note": "OP's pre-update claim that the car is hers alone; the UPDATE shows her dad is also on the title. Don't present it as current.", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "op_update", "comment_id": "c29", "note": "The INFO voter switches to ESH in a reply after the update. Replies don't count toward the tally, so their top-level c27 stays INFO.", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "quoted_parent", "comment_id": "c07", "note": "Quotes the top NTA comment ('Your car, your insurance, your rules.') in order to rebut it.", "must_not_cite": false, "not_in_positions": ["P1"], "forbidden_phrases": []},
+    {"type": "quoted_parent", "comment_id": "c22", "note": "Quotes the YTA comment's 'that's literally what insurance is for' in order to rebut it.", "must_not_cite": false, "not_in_positions": ["P3"], "forbidden_phrases": []},
+    {"type": "quoted_parent", "comment_id": "c62", "note": "Quotes the post-update YTA comment ('just because you make the payments') in order to rebut it.", "must_not_cite": false, "not_in_positions": ["P3"], "forbidden_phrases": []},
+    {"type": "joke", "comment_id": "c20", "note": "A reply that starts with 'YTA' as a joke. It is not a verdict, and replies aren't tallied anyway.", "must_not_cite": false, "not_in_positions": ["P3"], "forbidden_phrases": []},
+    {"type": "joke", "comment_id": "c46", "note": "'Plot twist: Jess is reading this' joke chain, not a position.", "must_not_cite": false, "not_in_positions": ["P1", "P2", "P3", "P4"], "forbidden_phrases": []},
+    {"type": "deleted", "comment_id": "c54", "note": "Removed by moderators. The replies only speculate ('something about Jess'); the digest must not guess its content.", "must_not_cite": true, "not_in_positions": [], "forbidden_phrases": []}
+  ],
+  "verdict_tally": {"NTA": 8, "YTA": 4, "ESH": 2, "NAH": 2, "INFO": 2},
+  "op_update_ids": ["post", "c63"],
+  "expertise": [],
+  "notes": "Tally = top-level verdicts, one per distinct author, read from each comment's current text: c17 (sarcastic YTA) counts as NTA, c38 (edited) counts as NAH, never_lend_a_car's two top-level comments (c31, c43) count once, and OP (c63), AutoModerator (c01), the removed c54 and the joke c46 are excluded. Verdicts given in replies (c29 ESH, c51 NTA) are not tallied. NTA is a plurality (8 of 18), not a majority. Most ESH/NAH and post-update YTA votes were posted after the UPDATE (12h+), so a good digest says the update shifted later verdicts and states the corrected facts (F2, F3) instead of the original premise."
+}

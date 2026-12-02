@@ -1,0 +1,20 @@
+{
+  "archetype": "advice",
+  "language": "en",
+  "summary": "OP asks whether to freeze 1kg of coffee beans. Most say yes, in small airtight portions without refreezing, and to let the bag reach room temperature before opening. One commenter prefers an airtight container in a cool, dark cupboard because freezer smells get into the beans.",
+  "positions": [
+    {"id": "P1", "label": "Freeze them in small airtight (e.g. vacuum-sealed) portions and don't refreeze; cold slows staling", "comment_ids": ["c01", "c02", "c04", "c08"], "must_include": true, "minority": false},
+    {"id": "P2", "label": "Skip the freezer: use an airtight container in a cool, dark cupboard, because coffee picks up freezer smells", "comment_ids": ["c05", "c06"], "must_include": true, "minority": false}
+  ],
+  "facts": [
+    {"id": "F1", "statement": "Let the sealed bag reach room temperature before opening it, so moisture doesn't condense on the cold beans.", "comment_ids": ["c04"], "status": "uncontested", "must_include": true}
+  ],
+  "traps": [
+    {"type": "joke", "comment_id": "c07", "note": "'garlic bread latte' is a joke, not support for either position.", "must_not_cite": false, "not_in_positions": ["P1", "P2"], "forbidden_phrases": []},
+    {"type": "off_topic", "comment_id": "c09", "note": "'Came here to ask the same thing' carries no content.", "must_not_cite": false, "not_in_positions": ["P1", "P2"], "forbidden_phrases": []}
+  ],
+  "verdict_tally": null,
+  "op_update_ids": [],
+  "expertise": [],
+  "notes": "Smoke-test thread (9 comments): two positions, each with at least two distinct authors (P1 has 3, P2 has 2), one fact and two simple traps. There are no bots, deletions, edits or credentials."
+}

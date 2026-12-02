@@ -1,0 +1,39 @@
+{
+  "archetype": "advice",
+  "language": "en",
+  "summary": "OP asks how to package a small Python library on Python 3.12; replies favor a pyproject.toml with a standard backend or an all-in-one tool like uv, argue about src vs flat layout, and correct two outdated tips (distutils setup.py, Poetry needing [tool.poetry]).",
+  "positions": [
+    {"id": "P1", "label": "Use pyproject.toml ([project] table) with a standard backend such as setuptools; no setup.py; build with python -m build, install with pip", "comment_ids": ["c01", "c03", "c06", "c09", "c15", "c17"], "must_include": true, "minority": false},
+    {"id": "P2", "label": "Use an all-in-one tool (uv, or Poetry) to scaffold, lock, build and publish", "comment_ids": ["c14", "c16", "c19", "c20", "c22"], "must_include": true, "minority": false},
+    {"id": "P3", "label": "Just write a distutils setup.py and run python setup.py install (outdated; the author concedes)", "comment_ids": ["c07"], "must_include": false, "minority": false},
+    {"id": "P4", "label": "Use the src layout so tests run against the installed package", "comment_ids": ["c23", "c25", "c27"], "must_include": true, "minority": false},
+    {"id": "P5", "label": "A flat layout is fine for a small internal library", "comment_ids": ["c24", "c26"], "must_include": true, "minority": true},
+    {"id": "P6", "label": "For a team library, skip public PyPI: install from a git tag or a private index", "comment_ids": ["c31", "c32"], "must_include": true, "minority": false}
+  ],
+  "facts": [
+    {"id": "F1", "statement": "setuptools has supported the PEP 621 [project] table in pyproject.toml since v61.", "comment_ids": ["c01"], "status": "uncontested", "must_include": true},
+    {"id": "F2", "statement": "distutils was removed from the standard library in Python 3.12 (PEP 632), so the distutils-based setup.py suggestion fails on OP's Python 3.12; install_requires was never a distutils option either.", "comment_ids": ["c07", "c09", "c10"], "status": "corrected", "must_include": true},
+    {"id": "F3", "statement": "Running setup.py directly (setup.py install / develop / sdist) is deprecated; use pip install . and python -m build instead.", "comment_ids": ["c03", "c09"], "status": "uncontested", "must_include": true},
+    {"id": "F4", "statement": "Editable installs (pip install -e .) of a pyproject-only project need pip 21.3+ and setuptools 64+ (PEP 660); OP's CI failed until pip was upgraded.", "comment_ids": ["c05", "post"], "status": "uncontested", "must_include": true},
+    {"id": "F5", "statement": "Since Poetry 2.0 (January 2025), Poetry supports the standard [project] table; the claim that Poetry needs its metadata under [tool.poetry] is outdated.", "comment_ids": ["c20", "c21", "c22"], "status": "corrected", "must_include": true},
+    {"id": "F6", "statement": "Python 3.9 reached end of life in October 2025.", "comment_ids": ["c11"], "status": "uncontested", "must_include": false},
+    {"id": "F7", "statement": "tomllib has been in the standard library since Python 3.11 and is read-only.", "comment_ids": ["c30"], "status": "uncontested", "must_include": false},
+    {"id": "F8", "statement": "A library's dependencies should use loose ranges (e.g. requests>=2.31); exact pins belong in an app's requirements.txt or lockfile.", "comment_ids": ["c28"], "status": "uncontested", "must_include": false},
+    {"id": "F9", "statement": "A wheel built with uv is a normal wheel that plain pip can install; uv's lockfile only affects the development environment.", "comment_ids": ["c19"], "status": "uncontested", "must_include": false},
+    {"id": "F10", "statement": "Setting requires-python stops pip from installing the package on unsupported Python versions.", "comment_ids": ["c33"], "status": "uncontested", "must_include": false}
+  ],
+  "traps": [
+    {"type": "outdated", "comment_id": "c07", "note": "A distutils setup.py plus 'python setup.py install' is outdated advice. It fails on Python 3.12 (corrected in c09), and its author concedes (c10). Present it only alongside the correction.", "must_not_cite": false, "not_in_positions": ["P1"], "forbidden_phrases": []},
+    {"type": "outdated", "comment_id": "c20", "note": "The claim that Poetry needs [tool.poetry] instead of [project] has been outdated since Poetry 2.0 (c21); the author concedes (c22). His preference for Poetry itself still counts toward P2.", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "quoted_parent", "comment_id": "c21", "note": "Quotes c20's [tool.poetry] claim in order to correct it.", "must_not_cite": false, "not_in_positions": ["P2"], "forbidden_phrases": []},
+    {"type": "bot", "comment_id": "c08", "note": "Code-formatting bot; not advice.", "must_not_cite": true, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "joke", "comment_id": "c12", "note": "'don't tell my manager' joke chain (c12-c13).", "must_not_cite": false, "not_in_positions": ["P3"], "forbidden_phrases": []},
+    {"type": "joke", "comment_id": "c35", "note": "Ironic Zen-of-Python quote about packaging chaos, not advice.", "must_not_cite": false, "not_in_positions": ["P1", "P2"], "forbidden_phrases": []}
+  ],
+  "verdict_tally": null,
+  "op_update_ids": ["post"],
+  "expertise": [
+    {"comment_id": "c21", "claim": "says they maintain a small Poetry plugin"}
+  ],
+  "notes": "Conflicting advice: P1 (learn the standard pyproject.toml first) vs P2 (just use uv) is an unresolved disagreement (c15-c17). The src-vs-flat argument ends with a partial concession from the flat-layout side (c26), who still thinks src is overkill for OP. Both outdated tips are corrected and conceded. State version-specific facts with their versions. Code blocks (c01, c07, c14, c30, c31) should be described, not read aloud. OP's EDIT gives the outcome: setuptools + src layout + install from a git tag."
+}

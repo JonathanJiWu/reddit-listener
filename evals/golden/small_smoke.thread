@@ -1,0 +1,20 @@
+# Golden-set thread (synthetic). Every user in this file is fictional.
+# A tiny thread for fast unit tests: two clear positions, one fact.
+# Annotations: small_smoke.expect.json
+title: Is it OK to store coffee beans in the freezer?
+subreddit: Coffee
+author: freezer_curious_42
+score: 214
+created: 2026-11-30T10:00:00Z
+
+Bought 1kg of beans on sale and there's no way I'll get through them before they go stale. Is the freezer OK, or does it ruin them?
+---
+c01 portion_pro_pia 180 {+12m} | Freezing is fine if you do it right: split the bag into small airtight portions, about a week's worth each, and only take out what you need. Don't refreeze beans once they've thawed.
+  c02 vacuum_val 60 {+20m} | This. I vacuum-seal mine in 100g bags the day I buy them.
+  c03 freezer_curious_42 25 {+26m} | How do you thaw them?
+    c04 portion_pro_pia 70 {+34m} | Let the sealed bag come up to room temperature before you open it, so moisture doesn't condense on the cold beans.
+c05 cupboard_carl 95 {+18m} | I'd skip the freezer. An airtight container in a cool, dark cupboard is fine if you use them within a few weeks. Freezers are full of smells and coffee soaks them up.
+  c06 garlic_bread_gwen 120 {+29m} | Can confirm, my beans tasted like garlic bread after a month in the freezer next to the garlic bread.
+    c07 barista_bob 85 {+37m} | garlic bread latte, coming soon to a cafe near you
+c08 cold_facts_frank 40 {+41m} | Freeze them. Cold slows down staling, so frozen beans stay fresh for months instead of weeks. Just keep them airtight.
+c09 me_too_mia 5 {+55m} | Came here to ask the same thing

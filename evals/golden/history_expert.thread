@@ -1,0 +1,81 @@
+# Golden-set thread (synthetic). Every user and link in this file is fictional; the historical
+# works cited in the expert answer are real, well-known publications.
+# Annotations: history_expert.expect.json
+title: Did people in the Middle Ages really believe the Earth was flat?
+subreddit: AskHistory
+author: curious_quill_77
+score: 5630
+created: 2026-11-09T19:12:00Z
+flair: Medieval
+
+My kid's school worksheet says "Columbus proved the Earth was round." I vaguely remember being taught the same thing. Is that actually true? What did people in medieval Europe believe about the shape of the Earth?
+---
+c01 AutoModerator 1 {sticky,mod,+1m} | Reminder: this subreddit is for questions about history. Top-level answers should explain and, ideally, cite sources. Jokes and one-line answers may be removed. If you see misinformation, reply with a source rather than just downvoting.
+  |
+  | *I am a bot, and this action was performed automatically. Please contact the moderators of this subreddit if you have any questions or concerns.*
+c02 history_buff_hal 3412 {+14m} | Yes, pretty much. The Catholic Church taught that the Earth was flat because the Bible literally talks about the "four corners of the earth," and anyone who said otherwise could be accused of heresy. That's why Columbus had such a hard time getting funding: the scholars at the Spanish court thought he'd sail right off the edge. When he came back he proved them all wrong.
+  |
+  | Source: this was literally in my history textbook.
+  c03 medieval_marginalia 2150 {+41m} | > the scholars at the Spanish court thought he'd sail right off the edge
+    |
+    | This is a myth, and we actually know where it comes from. The scene of Columbus defending a round Earth against ignorant clerics was popularized by Washington Irving's 1828 biography of Columbus, which dramatized the commission that reviewed his plan. The commission's real objection was that Columbus had badly underestimated the *size* of the Earth. They were right about the distance; he only survived because the Americas were in the way.
+    |
+    | And "four corners of the earth" is a figure of speech (we still say it today), not a medieval map of the world.
+    |
+    | The standard book on how the myth spread is Jeffrey Burton Russell, *Inventing the Flat Earth: Columbus and Modern Historians* (1991). There's a decent summary [here](https://www.example.org/history/inventing-the-flat-earth-summary).
+    c04 history_buff_hal 15 {+55m} | I'm going to trust my textbook over a random redditor tbh
+      c05 sardine_sommelier 640 {+62m} | Your textbook was repeating the myth. That's literally what the book they cited is about: how the myth got into textbooks.
+        c06 medieval_marginalia 410 {+70m} | And you don't have to trust me. Irving's Columbus biography is public domain, so read the Salamanca chapter, then read any modern history of the voyage. The dramatic flat-earth showdown isn't in the 15th-century sources.
+          c07 history_buff_hal -22 {+80m} | whatever man, agree to disagree
+  c08 galileo_fan_gary 280 {+50m} | The Church did put Galileo on trial though, so it's not like they were big on science.
+    c09 medieval_marginalia 340 {+58m} | Galileo's trial (1633) was about heliocentrism, i.e. whether the Earth moves around the Sun, not about whether it's round. Everyone involved in that trial already knew the Earth was a sphere. It's a different question, and it's after the Middle Ages anyway.
+      c10 galileo_fan_gary 190 {+66m} | fair, I mixed those two up
+c11 parchment_and_pixels 1870 {+2h} | I'm a PhD candidate in medieval intellectual history, so this one is right in my lane. Short answer: **no.** Educated people in medieval Europe overwhelmingly knew the Earth was a sphere, and there's very little evidence that ordinary people believed otherwise. The long answer:
+  |
+  | **What medieval scholars inherited**
+  |
+  | Greek thinkers had established that the Earth is a sphere by the 4th century BCE. Aristotle gives observational arguments in *On the Heavens*: the curved shadow the Earth casts on the Moon during an eclipse, and the way different stars become visible as you travel north or south. Eratosthenes estimated the circumference around 240 BCE. Medieval Latin scholars inherited this through late-antique encyclopedists and, later, through translations of Greek and Arabic astronomy.
+  |
+  | **Early medieval writers**
+  |
+  | The Venerable Bede, writing in Northumbria in 725, describes the Earth as a globe in *The Reckoning of Time* (*De temporum ratione*). He even uses it to explain why the length of the day changes with latitude. That isn't a fringe text: it was one of the most widely copied schoolbooks of the early Middle Ages.
+  |
+  | **High and late medieval teaching**
+  |
+  | By the 13th century the standard university astronomy textbook was Johannes de Sacrobosco's *De sphaera mundi* ("On the Sphere of the World," c. 1230). It argues for a spherical Earth and was taught for centuries; it's hard to get more mainstream than a required textbook. Dante's *Divine Comedy* (early 1300s) simply assumes a round Earth: Dante and Virgil climb down through the Earth's center and come out in the southern hemisphere, under different stars. Vernacular works aimed at lay readers, like the French *Image du monde* (1245), explained the round Earth too.
+  |
+  | **The exceptions**
+  |
+  | There were a couple: Lactantius (early 4th century) and Cosmas Indicopleustes (6th century) argued for a flat or box-shaped world. Both were outliers, and Cosmas was barely read in the Latin West.
+  |
+  | **What about ordinary people?**
+  |
+  | Here I have to be honest: we have much less evidence about what illiterate peasants thought about cosmology, because they didn't write it down. What we can say is that the round Earth shows up in sermons and vernacular texts meant for lay audiences, and there's no sign of a widespread popular flat-earth belief that the clergy were fighting against.
+  |
+  | **So where does the myth come from?**
+  |
+  | Mostly the 19th century. Washington Irving's romanticized 1828 biography of Columbus popularized the scene of Columbus defending a round Earth against ignorant clerics. Columbus's real argument with his critics was about the *size* of the Earth: he thought Asia was much closer than it is, and his critics were right. Later, writers pushing a "conflict between science and religion" story, John William Draper (1874) and Andrew Dickson White (1896), repeated the flat-earth claim, and from there it made its way into school textbooks. Which is probably where your kid's worksheet got it.
+  |
+  | **Sources and further reading**
+  |
+  | * Bede, *The Reckoning of Time*, trans. Faith Wallis (Liverpool University Press, 1999).
+  | * Jeffrey Burton Russell, *Inventing the Flat Earth: Columbus and Modern Historians* (Praeger, 1991).
+  | * Ronald L. Numbers (ed.), *Galileo Goes to Jail and Other Myths about Science and Religion* (Harvard University Press, 2009), especially the chapter on the flat-earth myth.
+  | * Sacrobosco's *De sphaera*: digitized manuscripts are easy to find, e.g. [this one](https://manuscripts.example.org/sacrobosco-de-sphaera).
+  c12 curious_quill_77 940 {+150m} | This is amazing, thank you. Follow-up: what about those old maps that look flat, the round ones with Jerusalem in the middle?
+    c13 parchment_and_pixels 1020 {+170m} | Those are usually called T-O maps (a kind of *mappa mundi*). They're schematic diagrams of the inhabited landmass, with Asia, Europe and Africa divided by a T of waters inside an O of ocean. They aren't claims that the Earth is a flat disc, any more than a subway map claims the city is made of straight colored lines. Many were drawn to illustrate texts like Isidore of Seville's *Etymologies*. Isidore's own wording about the Earth's shape is ambiguous and scholars still argue about it, but the maps themselves are diagrams of the known world, not a cosmology.
+      c14 curious_quill_77 410 {+180m} | The subway map comparison makes so much sense. My kid is going to love this.
+  c15 skeptic_sam_83 560 {+160m} | Great answer, but isn't this a bit of selection bias? Monks and professors writing textbooks isn't the same thing as "medieval people believed."
+    c16 parchment_and_pixels 702 {+175m} | Totally fair, and it's why I flagged the evidence gap for ordinary people. The strongest honest version of the claim is: there's no evidence of a widespread flat-earth belief, and plenty of evidence the round Earth was taught well beyond the universities. "Nobody ever believed it" would be overclaiming.
+      c17 skeptic_sam_83 330 {+185m} | Appreciate the straight answer. That's a much better claim than the one my teachers made in either direction lol
+  c18 latin_nerd_lenny 288 {+165m} | Small addendum: Sacrobosco also gives the ship argument. A sign at the top of a mast can be seen from farther away than one at the bottom, which only works if the sea's surface is curved.
+  c19 lurker_with_a_library 140 {+190m} | Saving this whole comment. This is why I'm subbed here.
+c20 norse_and_nonsense 410 {+35m} | Columbus didn't prove anything anyway, the Vikings got to North America around the year 1000.
+  c21 medieval_marginalia 302 {+75m} | The Norse site at L'Anse aux Meadows is real and very cool, but it's a separate question from what Europeans thought about the Earth's shape. Nobody in the 1490s debate was arguing about Vinland.
+c22 flat_out_fiona 520 {+30m} | The Earth isn't flat, it's just that everyone else is round
+  c23 pun_dit_paula 260 {+45m} | this comment has no edge
+    c24 sardine_sommelier 180 {+52m} | I'll see myself out on behalf of both of you
+c25 quiet_historian_ines 690 {+3h} | Adding a non-European angle, since this thread is all Latin sources: astronomers in the medieval Islamic world took the round Earth for granted too. Al-Biruni, in the 11th century, estimated the Earth's radius by measuring how far the horizon dips below eye level from the top of a mountain. Latin scholars later read a lot of Arabic astronomy in translation, so this wasn't a separate conversation.
+  c26 curious_quill_77 120 {+200m} | I had no idea about this, thank you!
+c27 trust_me_bro_history -8 {collapsed,+4h} | source: trust me bro, everyone back then was dumb
+  c28 sardine_sommelier 33 {+245m} | "everyone back then was dumb" is doing a lot of work for a period that built Chartres

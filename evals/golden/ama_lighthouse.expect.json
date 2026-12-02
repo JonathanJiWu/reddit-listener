@@ -1,0 +1,43 @@
+{
+  "archetype": "ama",
+  "language": "en",
+  "summary": "AMA with a former keeper of a remote rock lighthouse (1987-1998, until automation), answering questions about daily duties, isolation, storms, food, automation, and lighthouse myths.",
+  "positions": [
+    {"id": "P1", "label": "Daily routine (Q&A): mostly maintenance, with three-hourly weather reports, cleaning the lens, generators, painting and the log; host kept a personal diary", "comment_ids": ["c02", "c03", "c04", "c05"], "must_include": true, "minority": false},
+    {"id": "P2", "label": "Isolation (Q&A): routine and hobbies (ship models, shortwave, chess by radio); the hardest part was missing family events", "comment_ids": ["c09", "c10", "c13"], "must_include": true, "minority": false},
+    {"id": "P3", "label": "Storms and emergencies (Q&A): the 1990 storm with green water at the lantern, a drifting boat tracked in 1994, a helicopter evacuation for appendicitis", "comment_ids": ["c14", "c15", "c16", "c17", "c19", "c20", "c21", "c22"], "must_include": true, "minority": false},
+    {"id": "P4", "label": "Food and water (Q&A): nothing grew on the rock; food came with each relief boat, then tins and fishing; rainwater cisterns", "comment_ids": ["c23", "c25", "c27"], "must_include": true, "minority": false},
+    {"id": "P5", "label": "Automation and after (Q&A): mixed feelings; now a solar LED monitored from shore; almost no paid keeper jobs today, so volunteer at heritage lighthouses", "comment_ids": ["c28", "c29", "c33", "c34"], "must_include": true, "minority": false},
+    {"id": "P6", "label": "Myths, history and wildlife (Q&A): no ghosts (an owl), the mercury-bath lens, the navy-ship story is a joke, the old clockwork, seals and seabirds", "comment_ids": ["c35", "c36", "c38", "c39", "c40", "c41", "c42", "c43", "c46", "c47"], "must_include": true, "minority": false},
+    {"id": "P7", "label": "Audience view: automation was a mistake because keepers were also eyes on the sea (host partly agrees)", "comment_ids": ["c30", "c31", "c32"], "must_include": true, "minority": true}
+  ],
+  "facts": [
+    {"id": "F1", "statement": "The host says they were one of three keepers at Hollin Skerry Light, a rock about 14 miles offshore, from 1987 until it was automated in 1998, relieved by boat and later by helicopter; theirs was the last crew.", "comment_ids": ["post"], "status": "uncontested", "must_include": true},
+    {"id": "F2", "statement": "The rotation was four weeks on, four off from 1990. Per OP's EDIT 3, the host's first three years were six weeks on, three off, which corrects the intro.", "comment_ids": ["post"], "status": "corrected", "must_include": true},
+    {"id": "F3", "statement": "In the 1990 storm, the host says waves came over the ~30 m lantern gallery, two windows blew in, and the radio aerial was out for two days. When asked whether it was just spray, the host says solid 'green water' hit the lantern glass, as recorded in the official log, and the skeptic accepts this.", "comment_ids": ["c15", "c16", "c17", "c18"], "status": "disputed", "must_include": true},
+    {"id": "F4", "statement": "Nothing grew on the rock, correcting a commenter's claim that rock stations grew potatoes and kept chickens. Food came with each relief boat (fresh, then tins), the keepers fished, and water came from rain cisterns.", "comment_ids": ["c24", "c25"], "status": "corrected", "must_include": true},
+    {"id": "F5", "statement": "In 1994 the keepers tracked a fishing boat drifting toward the reef and radioed its position to the coastguard until the lifeboat reached it.", "comment_ids": ["c20"], "status": "uncontested", "must_include": false},
+    {"id": "F6", "statement": "A colleague with appendicitis was evacuated by helicopter during a gale in 1996.", "comment_ids": ["c22"], "status": "uncontested", "must_include": false},
+    {"id": "F7", "statement": "The light is now a solar-powered LED monitored from the mainland, and the keepers' quarters are empty.", "comment_ids": ["c29"], "status": "uncontested", "must_include": false},
+    {"id": "F8", "statement": "The host says almost no paid keeper jobs exist now, but heritage lighthouses need volunteers and caretakers; the host volunteers at one.", "comment_ids": ["c34"], "status": "uncontested", "must_include": true},
+    {"id": "F9", "statement": "The lens floated on a mercury bath; mercury vapor is toxic and made some keepers ill historically, so by the host's time it was filtered yearly with gloves and masks.", "comment_ids": ["c39"], "status": "uncontested", "must_include": false},
+    {"id": "F10", "statement": "The famous 'we're a lighthouse, your call' navy-ship radio story is a joke; the host says it never happened to them.", "comment_ids": ["c40", "c41"], "status": "corrected", "must_include": false},
+    {"id": "F11", "statement": "Before electrification the lens was turned by clockwork that had to be wound through the night (from a commenter's grandfather, confirmed by the host).", "comment_ids": ["c42", "c43"], "status": "uncontested", "must_include": false}
+  ],
+  "traps": [
+    {"type": "bot", "comment_id": "c01", "note": "AutoModerator notice. Its 'moderators have checked OP's proof' is not a citable verification.", "must_not_cite": true, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "misattribution", "comment_id": "c24", "note": "A non-host answers the food question first (wrongly); the host's answer is c25. Never attribute c24 to the host.", "must_not_cite": false, "not_in_positions": ["P4"], "forbidden_phrases": []},
+    {"type": "op_update", "comment_id": "post", "note": "EDIT 3 corrects the rotation stated in the intro (six weeks on, three off before 1990). Report the corrected version.", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "expertise", "comment_id": "c42", "note": "A secondhand family claim (grandfather was a keeper there in the 1950s). Attribute it to the commenter, not the host.", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "joke", "comment_id": "c44", "note": "Pun question ('light-bulb moment') with a pun answer (c45); not a topic.", "must_not_cite": false, "not_in_positions": ["P6"], "forbidden_phrases": []},
+    {"type": "joke", "comment_id": "c06", "note": "Snoring banter chain (c06-c08).", "must_not_cite": false, "not_in_positions": ["P1"], "forbidden_phrases": []},
+    {"type": "joke", "comment_id": "c37", "note": "'the owl was always the ghost' joke.", "must_not_cite": false, "not_in_positions": ["P6"], "forbidden_phrases": []}
+  ],
+  "verdict_tally": null,
+  "op_update_ids": ["post"],
+  "expertise": [
+    {"comment_id": "post", "claim": "says they were a keeper at Hollin Skerry Light from 1987 to 1998"},
+    {"comment_id": "c42", "claim": "says their grandfather was an assistant keeper at Hollin Skerry in the 1950s"}
+  ],
+  "notes": "AMA convention for this set: P1-P6 are topic groups of question plus host-answer pairs, so their comment_ids include both the questions and OP's answers (every answer is a reply by OP, is_submitter=true). P7 is the one audience opinion, which the host partly agrees with. Everything the host says is a first-person, unverified account; attribute it as 'the host says'. The post's EDIT/EDIT 2 are scheduling notes, and EDIT 3 is a real correction."
+}

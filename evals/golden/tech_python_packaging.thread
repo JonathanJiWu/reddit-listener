@@ -1,0 +1,109 @@
+# Golden-set thread (synthetic). Every user and link in this file is fictional.
+# Annotations: tech_python_packaging.expect.json
+title: setup.py vs pyproject.toml in 2026: what's the right way to package a small library?
+subreddit: learnpython
+author: tinkering_tomas
+score: 412
+created: 2026-11-15T09:05:00Z
+flair: Help
+
+I've written a small library (three modules, pure Python, depends on `requests`) and I want to package it so my team can `pip install` it. Every tutorial I find says something different:
+
+* one says write a `setup.py` and run `python setup.py install`
+* one says use `pyproject.toml` with setuptools
+* others say Poetry, Hatch, or uv
+
+I'm on Python 3.12. What's the current, non-outdated way to do this? Do I still need a setup.py at all?
+
+EDIT: Went with a plain pyproject.toml + setuptools and the src layout, and we install it from a git tag for now. `pip install -e .` failed in our CI at first, upgrading pip in the CI image fixed it (thanks u/editable_eddie). Thanks everyone!
+---
+c01 pep_621_pam 1240 {+9m} | You don't need a setup.py at all anymore. A `pyproject.toml` with setuptools is the boring, standard answer:
+  |
+  | ```toml
+  | [build-system]
+  | requires = ["setuptools>=61"]
+  | build-backend = "setuptools.build_meta"
+  |
+  | [project]
+  | name = "teamtools"
+  | version = "0.1.0"
+  | requires-python = ">=3.10"
+  | dependencies = ["requests>=2.31"]
+  | ```
+  |
+  | Then `python -m build` makes the sdist and wheel, and `pip install .` installs it (`pip install -e .` while you're developing). The `[project]` table is PEP 621, and setuptools has supported it since v61.
+  c02 tinkering_tomas 310 {+20m} | Wait, so no setup.py at all? What about `python setup.py install`, half the tutorials say to do that
+    c03 pep_621_pam 702 {+26m} | Those tutorials are outdated. Running setup.py directly (`setup.py install`, `setup.py develop`, `setup.py sdist`) has been deprecated in setuptools for years now, and you'll get a big deprecation warning if you try. Use `pip install .` and `python -m build` instead.
+      c04 tinkering_tomas 95 {+31m} | Got it, thanks
+  c05 editable_eddie 588 {+24m} | One gotcha: editable installs (`pip install -e .`) from a project with *only* a pyproject.toml need pip 21.3+ and setuptools 64+, because that's when PEP 660 support landed. If some CI image is stuck on an ancient pip you'll get a confusing error about a missing setup.py.
+    c06 pep_621_pam 240 {+33m} | Good call. `python -m pip install -U pip` first, always.
+c07 oldschool_olaf 380 {+15m} | Honestly just write a setup.py, it's way simpler:
+  |
+  | ```python
+  | from distutils.core import setup
+  |
+  | setup(
+  |     name="teamtools",
+  |     version="0.1.0",
+  |     packages=["teamtools"],
+  |     install_requires=["requests"],
+  | )
+  | ```
+  |
+  | then `python setup.py install`. Been doing it this way for 10 years, never had a problem.
+  c08 FenceCheckerBot 1 {+16m} | Hello u/oldschool_olaf! It looks like your comment uses triple-backtick code fences, which don't render on every Reddit client. To be safe, indent each line of code with four spaces instead.
+    |
+    | ^(I am a bot. Beep boop. Reply "!ignore" and I'll leave your comments alone.)
+  c09 stdlib_sofia 960 {+29m} | This is outdated in a couple of ways, and on OP's Python it won't even run:
+    |
+    | 1. `distutils` was **removed from the standard library in Python 3.12** (PEP 632). On 3.12, `from distutils.core import setup` fails with `ModuleNotFoundError` unless setuptools happens to be installed and shims it for you. (Also, `install_requires` was never a distutils option in the first place, it's a setuptools thing.)
+    | 2. `python setup.py install` is deprecated, and it bypasses pip, so you don't get proper install metadata or a clean uninstall.
+    |
+    | If you really want a setup.py, at least use `from setuptools import setup`, keep the metadata in pyproject.toml and install with pip. For a new project you don't need one.
+    c10 oldschool_olaf 410 {+44m} | huh, TIL distutils is gone. Our prod servers are still on 3.9 so I never noticed. Fair enough.
+      c11 stdlib_sofia 377 {+50m} | 3.9 hit end of life in October 2025 too, fwiw
+        c12 oldschool_olaf 402 {+55m} | don't tell my manager
+          c13 gremlin_in_the_ci 351 {+61m} | your manager knows. your manager has always known
+c14 uv_evangelist_umi 1100 {+12m} | Just use uv. `uv init --lib` gives you a pyproject.toml with a build backend already filled in and a src layout, and `uv build` / `uv publish` do the rest. It's stupidly fast and it manages the Python version too.
+  |
+  | ```
+  | uv init --lib teamtools
+  | cd teamtools
+  | uv add requests
+  | uv build
+  | ```
+  c15 boring_tech_bart 540 {+28m} | uv is great, but OP is asking how to *package a library*, not which tool manages their venvs. Whatever tool you use, the output is the same: a pyproject.toml and a wheel. I'd learn the standard pyproject first so you know what the tool is generating for you.
+    c16 uv_evangelist_umi 320 {+35m} | Fair, but "learn the standard first" is how people end up losing a weekend to this. For a team library, uv gets you there in five minutes.
+      c17 boring_tech_bart 298 {+41m} | and then someone on the team doesn't have uv installed and you're back to explaining pyproject.toml anyway 🤷
+  c18 tinkering_tomas 150 {+38m} | Does uv lock me in? Like if my team uses plain pip, can they still install it?
+    c19 uv_evangelist_umi 260 {+46m} | No lock-in for installing. The built wheel is a normal wheel and anyone can `pip install` it. The lockfile only matters for your own dev environment.
+c20 poetry_pete_dev 290 {+18m} | Poetry is still my pick. Heads up though, you have to put your metadata under `[tool.poetry]` instead of the standard `[project]` table, so it's not interchangeable with other tools.
+  c21 changelog_chloe 610 {+34m} | > you have to put your metadata under `[tool.poetry]` instead of the standard `[project]` table
+    |
+    | That stopped being true with Poetry 2.0 (January 2025). Poetry 2 supports the standard `[project]` table, and `[tool.poetry]` is now only for Poetry-specific settings. (I maintain a small Poetry plugin, so I've been living in that changelog.)
+    c22 poetry_pete_dev 230 {+47m} | Oh nice, I haven't upgraded since 1.8. Good to know, thanks.
+c23 src_layout_sam 420 {+22m} | Whatever tool you pick, use the src layout (`src/teamtools/...`). It stops your tests from accidentally importing the local folder instead of the installed package.
+  c24 flat_is_fine_finn 180 {+37m} | src layout is overkill for a three-module internal library imo. A flat layout works fine and setuptools autodetects it.
+    c25 src_layout_sam 266 {+45m} | It's "fine" right up until your tests pass locally because they import from the repo, then fail in CI because the wheel is missing a file. Ask me how I know.
+      c26 flat_is_fine_finn 140 {+53m} | ok that's a fair war story. still think it's overkill for OP but I get the argument
+  c27 pytest_priya 133 {+49m} | +1 for src. It's also what `uv init --lib` generates, so you'd get it for free there.
+c28 requirements_rita 220 {+40m} | Also, don't confuse `dependencies` in pyproject.toml with requirements.txt. `dependencies` is what your library *needs*, with loose ranges like `requests>=2.31`. A requirements.txt or lockfile is exact pins for an *app* or for CI. Don't pin exact versions in a library's dependencies or you'll cause conflicts for everyone who installs it.
+  c29 tinkering_tomas 120 {+52m} | Oh, that's exactly the thing I was about to do wrong. Thank you.
+c30 tomllib_tina 150 {+57m} | Side note, if your own scripts ever need to read pyproject.toml: `tomllib` has been in the standard library since Python 3.11 (read-only, it can't write TOML):
+  |
+  |     import tomllib
+  |
+  |     with open("pyproject.toml", "rb") as f:
+  |         config = tomllib.load(f)
+  |     print(config["project"]["version"])
+c31 private_index_ivan 310 {+1h} | Since this is just for your team, you might not need public PyPI at all. You can install straight from a git tag:
+  |
+  | ```
+  | pip install "teamtools @ git+https://git.example.com/yourteam/teamtools.git@v0.1.0"
+  | ```
+  |
+  | or run a small private index if you end up with lots of internal packages.
+  c32 devops_dana_k 175 {+70m} | +1 to git tags. We do that for small internal libs and only publish to our internal index for the big ones.
+c33 ver_ver_victor 90 {+75m} | Don't forget `requires-python`. Without it pip will happily install your package on a Python version it doesn't support.
+c34 just_here_for_memes 60 {+80m} | python packaging discourse is my favorite genre of horror
+  c35 gremlin_in_the_ci 85 {+85m} | there should be one-- and preferably only one --obvious way to do it 🙃

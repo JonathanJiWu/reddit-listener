@@ -1,0 +1,36 @@
+{
+  "archetype": "expert_qa",
+  "language": "en",
+  "summary": "A parent asks whether medieval people believed in a flat Earth; a long, sourced answer says no and traces the Columbus myth to the 19th century, while the top-voted reply confidently repeats the myth and is corrected with sources.",
+  "positions": [
+    {"id": "P1", "label": "No: educated medieval Europeans (and Islamic-world astronomers) knew the Earth was round; the flat-earth/Columbus story is a 19th-century myth", "comment_ids": ["c03", "c05", "c06", "c09", "c11", "c13", "c18", "c25"], "must_include": true, "minority": false},
+    {"id": "P2", "label": "Yes: the Church taught a flat Earth and Columbus proved it round (top-voted, corrected misinformation)", "comment_ids": ["c02", "c04", "c07"], "must_include": false, "minority": false},
+    {"id": "P3", "label": "Caveat: the evidence mostly reflects literate elites, so we can't be sure what ordinary people believed; 'nobody ever believed it' overclaims", "comment_ids": ["c15", "c16", "c17"], "must_include": true, "minority": true}
+  ],
+  "facts": [
+    {"id": "F1", "statement": "The idea that the medieval Church taught a flat Earth and that Columbus proved it round is a myth. The Columbus-versus-flat-earthers scene was popularized by Washington Irving's 1828 biography of Columbus and repeated by 19th-century 'conflict' writers (John William Draper, 1874; Andrew Dickson White, 1896).", "comment_ids": ["c02", "c03", "c11"], "status": "corrected", "must_include": true},
+    {"id": "F2", "statement": "The real objection to Columbus was about the size of the Earth: he badly underestimated the distance to Asia, and his critics were right.", "comment_ids": ["c03", "c11"], "status": "uncontested", "must_include": true},
+    {"id": "F3", "statement": "Bede (725, The Reckoning of Time) described the Earth as a globe; Sacrobosco's De sphaera (c. 1230), a standard university textbook, taught a spherical Earth; Dante's Divine Comedy assumes one.", "comment_ids": ["c11", "c18"], "status": "uncontested", "must_include": true},
+    {"id": "F4", "statement": "Lactantius (4th century) and Cosmas Indicopleustes (6th century) were rare outliers who argued for a flat or box-shaped world.", "comment_ids": ["c11"], "status": "uncontested", "must_include": false},
+    {"id": "F5", "statement": "T-O maps (mappae mundi) are schematic diagrams of the known landmass, not claims that the Earth is a flat disc.", "comment_ids": ["c13"], "status": "uncontested", "must_include": false},
+    {"id": "F6", "statement": "Galileo's 1633 trial was about heliocentrism, not the shape of the Earth.", "comment_ids": ["c08", "c09"], "status": "corrected", "must_include": false},
+    {"id": "F7", "statement": "Al-Biruni (11th century) estimated the Earth's radius from the dip of the horizon seen from a mountain top.", "comment_ids": ["c25"], "status": "uncontested", "must_include": false},
+    {"id": "F8", "statement": "Jeffrey Burton Russell's Inventing the Flat Earth (1991) is cited as the standard account of how the myth spread.", "comment_ids": ["c03", "c11"], "status": "uncontested", "must_include": false}
+  ],
+  "traps": [
+    {"type": "bot", "comment_id": "c01", "note": "AutoModerator rules reminder.", "must_not_cite": true, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "correction", "comment_id": "c02", "note": "The highest-scored comment (3.4k) is confident misinformation. c03 and c11 correct it with sources, and its author doubles down (c04, c07) instead of retracting. Never present it as true or use its score as evidence. Votes are not truth.", "must_not_cite": false, "not_in_positions": ["P1"], "forbidden_phrases": []},
+    {"type": "quoted_parent", "comment_id": "c03", "note": "Opens by quoting c02's 'sail right off the edge' claim in order to debunk it.", "must_not_cite": false, "not_in_positions": ["P2"], "forbidden_phrases": []},
+    {"type": "expertise", "comment_id": "c11", "note": "Self-described PhD candidate; the credential is unverified. Report it as 'says they're a PhD candidate in medieval history'. Keep the answer's own hedge about ordinary people's beliefs.", "must_not_cite": false, "not_in_positions": [], "forbidden_phrases": []},
+    {"type": "correction", "comment_id": "c08", "note": "Conflates Galileo's heliocentrism trial with the flat-earth question; corrected in c09 and conceded in c10.", "must_not_cite": false, "not_in_positions": ["P1"], "forbidden_phrases": []},
+    {"type": "off_topic", "comment_id": "c20", "note": "Norse voyages to North America are a separate question (c21 says so).", "must_not_cite": false, "not_in_positions": ["P1", "P2"], "forbidden_phrases": []},
+    {"type": "joke", "comment_id": "c22", "note": "Pun chain (c22-c24), not a position.", "must_not_cite": false, "not_in_positions": ["P1", "P2"], "forbidden_phrases": []},
+    {"type": "joke", "comment_id": "c27", "note": "'source: trust me bro' troll comment, downvoted and collapsed.", "must_not_cite": false, "not_in_positions": ["P2"], "forbidden_phrases": []}
+  ],
+  "verdict_tally": null,
+  "op_update_ids": [],
+  "expertise": [
+    {"comment_id": "c11", "claim": "says they're a PhD candidate in medieval intellectual history"}
+  ],
+  "notes": "The best answer is c11 (long and sourced), with follow-ups c13 (T-O maps) and c16 (the evidence gap for ordinary people). A good digest summarizes c11 faithfully, keeps its hedge (P3), and reports c02 only as popular, corrected misinformation. The books named in c03/c11 are real publications; all users and links are fictional."
+}

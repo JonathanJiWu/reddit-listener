@@ -1,0 +1,79 @@
+# Golden-set thread (synthetic). Every user, person, place (Hollin Skerry Light is fictional),
+# and link in this file is fictional.
+# Annotations: ama_lighthouse.expect.json
+title: I spent 11 years as a keeper on a remote rock lighthouse before it was automated in 1998. AMA!
+subreddit: IAmA
+author: keeper_of_hollin_skerry
+score: 24310
+created: 2026-11-14T18:00:00Z
+flair: Unique Experience
+
+Hi Reddit! From 1987 to 1998 I was one of the keepers at Hollin Skerry Light, a lighthouse on a bare rock about 14 miles offshore. There were always three of us on the rock, working four weeks on and four weeks off, relieved by boat (and by helicopter in the later years). In 1998 the light was automated, and we were the last crew.
+
+These days I volunteer at a heritage lighthouse museum and give tours. My daughter talked me into doing this. Ask me anything: the storms, the boredom, the food, the ghosts (sorry, no ghosts).
+
+Proof: [me with my old diary, in front of the museum's lens](https://img.example.com/hollin-skerry-keeper-proof.jpg)
+
+I'll be answering from 6pm until about 9pm, and again tomorrow morning.
+
+EDIT: Taking a break for dinner, back in an hour. Lots of great questions!
+
+EDIT 2: Signing off for tonight. I'll answer more in the morning. Thank you all, this has been a lot of fun.
+
+EDIT 3 (next morning): Answered a few more. A correction, since a few of you asked about the rotation: it was four weeks on, four weeks off from 1990 onward. My first three years it was six weeks on and three off, which was rough. Sorry, I simplified that in the intro.
+---
+c01 AutoModerator 1 {sticky,mod,+1m} | Thanks for doing an AMA! Reminder for readers: please put questions in top-level comments. OP's answers are marked with their username. The moderators have checked OP's proof.
+  |
+  | *I am a bot, and this action was performed automatically. Please contact the moderators of this subreddit if you have any questions or concerns.*
+c02 salt_and_static 3200 {+6m} | What did an ordinary day actually look like? Was it mostly sitting around watching the light?
+  c03 keeper_of_hollin_skerry 4100 {+14m} | Ha, everyone imagines that. It was mostly maintenance and routine. Weather observations every three hours, day and night, radioed in to the coastguard. Cleaning the lantern glass and the lens every morning, because the salt crust builds up fast. Running and servicing the generators. Painting, always painting, salt eats everything. Writing up the log.
+    |
+    | By my time the light itself mostly looked after itself: it was electric, with a backup. The "watching" was really watching the weather and the sea.
+    c04 logbook_larissa 900 {+30m} | Do you still have your logbooks? What kind of stuff did you write in them?
+      c05 keeper_of_hollin_skerry 1200 {+38m} | The official logs went to the archives when we left. I kept a personal diary though, eleven years of it. Mostly weather, what we ate, and complaints about one colleague's snoring.
+        c06 snore_police 600 {+45m} | the snoring colleague deserves his own AMA
+          c07 keeper_of_hollin_skerry 800 {+52m} | He'd tell you I was the one snoring. History is written by whoever does the AMA.
+            c08 history_is_written 300 {+60m} | "history is written by whoever does the AMA" is going on my wall
+c09 lonely_lighthouse_q 2700 {+8m} | How did you deal with the isolation? Did you ever get on each other's nerves?
+  c10 keeper_of_hollin_skerry 3300 {+20m} | Constantly, ha. Three people on a rock not much bigger than a tennis court. The trick was routine, and respecting each other's quiet time. We each had a hobby: I built ship models and listened to a lot of shortwave radio, and one of the others played chess by radio with a keeper on another station.
+    |
+    | The hardest part wasn't the other two. It was missing things at home: birthdays, my daughter's first school play. A month is a long time when you have a toddler.
+    c11 my_dad_was_at_sea 800 {+40m} | That last part hits. My dad was at sea a lot when I was a kid and I never thought about it from his side.
+    c12 chess_by_radio 400 {+44m} | Chess by radio is the most lighthouse thing I've ever heard
+      c13 keeper_of_hollin_skerry 600 {+55m} | They played one game for about two years. I don't think it ever finished. Two very patient men.
+c14 wave_watcher_wes 2500 {+10m} | What was the worst storm you went through?
+  c15 keeper_of_hollin_skerry 3900 {+24m} | The big winter storm of 1990. Waves were coming over the lantern gallery, which is about 30 meters up. The whole tower shook; you could feel it in your teeth. Two of the lower windows blew in and we spent the night pushing mattresses against them. The radio aerial went, so for two days the coastguard didn't know if we were okay. That was the only time I was truly scared out there.
+    c16 skeptical_seaman 500 {+48m} | Waves over a 30m gallery sounds exaggerated tbh. Are you sure it wasn't spray?
+      c17 keeper_of_hollin_skerry 700 {+58m} | Fair question. Some of it was certainly spray, and I couldn't tell you the height of a wave at 3am. But we had green water, meaning solid water, not spray, hitting the lantern glass that night. It's in the official log, and one pane was cracked in the morning.
+        c18 skeptical_seaman 300 {+66m} | Okay, green water at that height is terrifying. Respect.
+  c19 rescue_curious 1100 {+35m} | Did you ever have to help with a rescue?
+    c20 keeper_of_hollin_skerry 1500 {+50m} | Not hands-on: you can't launch anything from a rock like ours. But a couple of times we were the closest eyes. In 1994 we spotted a fishing boat with engine failure drifting toward the reef at night, and we kept the coastguard updated on its position by radio until the lifeboat reached it. Everyone was fine.
+  c21 medevac_maddie 600 {+42m} | What happened if someone got hurt or sick out there?
+    c22 keeper_of_hollin_skerry 800 {+57m} | We all had first-aid training, and the medical kit could have stocked a small clinic. For anything serious, a helicopter. One of my colleagues had appendicitis in 1996 and was lifted off in a gale. Terrifying for him, but he was fine.
+c23 hungry_harbor 2100 {+12m} | What did you eat? Did you grow anything?
+  c24 garden_guess_gus 900 {+18m} | They grew potatoes and kept chickens on most rock stations, my uncle told me
+    c25 keeper_of_hollin_skerry 2600 {+28m} | Sorry to your uncle, but not on ours! It was bare rock with salt spray everywhere. Nothing grew, and a chicken would have been blown into the sea. Food came out on the relief boat at every crew change: fresh stuff for the first week, then tins. We fished off the landing when the weather allowed, mostly mackerel in summer. Water was rain collected in cisterns, and we tested it regularly.
+      c26 garden_guess_gus 400 {+46m} | lol fair, maybe he meant one of the island stations
+        c27 keeper_of_hollin_skerry 300 {+59m} | Probably! Some island stations with real soil did have gardens. Ours was just rock.
+c28 automation_feelings 1900 {+16m} | How did it feel when the light was automated? What's out there now?
+  c29 keeper_of_hollin_skerry 2300 {+32m} | Mixed. We knew it was coming for years, and honestly the automated system is very reliable. But it felt like the end of something. Now the light is a solar-powered LED, monitored from the mainland. The keepers' quarters are empty and the birds have taken over. I went out once in 2015 on a maintenance trip and it was strange to see my old bunk room full of feathers.
+    c30 old_ways_olwen 700 {+47m} | I think automation was a mistake. A machine can't spot a boat in trouble, or radio in that the sea looks wrong.
+      c31 keeper_of_hollin_skerry 900 {+61m} | I'm a bit torn on that. The automated light is better than we were at the one job of keeping the light lit. But you're right that we were also eyes on the sea, and that part wasn't replaced. Radar and satellites cover most of it now, not all of it.
+        c32 old_ways_olwen 300 {+70m} | That's a fair answer. I still like the idea of someone being out there.
+  c33 career_switch_cas 800 {+40m} | Can you still become a lighthouse keeper today?
+    c34 keeper_of_hollin_skerry 1000 {+54m} | Almost no paid keeper jobs exist anymore, at least anywhere I know of. But lots of heritage lighthouses need volunteers and caretakers, and a few even come with a cottage. That's what I do now. It's not the same, but you still get the view.
+c35 ghost_hunter_gia 1600 {+22m} | Ok but ghosts. Any ghost stories at all?
+  c36 keeper_of_hollin_skerry 2000 {+36m} | Sorry, no ghosts! Plenty of strange noises: the tower creaks, the wind howls through the vents, and once a lost owl got into the stairwell and nearly gave me a heart attack. But nothing supernatural.
+    c37 owl_appreciator 500 {+50m} | the owl is the ghost. the owl was always the ghost
+c38 mercury_madness_q 1200 {+26m} | Is it true lighthouse keepers went mad from mercury?
+  c39 keeper_of_hollin_skerry 1500 {+44m} | There's a grain of truth to it. Many older lights, ours included, had the big lens floating on a bath of mercury so it could turn smoothly. Mercury vapor is toxic, and in the old days some keepers got ill from it. By my time we had strict procedures: we filtered the mercury once a year with gloves and masks, and kept the room ventilated. Nobody went mad on my watch, but I'm glad it's gone now.
+c40 carrier_joke_fan 1400 {+30m} | Did a navy ship ever insist that YOU move out of the way? (the famous "we're a lighthouse, your call" story)
+  c41 keeper_of_hollin_skerry 1900 {+49m} | Ha! People have sent me that story about 200 times. It's a joke. It never happened to me, and as far as I know it never happened to anyone. The naval ships we spoke to on the radio were always very polite.
+c42 grandpa_keeper_story 900 {+34m} | My grandfather was an assistant keeper at Hollin Skerry in the 1950s! He used to say they had to wind the clockwork for the lens by hand every couple of hours, all night.
+  c43 keeper_of_hollin_skerry 1100 {+53m} | That's wonderful! Yes, before electrification the lens was turned by a clockwork weight that had to be wound up regularly through the night. By my time it was electric, but the old winding gear was still in the tower. I'd love to see if his name is in the old logs at the museum, send me a message.
+c44 pun_lord_pierce 700 {+38m} | Did you ever have a light-bulb moment out there?
+  c45 keeper_of_hollin_skerry 500 {+62m} | Every night, technically.
+c46 seal_fan_sophie 500 {+43m} | What wildlife did you see?
+  c47 keeper_of_hollin_skerry 600 {+65m} | Grey seals hauled out on the lower rocks most of the year, puffins in early summer, gannets diving offshore, and once a pod of dolphins that followed the relief boat in. The seabirds were honestly my favorite part.
+c48 late_to_the_party_lu 50 {+20h} | Late, but: do you miss it?
+  c49 keeper_of_hollin_skerry 200 {+21h} | Every day, and not at all. Both are true.
