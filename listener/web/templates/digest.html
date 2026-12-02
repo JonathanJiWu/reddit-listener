@@ -1,0 +1,218 @@
+{% extends "base.html" %}
+{% from "_digest_macros.html" import sentence, section_block %}
+{% block title %}{{ doc.thread.title }} · Reddit Listener{% endblock %}
+{% block content %}
+{% set vq = ("&version=" ~ meta.version) if read_only else "" %}
+<header class="digest-head">
+  <p class="meta"><a href="/threads/{{ meta.thread_id }}">r/{{ doc.thread.subreddit }}</a> · {{ doc.coverage_note }}</p>
+  <h1>{{ doc.thread.title }}</h1>
+  <p class="meta">{{ "Offline digest" if doc.engine == "heuristic" else "AI-written digest" }}
+    · version {{ meta.version }}{% if meta.version != meta.current_version %} (current is {{ meta.current_version }}){% endif %}
+    · <a href="{{ doc.thread.url }}" rel="noreferrer" target="_blank">Open the thread on Reddit</a></p>
+</header>
+
+{% if read_only %}
+<div class="notice warning">
+  <p>You're looking at an earlier version ({{ meta.version }}).</p>
+  <div class="actions">
+    <form method="post" action="/digests/{{ meta.id }}/restore">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <input type="hidden" name="version" value="{{ meta.version }}">
+      <button type="submit">Restore this version</button>
+    </form>
+    <a href="/digests/{{ meta.id }}">Back to the current version</a>
+  </div>
+</div>
+{% endif %}
+{% if active_job %}
+<div class="notice" role="status">
+  <p>{{ active_job.kind|job_label }} in progress ({{ active_job.message }}). <a href="/jobs/{{ active_job.id }}">Follow it</a>;
+    edits you make meanwhile are kept in the history.</p>
+</div>
+{% endif %}
+{% if newer_snapshot %}
+<div class="notice">
+  <p>There's a newer capture of this thread from {{ newer_snapshot.captured_at|date }}.
+    <a href="/snapshots/{{ newer_snapshot.id }}">Make a digest of it</a> to hear what's new.</p>
+</div>
+{% endif %}
+
+{% if not read_only %}
+<section class="panel" aria-label="Audio">
+  {% if meta.status == "review" %}
+  <p><strong>Waiting for your review.</strong>
+    {% if doc.verification and doc.verification.errors %}{{ doc.verification.errors }} sentence{{ "s" if doc.verification.errors != 1 }} failed a check:
+    fix or delete {{ "them" if doc.verification.errors != 1 else "it" }} below, then approve.
+    {% else %}You asked to review digests before the audio is made.{% endif %}</p>
+  <form method="post" action="/digests/{{ meta.id }}/audio" class="actions">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="approve" value="1">
+    <button type="submit" class="primary">Approve and make the audio</button>
+  </form>
+  {% elif episode %}
+  <div class="actions">
+    <a class="button primary" href="/digests/{{ meta.id }}/listen">▶ Listen · {{ episode.duration_s|duration }}</a>
+    {% if episode_stale %}
+    <span class="hint">You changed the digest after this episode was made.</span>
+    <form method="post" action="/digests/{{ meta.id }}/audio">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button type="submit">Make new audio</button>
+    </form>
+    {% endif %}
+  </div>
+  {% else %}
+  <form method="post" action="/digests/{{ meta.id }}/audio" class="actions">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <span>No audio yet.</span>
+    <button type="submit" class="primary">Make the audio</button>
+  </form>
+  {% endif %}
+  {% if doc.script and doc.script.stale %}
+  <form method="post" action="/digests/{{ meta.id }}/script" class="actions">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <span class="hint">The listening script is older than your edits; it's rebuilt before the next audio.</span>
+    <button type="submit" class="small">Rebuild the script now</button>
+  </form>
+  {% endif %}
+</section>
+{% endif %}
+
+<nav class="tabs" aria-label="Digest views">
+  <a href="?view=digest{{ vq }}"{% if view in ("digest", "sources") %} aria-current="page"{% endif %}>Digest</a>
+  <a href="?view=script{{ vq }}"{% if view == "script" %} aria-current="page"{% endif %}>Listening script</a>
+  <a href="?view=history"{% if view == "history" %} aria-current="page"{% endif %}>History</a>
+  <a href="/digests/{{ meta.id }}/export.md{{ '?version=' ~ meta.version if read_only else '' }}">Download .md</a>
+</nav>
+
+{% if view in ("digest", "sources") %}
+  {% set ver = doc.verification %}
+  {% if ver %}
+  <section class="panel" aria-labelledby="checks-title">
+    <h2 id="checks-title">Checks</h2>
+    <p>{{ ver.summary }}</p>
+    {% set flagged = v.flagged %}
+    {% if flagged %}
+    <details{% if meta.status == "review" %} open{% endif %}>
+      <summary>{{ flagged|length }} sentence{{ "s" if flagged|length != 1 }} to look at</summary>
+      <ul class="review-list">
+        {% for loc, s in flagged %}
+        <li><span class="where">{{ v.location_label(loc) }} · {{ v.worst(s) }}</span>
+          <a href="{{ '?view=script' if loc.startswith('script:') else '' }}#s-{{ s.id }}">{{ v.plain(s)|truncate(150) }}</a>
+          <span class="hint">{{ s.flags|map(attribute="message")|join(" · ") }}</span></li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% endif %}
+    {% for f in ver.whole_digest %}<p class="hint">{{ f.message }}</p>{% endfor %}
+  </section>
+  {% endif %}
+
+  {% if not read_only %}
+  <p><label class="check edit-toggle"><input type="checkbox" id="edit-mode"> Edit mode: click any sentence to change or delete it</label></p>
+  {% endif %}
+  <article class="reading" id="digest-text">
+    {% if doc.tldr %}
+    <section class="tldr" aria-labelledby="tldr-title">
+      <h2 id="tldr-title">In short</h2>
+      <p>{% for s in doc.tldr %}{{ sentence(v, s) }} {% endfor %}</p>
+    </section>
+    {% endif %}
+    {% if v.tally %}<p class="tally">Verdicts: {{ v.tally }}</p>{% endif %}
+    {% for sec in doc.sections %}{{ section_block(v, sec, csrf, meta.id, read_only, doc.engine) }}{% endfor %}
+  </article>
+
+  {% if v.sources %}
+  <section class="sources" id="sources" aria-labelledby="sources-title">
+    <h2 id="sources-title">Sources</h2>
+    <ol>
+      {% for n, src in v.sources %}
+      <li id="src-{{ src.id }}" value="{{ n }}">
+        <a href="{{ src.url }}" rel="noreferrer" target="_blank">{{ v.who(src.author_key) }}</a>
+        {%- if src.score is not none %} · {{ src.score|num }} points{% endif %}
+        {%- if src.expertise %} · says they're {{ src.expertise }}{% endif %}
+        {%- if src.is_op %} · original poster{% endif %}<br>
+        {% if src.quote %}<q>{{ src.quote }}</q>{% else %}<span>{{ src.excerpt|truncate(260) }}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+{% elif view == "script" %}
+  {% if not doc.script %}
+  <p class="empty">There's no listening script yet.</p>
+  {% else %}
+  <p class="hint">This is what the audio says{% if doc.script.style == "two_hosts" %}, as a conversation between two hosts{% endif %}:
+    {{ doc.script.word_count|num }} words, about {{ ((doc.script.word_count or 0) / 150)|round|int }} minutes.
+    <a href="/digests/{{ meta.id }}/script.txt">Download as text</a>.</p>
+  {% if not read_only %}
+  <div class="actions">
+    <label class="check edit-toggle"><input type="checkbox" id="edit-mode"> Edit mode</label>
+    <form method="post" action="/digests/{{ meta.id }}/script">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button type="submit" class="small">Rebuild the script from the digest</button>
+    </form>
+  </div>
+  {% endif %}
+  <div class="reading" id="digest-text">
+    {% for ch in doc.script.chapters %}
+    <section class="script-chapter" id="ch-{{ ch.id }}" aria-labelledby="chh-{{ ch.id }}">
+      <h2 id="chh-{{ ch.id }}">{{ ch.title }}</h2>
+      {% for seg in ch.segments %}
+      <p class="segment">{% if seg.speaker != "narrator" %}<span class="speaker">{{ "Host A" if seg.speaker == "host_a" else "Host B" }}</span>{% endif %}
+        {% for s in seg.sentences %}{{ sentence(v, s, spoken=True) }} {% endfor %}</p>
+      {% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+{% elif view == "history" %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>Version</th><th>When</th><th>By</th><th>Change</th><th></th></tr></thead>
+    <tbody>
+    {% for row in versions %}
+    <tr>
+      <td>{{ row.version }}{% if row.version == meta.current_version %} <span class="badge ok">current</span>{% endif %}</td>
+      <td><time datetime="{{ row.created_at }}">{{ row.created_at|ago }}</time></td>
+      <td>{{ "You" if row.edited_by == "user" else "Listener" }}</td>
+      <td>{{ row.note or "" }}</td>
+      <td>{% if row.version != meta.current_version %}<a href="/digests/{{ meta.id }}?version={{ row.version }}">View</a>{% endif %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <h2>More</h2>
+  <div class="actions">
+    <a class="button small" href="/digests/{{ meta.id }}/export.json">Download the full data (.json)</a>
+    <form method="post" action="/digests/{{ meta.id }}/delete" data-confirm="Delete this digest and its audio? This can't be undone.">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button type="submit" class="small danger">Delete this digest</button>
+    </form>
+  </div>
+{% endif %}
+
+{% if not read_only %}
+<dialog id="edit-dialog" aria-labelledby="edit-title">
+  <form method="post" action="/digests/{{ meta.id }}/edit" id="edit-form">
+    <h2 id="edit-title">Edit sentence</h2>
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="sentence_id" id="edit-sid">
+    <input type="hidden" name="view" value="{{ view }}">
+    <input type="hidden" name="anchor" id="edit-anchor">
+    <p class="preview" id="edit-preview"></p>
+    <ul class="flags" id="edit-flags" hidden></ul>
+    <label for="edit-text">Text</label>
+    <textarea id="edit-text" name="text" required maxlength="2000"></textarea>
+    <p class="hint">Markers like <code>{{ "{{who:u3}}" }}</code> or <code>{{ "{{support:P2}}" }}</code> fill in names and
+      counts. Keep them, or write the words out yourself.</p>
+    <div class="actions">
+      <button type="submit" name="action" value="edit_sentence" class="primary">Save</button>
+      <button type="submit" name="action" value="delete_sentence" class="danger" formnovalidate id="edit-delete">Delete sentence</button>
+      <button type="button" id="edit-cancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="/static/review.js?v={{ version }}" defer></script>{% endblock %}

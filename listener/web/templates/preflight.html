@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}{{ snapshot.post.title }} · Reddit Listener{% endblock %}
+{% block content %}
+<header class="digest-head">
+  <p class="meta"><a href="/threads/{{ meta.thread_id }}">r/{{ snapshot.post.subreddit }}</a> · posted
+    {{ snapshot.post.created_utc|date }} by u/{{ snapshot.post.author }}</p>
+  <h1>{{ snapshot.post.title }}</h1>
+  <p class="meta">Captured {{ snapshot.captured_at|date }} · {{ snapshot.coverage.captured|num }} comments
+    {%- if snapshot.coverage.reported and snapshot.coverage.reported > snapshot.coverage.captured %}
+    of {{ snapshot.coverage.reported|num }} that Reddit reports{% endif %}
+    · <a href="{{ snapshot.url }}" rel="noreferrer" target="_blank">Open on Reddit</a></p>
+</header>
+
+{% set cov = snapshot.coverage %}
+{% if cov.partial or cov.unexpanded_comments or cov.mode == "visible" or snapshot.warnings %}
+<div class="notice warning">
+  <ul>
+    {% if cov.mode == "visible" %}<li>This capture has only the comments that were visible on the page.</li>{% endif %}
+    {% if cov.unexpanded_comments %}<li>About {{ cov.unexpanded_comments|num }} replies were not loaded
+      (hidden behind “more replies”).</li>{% endif %}
+    {% if cov.partial and not cov.unexpanded_comments %}<li>The capture is incomplete.</li>{% endif %}
+    {% for w in snapshot.warnings[:5] %}<li>{{ w }}</li>{% endfor %}
+  </ul>
+</div>
+{% endif %}
+{% if previous %}
+<p class="notice">Captured before on {{ previous.captured_at|date }} ({{ previous.comment_count|num }} comments).
+  The digest will include a “What's new” section.</p>
+{% endif %}
+{% if digests %}
+<p>Digests of this capture:
+  {% for d in digests %}<a href="/digests/{{ d.id }}">{{ d.created_at|date }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+{% endif %}
+
+<div class="preflight">
+  <form method="post" action="/snapshots/{{ snapshot.id }}/digest" id="options-form"
+        data-estimate-url="/ui/snapshots/{{ snapshot.id }}/estimate">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <fieldset>
+      <legend>Length</legend>
+      <div class="choices">
+        {% for key, label in (("quick", "Quick"), ("standard", "Standard"), ("deep", "Deep dive")) %}
+        <div class="choice">
+          <input type="radio" id="length-{{ key }}" name="length" value="{{ key }}"{% if options.length == key %} checked{% endif %}>
+          <label for="length-{{ key }}">{{ label }}<small>about {{ lengths[key] }} min</small></label>
+        </div>
+        {% endfor %}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Voices</legend>
+      <div class="choices">
+        <div class="choice"><input type="radio" id="style-narrator" name="style" value="narrator"{% if options.style == "narrator" %} checked{% endif %}>
+          <label for="style-narrator">One narrator</label></div>
+        <div class="choice"><input type="radio" id="style-two" name="style" value="two_hosts"{% if options.style == "two_hosts" %} checked{% endif %}>
+          <label for="style-two">Two hosts<small>a conversation</small></label></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Saying usernames aloud</legend>
+      <div class="choices">
+        <div class="choice"><input type="radio" id="names-main" name="names" value="main"{% if options.names == "main" %} checked{% endif %}>
+          <label for="names-main">Main participants<small>others by role</small></label></div>
+        <div class="choice"><input type="radio" id="names-roles" name="names" value="roles"{% if options.names == "roles" %} checked{% endif %}>
+          <label for="names-roles">Never<small>“a nurse”, “one commenter”</small></label></div>
+        <div class="choice"><input type="radio" id="names-always" name="names" value="always"{% if options.names == "always" %} checked{% endif %}>
+          <label for="names-always">Always</label></div>
+      </div>
+      <p class="hint">The written digest always shows usernames with links.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Which comments</legend>
+      <div class="choices">
+        <div class="choice"><input type="radio" id="coverage-top" name="coverage" value="top"{% if options.coverage == "top" %} checked{% endif %}>
+          <label for="coverage-top">Top-scoring</label></div>
+        <div class="choice"><input type="radio" id="coverage-all" name="coverage" value="all"{% if options.coverage == "all" %} checked{% endif %}>
+          <label for="coverage-all">All captured</label></div>
+      </div>
+      <p><label for="max-comments">Up to</label>
+        <input id="max-comments" name="max_comments" type="number" min="50" max="100000" step="50"
+               value="{{ options.max_comments }}" style="width:7rem"> comments (top-scoring, keeping reply chains whole)</p>
+    </fieldset>
+    <fieldset>
+      <legend>Focus <span class="hint">(optional)</span></legend>
+      <label for="focus" class="visually-hidden">Anything to focus on</label>
+      <input id="focus" name="focus" type="text" maxlength="500" style="width:100%"
+             placeholder="e.g. “the legal side” or “what people with kids said”" value="{{ options.focus or '' }}">
+    </fieldset>
+    <fieldset>
+      <legend>Before the audio</legend>
+      <label class="check"><input type="radio" name="review_gate" value="auto_hold"{% if options.review_gate == "auto_hold" %} checked{% endif %}>
+        Make the audio right away, unless a check fails</label>
+      <label class="check"><input type="radio" name="review_gate" value="always_review"{% if options.review_gate == "always_review" %} checked{% endif %}>
+        Let me review the digest first</label>
+      <label class="check"><input type="checkbox" name="make_audio"{% if options.make_audio %} checked{% endif %}>
+        Make an audio episode</label>
+      {% if engine != "heuristic" %}
+      <label class="check"><input type="checkbox" name="economy"{% if options.economy %} checked{% endif %}>
+        Economy: about half price for the reading step, but can take up to an hour</label>
+      {% endif %}
+    </fieldset>
+    <div class="actions">
+      <button type="submit" class="primary">Make the digest</button>
+      <a href="/">Cancel</a>
+    </div>
+  </form>
+
+  <aside class="panel estimate" aria-labelledby="estimate-title" aria-live="polite">
+    <h2 id="estimate-title">Estimate</h2>
+    {% if estimate.engine == "heuristic" %}
+    <p class="big">Free</p>
+    <p>Offline mode: no AI model, so the digest quotes commenters instead of summarizing them.</p>
+    {% else %}
+    <p class="big" id="est-cost">${{ "%.2f"|format(estimate.low_usd) }}–${{ "%.2f"|format(estimate.high_usd) }}</p>
+    <p class="hint">Claude API usage, billed to your key. Limit per digest: ${{ "%.2f"|format(max_cost) }}.</p>
+    <p class="notice warning" id="est-over"{% if not estimate.over_limit %} hidden{% endif %}>This may hit your cost
+      limit; choose fewer comments or raise the limit in Settings.</p>
+    {% endif %}
+    <dl class="facts">
+      <dt>Comments read</dt><dd id="est-selected">{{ estimate.comments_selected|num }}</dd>
+      <dt>Left out</dt><dd id="est-skipped">{{ estimate.comments_skipped|num }} by the limit, {{ estimate.comments_noise|num }} as noise</dd>
+      <dt>Takes</dt><dd id="est-minutes">{{ estimate.total_label }}</dd>
+      <dt>Thread type</dt><dd>{{ (estimate.thread_type or "discussion")|replace("_", " ") }}</dd>
+    </dl>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}<script src="/static/preflight.js?v={{ version }}" defer></script>{% endblock %}

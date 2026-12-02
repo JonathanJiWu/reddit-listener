@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% from "macros.html" import digest_card %}
+{% block title %}{{ thread.title }} · Reddit Listener{% endblock %}
+{% block content %}
+<header class="digest-head">
+  <p class="meta">r/{{ thread.subreddit }} · posted {{ thread.created_utc|date }}{% if thread.author %} by u/{{ thread.author }}{% endif %}</p>
+  <h1>{{ thread.title }}</h1>
+  <div class="actions">
+    <a class="button primary" href="/capture?url={{ thread.url|urlencode }}">Capture again</a>
+    <a class="button" href="{{ thread.url }}" rel="noreferrer" target="_blank">Open on Reddit</a>
+  </div>
+</header>
+
+<section aria-labelledby="digests-title">
+  <h2 id="digests-title">Digests</h2>
+  {% if digests %}
+  <ul class="cards">{% for d in digests %}{{ digest_card(d) }}{% endfor %}</ul>
+  {% else %}
+  <p class="empty">No digests of this thread yet.</p>
+  {% endif %}
+</section>
+
+<section aria-labelledby="captures-title">
+  <h2 id="captures-title">Captures</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Captured</th><th class="num">Comments</th><th>How</th><th></th></tr></thead>
+    <tbody>
+    {% for s in snapshots %}
+    <tr>
+      <td><time datetime="{{ s.captured_at }}">{{ s.captured_at|date }}</time>{% if s.partial %} <span class="badge warn">partial</span>{% endif %}</td>
+      <td class="num">{{ s.comment_count|num }}{% if s.reported_count and s.reported_count > s.comment_count %} of {{ s.reported_count|num }}{% endif %}</td>
+      <td>{{ {"extension": "Extension", "file_import": "Imported file"}.get(s.source, s.source) }}{% if s.mode == "visible" %} (visible page only){% endif %}</td>
+      <td><a href="/snapshots/{{ s.id }}">Make a digest</a></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+
+<hr>
+<form method="post" action="/threads/{{ thread.id }}/delete" data-confirm="Delete this thread with all its captures, digests and episodes? This can't be undone.">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <button type="submit" class="danger small">Delete this thread and everything made from it</button>
+</form>
+{% endblock %}

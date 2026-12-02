@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Jobs · Reddit Listener{% endblock %}
+{% block content %}
+<h1>Jobs</h1>
+{% if jobs %}
+<div class="table-wrap"><table>
+  <thead><tr><th>What</th><th>Status</th><th>Message</th><th class="num">Cost</th><th>Started</th></tr></thead>
+  <tbody>
+  {% for job in jobs %}
+  <tr>
+    <td><a href="/jobs/{{ job.id }}">{{ job.kind|job_label }}</a>{% if job.title %}<br><span class="meta">{{ job.title }}</span>{% endif %}</td>
+    <td><span class="badge{% if job.status == 'failed' %} error{% elif job.status == 'done' %} ok{% elif job.status in ('running', 'queued') %} accent{% endif %}">{{ job.status }}</span>
+      {% if job.status in ("running", "queued", "cancelling") %}<progress max="1" value="{{ job.progress or 0 }}">{{ job.progress|percent }}</progress>{% endif %}</td>
+    <td>{{ job.error or job.message or "" }}</td>
+    <td class="num">{{ job.cost_usd|usd }}</td>
+    <td><time datetime="{{ job.created_at }}">{{ job.created_at|ago }}</time></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}
+<p class="empty">No jobs yet.</p>
+{% endif %}
+<p class="hint">Total API cost so far: {{ (costs.usd or 0)|usd }} over {{ (costs.calls or 0)|num }} model calls.</p>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% macro sentence(v, s, spoken=False) -%}
+{% set w = v.worst(s) %}
+<span class="s{% if w %} flag-{{ w }}{% endif %}{% if s.edited %} edited{% endif %}" id="s-{{ s.id }}" data-sid="{{ s.id }}" data-text="{{ s.text }}" data-flags='{{ s.flags|map(attribute="message")|list|tojson }}'{% if s.flags %} title="{{ s.flags|map(attribute='message')|join(' · ') }}"{% endif %}>{% if spoken %}{{ v.spoken(s) }}{% else %}{{ v.html(s) }}{% endif %}</span>
+{%- for cid, n in v.cites(s) %}<a class="cite" href="#src-{{ cid }}" aria-label="Source {{ n }}">{{ n }}</a>{% endfor %}
+{%- endmacro %}
+
+{% macro point(v, p) -%}
+<li class="point kind-{{ p.kind }} rel-{{ p.relation }}">
+  <span class="kind">{% if p.relation not in ("main", "answer") %}{{ p.relation|relation_label }} · {% endif %}{{ p.kind|kind_label }}</span>
+  <p>{% for s in p.sentences %}{{ sentence(v, s) }} {% endfor %}</p>
+  {% set src = v.point_quote(p) %}
+  {% if src %}
+  <blockquote cite="{{ src.url }}">
+    <p>“{{ src.quote }}”</p>
+    <footer>— <a href="{{ src.url }}" rel="noreferrer" target="_blank">{{ v.who(src.author_key) }}</a>{% if src.score is not none %} · {{ src.score|num }} points{% endif %}</footer>
+  </blockquote>
+  {% endif %}
+  {% if p.sub_points %}
+  <ul class="sub-points">{% for sp in p.sub_points %}{{ point(v, sp) }}{% endfor %}</ul>
+  {% endif %}
+</li>
+{%- endmacro %}
+
+{% macro section_block(v, sec, csrf, digest_id, read_only, engine) -%}
+<section class="digest-section{% if sec.hidden %} is-hidden{% endif %}" id="sec-{{ sec.id }}" aria-labelledby="h-{{ sec.id }}">
+  <header>
+    <h2 id="h-{{ sec.id }}">{{ sec.title }}</h2>
+    {% if sec.hidden %}<span class="badge">Hidden from the audio and exports</span>{% endif %}
+    {% if sec.confidence == "low" %}<span class="badge warn" title="Several sentences here failed a check">Low confidence</span>{% endif %}
+    {% if sec.stats_line %}<p class="stats">{{ sec.stats_line }}</p>{% endif %}
+    {% if not read_only %}
+    <details class="section-tools">
+      <summary>Section options</summary>
+      <form method="post" action="/digests/{{ digest_id }}/edit" class="actions">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="section_id" value="{{ sec.id }}">
+        <input type="hidden" name="anchor" value="sec-{{ sec.id }}">
+        <button type="submit" name="action" value="{{ 'show_section' if sec.hidden else 'hide_section' }}" class="small">{{ "Show" if sec.hidden else "Hide" }} this section</button>
+        <button type="submit" name="action" value="move_up" class="small">Move up</button>
+        <button type="submit" name="action" value="move_down" class="small">Move down</button>
+      </form>
+      {% if engine != "heuristic" %}
+      <form method="post" action="/digests/{{ digest_id }}/rewrite" class="row">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="section_id" value="{{ sec.id }}">
+        <label for="instr-{{ sec.id }}" class="visually-hidden">How should this section change?</label>
+        <input type="text" id="instr-{{ sec.id }}" name="instruction" maxlength="500" placeholder="Optional: how should it change?">
+        <button type="submit" class="small">Rewrite this section</button>
+      </form>
+      {% endif %}
+    </details>
+    {% endif %}
+  </header>
+  {% if sec.intro %}<p class="intro">{% for s in sec.intro %}{{ sentence(v, s) }} {% endfor %}</p>{% endif %}
+  {% if sec.points %}
+  <ul class="points">{% for p in sec.points %}{{ point(v, p) }}{% endfor %}</ul>
+  {% endif %}
+</section>
+{%- endmacro %}

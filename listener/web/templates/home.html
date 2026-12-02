@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% from "macros.html" import job_item, digest_card, import_form %}
+{% block content %}
+<section class="hero" aria-labelledby="start-title">
+  <h1 id="start-title">Turn a Reddit thread into a digest you can listen to</h1>
+  <form action="/capture" method="get" class="stack">
+    <label for="url">Thread link</label>
+    <div class="row">
+      <input id="url" name="url" type="url" inputmode="url" required autocomplete="off" autofocus
+             placeholder="https://www.reddit.com/r/…/comments/…">
+      <button type="submit" class="primary">Capture</button>
+    </div>
+    <p class="hint">The capture extension reads the thread in your own browser, where you're logged in to Reddit.
+      Not set up yet? <a href="/settings#extension">Connect the extension</a>.</p>
+  </form>
+  <details class="panel">
+    <summary>Import a saved thread file instead</summary>
+    {{ import_form(csrf) }}
+  </details>
+</section>
+
+{% if jobs %}
+<section aria-labelledby="jobs-title">
+  <h2 id="jobs-title">In progress</h2>
+  <ul class="job-list" data-refresh="5">
+    {% for job in jobs %}{{ job_item(job) }}{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if failed_jobs %}
+<section aria-labelledby="failed-title">
+  <h2 id="failed-title">Recently failed</h2>
+  <ul class="job-list">
+    {% for job in failed_jobs %}{{ job_item(job) }}{% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section aria-labelledby="recent-title">
+  <h2 id="recent-title">Recent digests</h2>
+  {% if digests %}
+  <ul class="cards">
+    {% for d in digests %}{{ digest_card(d) }}{% endfor %}
+  </ul>
+  <p><a href="/library">Everything in your library →</a></p>
+  {% else %}
+  <p class="empty">No digests yet. Paste a thread link above to make your first one.</p>
+  {% endif %}
+</section>
+
+{% if engine == "heuristic" %}
+<aside class="notice" aria-label="Offline mode">
+  <p><strong>Offline mode.</strong> Without an Anthropic API key, digests are put together by simple rules: they
+    quote commenters and count opinions, but don't summarize in their own words.
+    Add <code>ANTHROPIC_API_KEY</code> to <code>.env</code> for written summaries.</p>
+</aside>
+{% endif %}
+{% endblock %}

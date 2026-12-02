@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Listen: {{ doc.thread.title }} · Reddit Listener{% endblock %}
+{% block content %}
+<header class="digest-head">
+  <p class="meta">r/{{ doc.thread.subreddit }} · <a href="/digests/{{ meta.id }}">Read and edit the digest</a>
+    · <a href="{{ doc.thread.url }}" rel="noreferrer" target="_blank">Thread on Reddit</a></p>
+  <h1>{{ doc.thread.title }}</h1>
+</header>
+
+{% if not episode %}
+<section class="panel">
+  {% if active_job %}
+  <p>The audio is being made. <a href="/jobs/{{ active_job.id }}">Follow its progress</a>.</p>
+  {% elif meta.status == "review" %}
+  <p>This digest is waiting for your review before the audio is made. <a href="/digests/{{ meta.id }}">Review it</a>.</p>
+  {% else %}
+  <form method="post" action="/digests/{{ meta.id }}/audio" class="actions">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <span>There's no audio for this digest yet.</span>
+    <button type="submit" class="primary">Make the audio</button>
+  </form>
+  {% endif %}
+</section>
+{% else %}
+<div class="listen-layout">
+  <div>
+    <section class="player" id="player" aria-label="Player" data-episode="{{ episode.id }}"
+             data-title="{{ episode.title }}" data-subreddit="r/{{ doc.thread.subreddit }}">
+      <p class="now" id="now-playing" aria-live="polite">{{ transcript[0].title if transcript else episode.title }}</p>
+      <audio id="audio" controls preload="metadata" src="/media/{{ episode.id }}.mp3">
+        <a href="/media/{{ episode.id }}.mp3">Download the episode</a>
+      </audio>
+      <div class="controls">
+        <button type="button" class="small" data-skip="-15" aria-label="Back 15 seconds">−15 s</button>
+        <button type="button" class="small" data-skip="30" aria-label="Forward 30 seconds">+30 s</button>
+        <label>Speed
+          <select id="speed">
+            {% for rate in (0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0) %}
+            <option value="{{ rate }}"{% if rate == 1.0 %} selected{% endif %}>{{ rate }}×</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label>Sleep timer
+          <select id="sleep">
+            <option value="">Off</option>
+            <option value="chapter">End of chapter</option>
+            <option value="15">15 min</option>
+            <option value="30">30 min</option>
+            <option value="45">45 min</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" id="follow" checked> Follow along</label>
+      </div>
+    </section>
+    {% if episode_stale %}
+    <form method="post" action="/digests/{{ meta.id }}/audio" class="notice actions">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <span>The digest was edited after this episode was made.</span>
+      <button type="submit" class="small">Make new audio</button>
+    </form>
+    {% endif %}
+    <article class="transcript" id="transcript" aria-label="Transcript">
+      {% for ch in transcript %}
+      <section id="tc-{{ loop.index0 }}" aria-labelledby="tch-{{ loop.index0 }}">
+        <h2 id="tch-{{ loop.index0 }}">{{ ch.title }}</h2>
+        {% for para in ch.paragraphs %}
+        <p>{% if para.speaker and para.speaker != "narrator" %}<span class="speaker">{{ "Host A" if para.speaker == "host_a" else "Host B" }}</span>{% endif %}
+          {% for s in para.sentences %}<span class="t" data-start="{{ '%.2f'|format(s.start) }}" data-end="{{ '%.2f'|format(s.end) }}">{{ s.text }}</span> {% endfor %}</p>
+        {% endfor %}
+      </section>
+      {% endfor %}
+    </article>
+  </div>
+  <aside>
+    <section class="panel" aria-labelledby="chapters-title">
+      <h2 id="chapters-title">Chapters</h2>
+      <ol class="chapters" id="chapters">
+        {% for ch in transcript %}
+        <li><button type="button" data-seek="{{ '%.2f'|format(ch.start) }}" data-index="{{ loop.index0 }}">
+          <span>{{ ch.title }}</span> <time>{{ ch.start|duration }}</time></button></li>
+        {% endfor %}
+      </ol>
+    </section>
+    <section class="panel" aria-labelledby="episode-title">
+      <h2 id="episode-title">This episode</h2>
+      <dl class="facts">
+        <dt>Length</dt><dd>{{ episode.duration_s|duration }}</dd>
+        <dt>Made</dt><dd>{{ episode.created_at|ago }}</dd>
+        <dt>Voice</dt><dd>{{ (episode.voices or {}).values()|map("voice_label")|join(", ") or episode.engine }}</dd>
+        <dt>From</dt><dd>digest version {{ episode.digest_version }}</dd>
+      </dl>
+      <form method="post" action="/episodes/{{ episode.id }}/feed" class="actions">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="in_feed" value="{{ '0' if episode.in_feed else '1' }}">
+        <button type="submit" class="small">{{ "Remove from" if episode.in_feed else "Add to" }} podcast feed</button>
+      </form>
+      <p class="actions">
+        <a class="button small" href="/media/{{ episode.id }}.mp3" download>Download MP3</a>
+        <a class="button small" href="/media/{{ episode.id }}.vtt" download>Transcript (.vtt)</a>
+      </p>
+      {% if episodes|length > 1 %}
+      <details>
+        <summary>Other episodes ({{ episodes|length - 1 }})</summary>
+        <ul>
+          {% for e in episodes if e.id != episode.id %}
+          <li><a href="?episode={{ e.id }}">{{ e.created_at|date }} · {{ e.duration_s|duration }}</a></li>
+          {% endfor %}
+        </ul>
+      </details>
+      {% endif %}
+      <form method="post" action="/episodes/{{ episode.id }}/delete" data-confirm="Delete this episode's audio?">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button type="submit" class="link-button danger">Delete this episode</button>
+      </form>
+    </section>
+  </aside>
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}{% if episode %}<script src="/static/player.js?v={{ version }}" defer></script>{% endif %}{% endblock %}

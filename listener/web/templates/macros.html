@@ -1,0 +1,37 @@
+{% macro job_item(job) -%}
+<li class="job-row" data-job="{{ job.id }}" data-status="{{ job.status }}">
+  <div class="row"><a href="/jobs/{{ job.id }}"><strong>{{ job.kind|job_label }}</strong>{% if job.title %}: {{ job.title }}{% endif %}</a>
+    <span class="badge{% if job.status == 'failed' %} error{% elif job.status == 'done' %} ok{% endif %}" data-role="status">{{ job.status }}</span></div>
+  {% if job.status in ("queued", "running", "cancelling") %}
+  <progress max="1" value="{{ job.progress or 0 }}" aria-label="Progress" data-role="progress">{{ job.progress|percent }}</progress>
+  {% endif %}
+  <span class="meta" data-role="message">{{ job.error or job.message or "" }}</span>
+</li>
+{%- endmacro %}
+
+{% macro digest_card(d) -%}
+<li class="card">
+  <h3><a href="/digests/{{ d.id }}">{{ d.title }}</a></h3>
+  <p class="meta">r/{{ d.subreddit }} · {{ d.comment_count|num }} comments · captured {{ d.captured_at|date }}</p>
+  <p class="meta">
+    {% if d.status == "review" %}<span class="badge warn">Needs review</span>{% endif %}
+    {% if d.engine == "heuristic" %}<span class="badge">Offline</span>{% endif %}
+  </p>
+  <div class="actions">
+    {% if d.episode %}<a class="button primary small" href="/digests/{{ d.id }}/listen">▶ Listen · {{ d.episode.duration_s|duration }}</a>{% endif %}
+    <a class="button small" href="/digests/{{ d.id }}">Read</a>
+  </div>
+</li>
+{%- endmacro %}
+
+{% macro import_form(csrf, next="/") -%}
+<form action="/import" method="post" enctype="multipart/form-data" class="stack">
+  <input type="hidden" name="csrf" value="{{ csrf }}">
+  <input type="hidden" name="next" value="{{ next }}">
+  <div>
+    <label for="import-file">Thread file (.json or .json.gz)</label><br>
+    <input id="import-file" name="file" type="file" accept=".json,.gz,application/json,application/gzip" required>
+  </div>
+  <button type="submit">Import file</button>
+</form>
+{%- endmacro %}

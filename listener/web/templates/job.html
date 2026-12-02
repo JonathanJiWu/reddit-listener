@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}{{ job.kind|job_label }} · Reddit Listener{% endblock %}
+{% block main_class %}narrow{% endblock %}
+{% block content %}
+<section id="job" data-job="{{ job.id }}" data-events="/jobs/{{ job.id }}/events" data-status="{{ job.status }}"
+         data-last-log="{{ logs[-1].id if logs else 0 }}">
+  <p class="meta">{{ job.kind|job_label }} · started {{ job.created_at|ago }}</p>
+  <h1>{{ title or (job.kind|job_label) }}</h1>
+  <progress id="job-progress" max="1" value="{{ payload.progress }}" aria-describedby="job-message">{{ payload.progress|percent }}</progress>
+  <p><strong id="job-status">{{ payload.status|capitalize }}</strong> · <span id="job-message">{{ payload.error or payload.message }}</span>
+    <span id="job-cost" class="hint"{% if not payload.cost_usd %} hidden{% endif %}>· {{ payload.cost_usd|usd }} so far</span></p>
+
+  <div class="actions" id="job-actions">
+    {% if payload.status in ("queued", "running") %}
+    <form method="post" action="/jobs/{{ job.id }}/cancel">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button type="submit">Cancel</button>
+    </form>
+    {% endif %}
+    {% if payload.status in ("failed", "cancelled") %}
+    <form method="post" action="/jobs/{{ job.id }}/retry">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <button type="submit" class="primary">Try again</button>
+    </form>
+    <span class="hint">Finished steps are reused, so trying again is quick and doesn't pay twice.</span>
+    {% endif %}
+    <a class="button primary" id="job-next" href="{{ payload.redirect or '#' }}"{% if not payload.redirect %} hidden{% endif %}>Continue →</a>
+    {% if payload.digest_id %}<a class="button" href="/digests/{{ payload.digest_id }}">Open the digest</a>{% endif %}
+  </div>
+</section>
+
+<section aria-labelledby="log-title">
+  <h2 id="log-title">What happened</h2>
+  <ol class="log" id="job-log">
+    {% for row in logs %}
+    <li class="{{ row.level }}"><time datetime="{{ row.ts }}">{{ row.ts[11:19] }}</time>
+      {% if row.level == "error" and "\n" in row.message %}<pre>{{ row.message }}</pre>{% else %}<span>{{ row.message }}</span>{% endif %}</li>
+    {% endfor %}
+  </ol>
+</section>
+
+{% if runs %}
+<details class="panel">
+  <summary>Model calls ({{ runs|length }})</summary>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Step</th><th>Model</th><th class="num">In</th><th class="num">Out</th><th class="num">Cost</th><th class="num">Time</th></tr></thead>
+    <tbody>
+    {% for r in runs %}
+      <tr><td>{{ r.stage }}</td><td>{{ r.model or "–" }}</td><td class="num">{{ r.input_tokens|num }}</td>
+        <td class="num">{{ r.output_tokens|num }}</td><td class="num">{{ r.cost_usd|usd }}</td>
+        <td class="num">{{ "%.1f"|format(r.duration_ms / 1000) }} s</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</details>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="/static/job.js?v={{ version }}" defer></script>{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "macros.html" import digest_card %}
+{% block title %}Library · Reddit Listener{% endblock %}
+{% block content %}
+<h1>Library</h1>
+<form method="get" action="/library" role="search" class="row">
+  <label for="q" class="visually-hidden">Search by title or subreddit</label>
+  <input type="search" id="q" name="q" value="{{ q }}" placeholder="Search by title or subreddit">
+  <button type="submit">Search</button>
+  {% if q %}<a href="/library">Clear</a>{% endif %}
+</form>
+{% if digests %}
+<ul class="cards" style="margin-top:1rem">
+  {% for d in digests %}{{ digest_card(d) }}{% endfor %}
+</ul>
+{% elif q %}
+<p class="empty">Nothing matches “{{ q }}”.</p>
+{% else %}
+<p class="empty">Your library is empty. <a href="/">Capture a thread</a> to get started.</p>
+{% endif %}
+{% endblock %}

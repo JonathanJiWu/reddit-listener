@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Reddit Listener{% endblock %}</title>
+  <meta name="theme-color" content="#1f5f5b">
+  <meta name="csrf-token" content="{{ csrf }}">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/static/style.css?v={{ version }}">
+  <script src="/static/app.js?v={{ version }}" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="/"><img src="/static/icon.svg" alt="" width="28" height="28">Reddit Listener</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/"{% if path == "/" %} aria-current="page"{% endif %}>Home</a></li>
+          <li><a href="/library"{% if path.startswith("/library") or path.startswith("/threads") %} aria-current="page"{% endif %}>Library</a></li>
+          <li><a href="/jobs"{% if path.startswith("/jobs") %} aria-current="page"{% endif %}>Jobs{% if active_jobs %}<span class="count" aria-label="{{ active_jobs }} running">{{ active_jobs }}</span>{% endif %}</a></li>
+          <li><a href="/settings"{% if path.startswith("/settings") %} aria-current="page"{% endif %}>Settings</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="{% block main_class %}{% endblock %}">
+    {% if flash %}
+    <div class="notice {{ flash.kind }}" role="{{ 'alert' if flash.kind == 'error' else 'status' }}">
+      <p>{{ flash.message }}</p>
+    </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <p>Reddit Listener {{ version }} · Digests are automatic summaries: check the original thread before relying on them.</p>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

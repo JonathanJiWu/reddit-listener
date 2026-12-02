@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "macros.html" import import_form %}
+{% block title %}Capture · Reddit Listener{% endblock %}
+{% block main_class %}narrow{% endblock %}
+{% block content %}
+<h1>Capture this thread</h1>
+<p class="meta"><a href="{{ url }}" rel="noreferrer" target="_blank">{{ url }}</a></p>
+{% if link.kind == "comment" %}
+<p class="hint">This links to one comment. The extension captures that comment's discussion; paste the thread's
+  own link to capture everything.</p>
+{% endif %}
+{% if thread %}
+<div class="notice">
+  <p>You've captured this thread before (last on {{ snapshots[0].captured_at|date }}). A new capture lets the
+    digest point out what's new. <a href="/threads/{{ thread.id }}">See earlier captures and digests</a>.</p>
+</div>
+{% endif %}
+
+<section class="panel" id="extension-capture" aria-labelledby="ext-title"
+         data-url="{{ url }}" data-server="{{ server_url }}">
+  <h2 id="ext-title">With the browser extension</h2>
+  <p id="ext-status" role="status" aria-live="polite">Looking for the Reddit Listener extension…</p>
+  <progress id="ext-progress" max="1" hidden></progress>
+  <p id="ext-detail" class="hint" aria-live="polite"></p>
+  <div class="row">
+    <label for="ext-max">Load up to</label>
+    <select id="ext-max">
+      <option value="500">500 comments</option>
+      <option value="2000" selected>2,000 comments</option>
+      <option value="5000">5,000 comments</option>
+      <option value="20000">20,000 comments</option>
+    </select>
+    <button type="button" id="ext-start" class="primary" disabled>Capture with the extension</button>
+  </div>
+  <p class="hint">The extension opens the thread in your browser, expands the “more replies” links and sends
+    the result here. It never sends your Reddit login.</p>
+</section>
+
+<section class="panel" aria-labelledby="manual-title">
+  <h2 id="manual-title">Without the extension</h2>
+  {% if json_url %}
+  <ol class="stack">
+    <li>Open <a href="{{ json_url }}" target="_blank" rel="noreferrer">this thread's data</a> in a browser where
+      you're logged in to Reddit.</li>
+    <li>Save the page as a file (<kbd>Ctrl</kbd>+<kbd>S</kbd> or <kbd>⌘</kbd>+<kbd>S</kbd>).</li>
+    <li>Import the file:
+      {{ import_form(csrf, "/capture?url=" ~ (url|urlencode)) }}
+    </li>
+  </ol>
+  <p class="hint">A saved page includes up to about 500 comments. The extension also loads the replies that
+    Reddit hides behind “more replies”.</p>
+  {% else %}
+  <p>This is a share link, which only a browser can open. Open it, copy the address it lands on, and paste that
+    instead, or use the extension, which follows share links for you.</p>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/capture.js?v={{ version }}" defer></script>{% endblock %}
