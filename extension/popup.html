@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reddit Listener</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <header class="app-header">
+      <img src="icons/icon-32.png" alt="" width="20" height="20">
+      <h1>Reddit Listener</h1>
+    </header>
+
+    <main>
+      <section class="card" aria-labelledby="capture-heading">
+        <h2 id="capture-heading">Capture</h2>
+
+        <p id="capture-unavailable" class="muted">
+          Open a Reddit thread in this tab to capture it here, or use the Capture button in the Listener app.
+        </p>
+
+        <div id="capture-available" hidden>
+          <p id="thread-title" class="thread-title"></p>
+          <div class="button-row">
+            <button id="capture-button" type="button" class="primary">Capture this thread</button>
+            <button id="cancel-button" type="button" hidden>Cancel</button>
+          </div>
+
+          <div id="progress-block" class="progress-block" hidden>
+            <progress id="capture-progress" aria-labelledby="capture-phase"></progress>
+            <p id="capture-phase" class="phase" role="status" aria-live="polite" aria-atomic="true"></p>
+            <p id="capture-detail" class="detail"></p>
+          </div>
+
+          <p id="capture-error" class="error" role="alert" hidden></p>
+          <p id="capture-done" class="done" role="status" hidden>
+            <span id="capture-done-text"></span>
+            <a id="open-link" href="#" target="_blank" rel="noopener">Open in Listener</a>
+          </p>
+        </div>
+      </section>
+
+      <details id="settings-details" class="card">
+        <summary>Settings</summary>
+        <form id="settings-form" novalidate>
+          <div class="field">
+            <label for="backend-url">Listener app address</label>
+            <input id="backend-url" name="backendUrl" type="url" inputmode="url" autocomplete="url" spellcheck="false"
+                   required aria-describedby="backend-url-hint">
+            <p id="backend-url-hint" class="hint">Usually http://localhost:8000. Any other address asks for permission to contact it.</p>
+          </div>
+
+          <div class="field">
+            <label for="device-token">Device token</label>
+            <div class="input-row">
+              <input id="device-token" name="deviceToken" type="password" autocomplete="off" spellcheck="false"
+                     aria-describedby="device-token-hint">
+              <button id="toggle-token" type="button" aria-controls="device-token" aria-pressed="false" aria-label="Show token">Show</button>
+            </div>
+            <p id="device-token-hint" class="hint">Copy it from the Settings page of the Listener app.</p>
+          </div>
+
+          <div class="field">
+            <label for="max-comments">Max comments per capture</label>
+            <select id="max-comments" name="maxComments" aria-describedby="max-comments-hint">
+              <option value="500">500</option>
+              <option value="2000">2,000 (default)</option>
+              <option value="5000">5,000</option>
+              <option value="unlimited">Unlimited</option>
+            </select>
+            <p id="max-comments-hint" class="hint">Highest-scoring branches are loaded first. A capture also stops after 150 requests to Reddit.</p>
+          </div>
+
+          <fieldset class="field">
+            <legend>Mode</legend>
+            <label class="choice">
+              <input type="radio" name="mode" value="full" aria-describedby="mode-full-hint">
+              <span>Full</span>
+            </label>
+            <p id="mode-full-hint" class="hint indent">Loads the thread and its hidden replies from Reddit, one paced request at a time.</p>
+            <label class="choice">
+              <input type="radio" name="mode" value="visible" aria-describedby="mode-visible-hint">
+              <span>Visible</span>
+            </label>
+            <p id="mode-visible-hint" class="hint indent">Reads only the comments shown on the page. No extra requests; the app marks it as partial.</p>
+          </fieldset>
+
+          <div class="field">
+            <label for="delay-ms">Pause between Reddit requests (ms)</label>
+            <input id="delay-ms" name="delayMs" type="number" min="500" max="60000" step="100" inputmode="numeric"
+                   aria-describedby="delay-hint">
+            <p id="delay-hint" class="hint">At least 500. The default, 1000, is about one request per second.</p>
+          </div>
+
+          <div class="button-row">
+            <button type="submit" class="primary">Save</button>
+            <button id="test-button" type="button">Test connection</button>
+          </div>
+          <p id="settings-status" class="status" role="status" aria-live="polite"></p>
+        </form>
+      </details>
+    </main>
+
+    <script src="lib/settings.js"></script>
+    <script src="lib/capture-core.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

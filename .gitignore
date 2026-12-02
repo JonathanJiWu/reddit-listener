@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Local app data: database, captured threads, audio, downloaded voice models
+/data/
+.env
+
+# Real captured threads and eval reports stay private (never commit other people's content)
+evals/captured/
+evals/reports/
+
+# Node / editors
+node_modules/
+.DS_Store
+.idea/
+.vscode/
