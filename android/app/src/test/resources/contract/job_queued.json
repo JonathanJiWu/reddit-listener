@@ -1,0 +1,17 @@
+{
+  "job": {
+    "cost_usd": 0.0,
+    "digest_id": null,
+    "error": null,
+    "finished": false,
+    "id": "job_u6ztlmzsci",
+    "kind": "digest",
+    "message": "Waiting to start",
+    "progress": 0.0,
+    "redirect": null,
+    "result": {},
+    "stage": null,
+    "status": "queued",
+    "target": null
+  }
+}

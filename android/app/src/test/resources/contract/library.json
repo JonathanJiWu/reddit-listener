@@ -1,0 +1,33 @@
+{
+  "active_jobs": 0,
+  "items": [
+    {
+      "captured_at": "2026-12-01T12:00:00Z",
+      "comment_count": 11,
+      "created_at": "2026-12-03T01:36:10Z",
+      "current_version": 1,
+      "episode": {
+        "audio_path": "/api/v1/episodes/ep_dyjdm6lzfy/audio",
+        "created_at": "2026-12-03T01:36:16Z",
+        "digest_id": "dg_brv2kuxvme",
+        "digest_version": 1,
+        "duration_s": 187.94683333333333,
+        "finished": false,
+        "id": "ep_dyjdm6lzfy",
+        "in_feed": true,
+        "mime": "audio/mpeg",
+        "position_s": 0.0,
+        "size_bytes": 2260110,
+        "title": "Should I pay off my 4% car loan early or invest the money?"
+      },
+      "id": "dg_brv2kuxvme",
+      "snapshot_id": "sn_f69e0feb93e3b0d9",
+      "status": "ready",
+      "subreddit": "personalfinance",
+      "thread_id": "pf1",
+      "thread_url": "https://www.reddit.com/r/personalfinance/comments/pf1/should_i_pay_off_my_4_car_loan/",
+      "title": "Should I pay off my 4% car loan early or invest the money?",
+      "updated_at": "2026-12-03T01:36:10Z"
+    }
+  ]
+}

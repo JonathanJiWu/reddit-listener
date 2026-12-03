@@ -1,0 +1,7 @@
+{
+  "api": 1,
+  "app": "reddit-listener",
+  "pairing_open": false,
+  "server_url": "http://testserver",
+  "version": "0.1.0"
+}

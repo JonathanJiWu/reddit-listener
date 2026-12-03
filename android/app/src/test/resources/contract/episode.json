@@ -1,0 +1,888 @@
+{
+  "audio_path": "/api/v1/episodes/ep_k7bxl2kywa/audio",
+  "chapters": [
+    {
+      "end": 20.67845833333333,
+      "id": "ch0",
+      "start": 0.0,
+      "title": "Introduction"
+    },
+    {
+      "end": 45.390375,
+      "id": "ch1",
+      "start": 20.67845833333333,
+      "title": "The situation"
+    },
+    {
+      "end": 106.07041666666667,
+      "id": "ch2",
+      "start": 45.390375,
+      "title": "The main answers"
+    },
+    {
+      "end": 135.6675,
+      "id": "ch3",
+      "start": 106.07041666666667,
+      "title": "Claims worth checking"
+    },
+    {
+      "end": 149.767875,
+      "id": "ch4",
+      "start": 135.6675,
+      "title": "Updates from the original poster"
+    },
+    {
+      "end": 168.40595833333333,
+      "id": "ch5",
+      "start": 149.767875,
+      "title": "Where the thread landed"
+    },
+    {
+      "end": 187.94683333333333,
+      "id": "ch6",
+      "start": 168.40595833333333,
+      "title": "Wrap-up"
+    }
+  ],
+  "created_at": "2026-12-03T01:36:21Z",
+  "description": "An automatic digest of a discussion on r/personalfinance. Covers 11 comments, captured Dec 1, 2026. 1 was deleted or removed. OP asks: “Should I pay off my 4% car loan early or invest the money?” No single view dominated; replies ranged from “Broad index funds have historically averaged more than 4% a…” to “Over 5 years you can easily lose money”. Original thread: https://www.reddit.com/r/personalfinance/comments/pf1/should_i_pay_off_my_4_car_loan/",
+  "digest_id": "dg_brv2kuxvme",
+  "digest_version": 5,
+  "duration_s": 187.94683333333333,
+  "engine": "tone",
+  "finished": false,
+  "id": "ep_k7bxl2kywa",
+  "in_feed": true,
+  "loudness_lufs": -16.4,
+  "mime": "audio/mpeg",
+  "position_s": 0.0,
+  "size_bytes": 2260110,
+  "sources": [
+    {
+      "author_key": "OP",
+      "comment_id": "post",
+      "created_utc": 1795183200.0,
+      "depth": 0,
+      "evidence": null,
+      "excerpt": "I have $9,000 left on a car loan at 4% APR. I also have an emergency fund of 6 months. Should I throw my $10k bonus at the loan or put it in an index fund?\n\nEDIT: I'm 29 and already max my 401k match.",
+      "expertise": null,
+      "id": "post.1",
+      "is_op": true,
+      "kind": "question",
+      "kind_label": "Question",
+      "n": 1,
+      "quote": "Should I pay off my 4% car loan early or invest the money?",
+      "score": 812,
+      "summary": "Asks: “Should I pay off my 4% car loan early or invest the money?”",
+      "url": "https://www.reddit.com/r/personalfinance/comments/pf1/should_i_pay_off_my_4_car_loan/",
+      "who": "OP"
+    },
+    {
+      "author_key": "ARFOQ",
+      "comment_id": "c1",
+      "created_utc": 1795183380.0,
+      "depth": 0,
+      "evidence": "link: example.com",
+      "excerpt": "Invest it. Broad index funds have historically averaged more than 4% a year, see this chart [link: example.com].",
+      "expertise": null,
+      "id": "c1.1",
+      "is_op": false,
+      "kind": "fact_claim",
+      "kind_label": "Fact",
+      "n": 2,
+      "quote": "Broad index funds have historically averaged more than 4% a year, see this chart [link: example.com].",
+      "score": 950,
+      "summary": "Claims: “Broad index funds have historically averaged more than 4% a year, see this chart [link: example.com].”",
+      "url": "https://www.reddit.com/r/personalfinance/comments/pf1/should_i_pay_off_my_4_car_loan/c1/",
+      "who": "u/index_ian"
+    },
+    {
+      "author_key": "ARFOQ",
+      "comment_id": "c3",
+      "created_utc": 1795183740.0,
+      "depth": 2,
+      "evidence": "data",
+      "excerpt": "Yes, the long-run real return is around 7%, though nothing is guaranteed.",
+      "expertise": null,
+      "id": "c3.1",
+      "is_op": false,
+      "kind": "fact_claim",
+      "kind_label": "Fact",
+      "n": 3,
+      "quote": "Yes, the long-run real return is around 7%, though nothing is guaranteed.",
+      "score": 280,
+      "summary": "Claims: “Yes, the long-run real return is around 7%, though nothing is guaranteed.”",
+      "url": "https://www.reddit.com/r/personalfinance/comments/pf1/should_i_pay_off_my_4_car_loan/c3/",
+      "who": "u/index_ian"
+    },
+    {
+      "author_key": "AP4UR",
+      "comment_id": "c4",
+      "created_utc": 1795183920.0,
+      "depth": 1,
+      "evidence": "data",
+      "excerpt": "Broad index funds have historically averaged more than 4%\n\nPast returns aren't a promise. Over 5 years you can easily lose money.",
+      "expertise": null,
+      "id": "c4.1",
+      "is_op": false,
+      "kind": "fact_claim",
+      "kind_label": "Fact",
+      "n": 4,
+      "quote": "Over 5 years you can easily lose money.",
+      "score": 120,
+      "summary": "Claims: “Over 5 years you can easily lose money.”",
+      "url": "https://www.reddit.com/r/personalfinance/comments/pf1/should_i_pay_off_my_4_car_loan/c4/",
+      "who": "u/cautious_carla"
+    },
+    {
+      "author_key": "OP",
+      "comment_id": "post",
+      "created_utc": 1795183200.0,
+      "depth": 0,
+      "evidence": null,
+      "excerpt": "I have $9,000 left on a car loan at 4% APR. I also have an emergency fund of 6 months. Should I throw my $10k bonus at the loan or put it in an index fund?\n\nEDIT: I'm 29 and already max my 401k match.",
+      "expertise": null,
+      "id": "post.2",
+      "is_op": true,
+      "kind": "claim",
+      "kind_label": "Claim",
+      "n": 5,
+      "quote": "I have $9,000 left on a car loan at 4% APR.",
+      "score": 812,
+      "summary": "Explains: “I have $9,000 left on a car loan at 4% APR.”",
+      "url": "https://www.reddit.com/r/personalfinance/comments/pf1/should_i_pay_off_my_4_car_loan/",
+      "who": "OP"
+    },
+    {
+      "author_key": "OP",
+      "comment_id": "post",
+      "created_utc": 1795183200.0,
+      "depth": 0,
+      "evidence": null,
+      "excerpt": "I have $9,000 left on a car loan at 4% APR. I also have an emergency fund of 6 months. Should I throw my $10k bonus at the loan or put it in an index fund?\n\nEDIT: I'm 29 and already max my 401k match.",
+      "expertise": null,
+      "id": "post.3",
+      "is_op": true,
+      "kind": "claim",
+      "kind_label": "Claim",
+      "n": 6,
+      "quote": "I also have an emergency fund of 6 months.",
+      "score": 812,
+      "summary": "Explains: “I also have an emergency fund of 6 months.”",
+      "url": "https://www.reddit.com/r/personalfinance/comments/pf1/should_i_pay_off_my_4_car_loan/",
+      "who": "OP"
+    },
+    {
+      "author_key": "AODKD",
+      "comment_id": "c5",
+      "created_utc": 1795184100.0,
+      "depth": 0,
+      "evidence": "data",
+      "excerpt": "Pay it off. A guaranteed 4% return is nothing to sneeze at, and you'll sleep better.",
+      "expertise": null,
+      "id": "c5.1",
+      "is_op": false,
+      "kind": "fact_claim",
+      "kind_label": "Fact",
+      "n": 7,
+      "quote": "A guaranteed 4% return is nothing to sneeze at, and you'll sleep better.",
+      "score": 640,
+      "summary": "Claims: “A guaranteed 4% return is nothing to sneeze at, and you'll sleep better.”",
+      "url": "https://www.reddit.com/r/personalfinance/comments/pf1/should_i_pay_off_my_4_car_loan/c5/",
+      "who": "u/debtfree_dan"
+    },
+    {
+      "author_key": "A2AQE",
+      "comment_id": "c7",
+      "created_utc": 1795184460.0,
+      "depth": 1,
+      "evidence": "data",
+      "excerpt": "I'm a financial planner. At 4% it's honestly close to a coin flip; I'd split it.",
+      "expertise": "says they're a financial planner",
+      "id": "c7.1",
+      "is_op": false,
+      "kind": "fact_claim",
+      "kind_label": "Fact",
+      "n": 8,
+      "quote": "At 4% it's honestly close to a coin flip; I'd split it.",
+      "score": 210,
+      "summary": "Claims: “At 4% it's honestly close to a coin flip; I'd split it.”",
+      "url": "https://www.reddit.com/r/personalfinance/comments/pf1/should_i_pay_off_my_4_car_loan/c7/",
+      "who": "u/planner_pat"
+    },
+    {
+      "author_key": "ARFOQ",
+      "comment_id": "c6",
+      "created_utc": 1795184280.0,
+      "depth": 1,
+      "evidence": null,
+      "excerpt": "Sleeping better is valid but it's an emotional argument.",
+      "expertise": null,
+      "id": "c6.1",
+      "is_op": false,
+      "kind": "opinion",
+      "kind_label": "View",
+      "n": 9,
+      "quote": "Sleeping better is valid but it's an emotional argument.",
+      "score": 90,
+      "summary": "Argues: “Sleeping better is valid but it's an emotional argument.”",
+      "url": "https://www.reddit.com/r/personalfinance/comments/pf1/should_i_pay_off_my_4_car_loan/c6/",
+      "who": "u/index_ian"
+    },
+    {
+      "author_key": "OP",
+      "comment_id": "post",
+      "created_utc": 1795183200.0,
+      "depth": 0,
+      "evidence": null,
+      "excerpt": "I have $9,000 left on a car loan at 4% APR. I also have an emergency fund of 6 months. Should I throw my $10k bonus at the loan or put it in an index fund?\n\nEDIT: I'm 29 and already max my 401k match.",
+      "expertise": null,
+      "id": "post.4",
+      "is_op": true,
+      "kind": "claim",
+      "kind_label": "Claim",
+      "n": 10,
+      "quote": "I'm 29 and already max my 401k match.",
+      "score": 812,
+      "summary": "Adds in an update: “I'm 29 and already max my 401k match.”",
+      "url": "https://www.reddit.com/r/personalfinance/comments/pf1/should_i_pay_off_my_4_car_loan/",
+      "who": "OP"
+    }
+  ],
+  "stale": false,
+  "title": "Should I pay off my 4% car loan early or invest the money?",
+  "transcript": [
+    {
+      "end": 20.67845833333333,
+      "id": "ch0",
+      "paragraphs": [
+        {
+          "segment_id": "ch0g1",
+          "sentences": [
+            {
+              "chapter_id": "ch0",
+              "cites": [],
+              "end": 9.361083333333333,
+              "id": "v1",
+              "segment_id": "ch0g1",
+              "speaker": "host_a",
+              "start": 1.9,
+              "text": "This is an automatically generated digest of a Reddit discussion on r/personalfinance, captured on December 1st."
+            },
+            {
+              "chapter_id": "ch0",
+              "cites": [],
+              "end": 18.287708333333335,
+              "id": "v2",
+              "segment_id": "ch0g1",
+              "speaker": "host_a",
+              "start": 9.611083333333333,
+              "text": "The post, titled “Should I pay off my 4% car loan early or invest the money,” went up on November 20th."
+            },
+            {
+              "chapter_id": "ch0",
+              "cites": [],
+              "end": 20.078458333333334,
+              "id": "v3",
+              "segment_id": "ch0g1",
+              "speaker": "host_a",
+              "start": 18.537708333333335,
+              "text": "It covers 11 comments."
+            }
+          ],
+          "speaker": "host_a",
+          "speaker_label": "Host A"
+        }
+      ],
+      "start": 0.0,
+      "title": "Introduction"
+    },
+    {
+      "end": 45.390375,
+      "id": "ch1",
+      "paragraphs": [
+        {
+          "segment_id": "ch1g1",
+          "sentences": [
+            {
+              "chapter_id": "ch1",
+              "cites": [],
+              "end": 24.129666666666665,
+              "id": "v4",
+              "segment_id": "ch1g1",
+              "speaker": "host_a",
+              "start": 22.17845833333333,
+              "text": "Let's start with the situation."
+            }
+          ],
+          "speaker": "host_a",
+          "speaker_label": "Host A"
+        },
+        {
+          "segment_id": "ch1g2",
+          "sentences": [
+            {
+              "chapter_id": "ch1",
+              "cites": [
+                {
+                  "n": 1,
+                  "source_id": "post.1"
+                }
+              ],
+              "end": 31.822375,
+              "id": "v5",
+              "segment_id": "ch1g2",
+              "speaker": "host_b",
+              "start": 24.729666666666667,
+              "text": "OP asks: “Should I pay off my 4% car loan early or invest the money?”"
+            }
+          ],
+          "speaker": "host_b",
+          "speaker_label": "Host B"
+        },
+        {
+          "segment_id": "ch1g3",
+          "sentences": [
+            {
+              "chapter_id": "ch1",
+              "cites": [
+                {
+                  "n": 5,
+                  "source_id": "post.2"
+                }
+              ],
+              "end": 39.08329166666667,
+              "id": "v6",
+              "segment_id": "ch1g3",
+              "speaker": "host_a",
+              "start": 32.422375,
+              "text": "OP explains: “I have $9,000 left on a car loan at 4% APR.”"
+            }
+          ],
+          "speaker": "host_a",
+          "speaker_label": "Host A"
+        },
+        {
+          "segment_id": "ch1g4",
+          "sentences": [
+            {
+              "chapter_id": "ch1",
+              "cites": [
+                {
+                  "n": 6,
+                  "source_id": "post.3"
+                }
+              ],
+              "end": 44.790375,
+              "id": "v7",
+              "segment_id": "ch1g4",
+              "speaker": "host_b",
+              "start": 39.68329166666667,
+              "text": "OP explains: “I also have an emergency fund of 6 months.”"
+            }
+          ],
+          "speaker": "host_b",
+          "speaker_label": "Host B"
+        }
+      ],
+      "start": 20.67845833333333,
+      "title": "The situation"
+    },
+    {
+      "end": 106.07041666666667,
+      "id": "ch2",
+      "paragraphs": [
+        {
+          "segment_id": "ch2g1",
+          "sentences": [
+            {
+              "chapter_id": "ch2",
+              "cites": [],
+              "end": 50.414,
+              "id": "v8",
+              "segment_id": "ch2g1",
+              "speaker": "host_b",
+              "start": 46.890375,
+              "text": "So what did people say about the main answers?"
+            }
+          ],
+          "speaker": "host_b",
+          "speaker_label": "Host B"
+        },
+        {
+          "segment_id": "ch2g2",
+          "sentences": [
+            {
+              "chapter_id": "ch2",
+              "cites": [],
+              "end": 52.49104166666667,
+              "id": "v9",
+              "segment_id": "ch2g2",
+              "speaker": "host_a",
+              "start": 51.014,
+              "text": "Opinions were divided here."
+            }
+          ],
+          "speaker": "host_a",
+          "speaker_label": "Host A"
+        },
+        {
+          "segment_id": "ch2g3",
+          "sentences": [
+            {
+              "chapter_id": "ch2",
+              "cites": [
+                {
+                  "n": 2,
+                  "source_id": "c1.1"
+                },
+                {
+                  "n": 3,
+                  "source_id": "c3.1"
+                }
+              ],
+              "end": 54.96666666666667,
+              "id": "v10",
+              "segment_id": "ch2g3",
+              "speaker": "host_b",
+              "start": 53.09104166666667,
+              "text": "One commenter took this view."
+            },
+            {
+              "chapter_id": "ch2",
+              "cites": [
+                {
+                  "n": 2,
+                  "source_id": "c1.1"
+                }
+              ],
+              "end": 65.877625,
+              "id": "v11",
+              "segment_id": "ch2g3",
+              "speaker": "host_b",
+              "start": 55.21666666666667,
+              "text": "u/index_ian said: “Broad index funds have historically averaged more than 4% a year, see this chart [link: example.com].”"
+            }
+          ],
+          "speaker": "host_b",
+          "speaker_label": "Host B"
+        },
+        {
+          "segment_id": "ch2g4",
+          "sentences": [
+            {
+              "chapter_id": "ch2",
+              "cites": [
+                {
+                  "n": 7,
+                  "source_id": "c5.1"
+                }
+              ],
+              "end": 68.828625,
+              "id": "v12",
+              "segment_id": "ch2g4",
+              "speaker": "host_a",
+              "start": 66.477625,
+              "text": "Another view came from one commenter."
+            },
+            {
+              "chapter_id": "ch2",
+              "cites": [
+                {
+                  "n": 7,
+                  "source_id": "c5.1"
+                }
+              ],
+              "end": 76.98666666666666,
+              "id": "v13",
+              "segment_id": "ch2g4",
+              "speaker": "host_a",
+              "start": 69.078625,
+              "text": "u/debtfree_dan said: “A guaranteed 4% return is nothing to sneeze at, and you'll sleep better.”"
+            }
+          ],
+          "speaker": "host_a",
+          "speaker_label": "Host A"
+        },
+        {
+          "segment_id": "ch2g5",
+          "sentences": [
+            {
+              "chapter_id": "ch2",
+              "cites": [
+                {
+                  "n": 8,
+                  "source_id": "c7.1"
+                }
+              ],
+              "end": 79.93975,
+              "id": "v14",
+              "segment_id": "ch2g5",
+              "speaker": "host_b",
+              "start": 77.58666666666667,
+              "text": "Another view came from one commenter."
+            },
+            {
+              "chapter_id": "ch2",
+              "cites": [
+                {
+                  "n": 8,
+                  "source_id": "c7.1"
+                }
+              ],
+              "end": 87.63429166666667,
+              "id": "v15",
+              "segment_id": "ch2g5",
+              "speaker": "host_b",
+              "start": 80.18975,
+              "text": "u/planner_pat said: “At 4% it's honestly close to a coin flip; I'd split it.”"
+            }
+          ],
+          "speaker": "host_b",
+          "speaker_label": "Host B"
+        },
+        {
+          "segment_id": "ch2g6",
+          "sentences": [
+            {
+              "chapter_id": "ch2",
+              "cites": [
+                {
+                  "n": 4,
+                  "source_id": "c4.1"
+                }
+              ],
+              "end": 90.58529166666666,
+              "id": "v16",
+              "segment_id": "ch2g6",
+              "speaker": "host_a",
+              "start": 88.23429166666666,
+              "text": "Another view came from one commenter."
+            },
+            {
+              "chapter_id": "ch2",
+              "cites": [
+                {
+                  "n": 4,
+                  "source_id": "c4.1"
+                }
+              ],
+              "end": 96.32745833333334,
+              "id": "v17",
+              "segment_id": "ch2g6",
+              "speaker": "host_a",
+              "start": 90.83529166666666,
+              "text": "u/cautious_carla said: “Over 5 years you can easily lose money.”"
+            }
+          ],
+          "speaker": "host_a",
+          "speaker_label": "Host A"
+        },
+        {
+          "segment_id": "ch2g7",
+          "sentences": [
+            {
+              "chapter_id": "ch2",
+              "cites": [
+                {
+                  "n": 9,
+                  "source_id": "c6.1"
+                }
+              ],
+              "end": 99.28054166666666,
+              "id": "v18",
+              "segment_id": "ch2g7",
+              "speaker": "host_b",
+              "start": 96.92745833333333,
+              "text": "Another view came from one commenter."
+            },
+            {
+              "chapter_id": "ch2",
+              "cites": [
+                {
+                  "n": 9,
+                  "source_id": "c6.1"
+                }
+              ],
+              "end": 105.47041666666667,
+              "id": "v19",
+              "segment_id": "ch2g7",
+              "speaker": "host_b",
+              "start": 99.53054166666666,
+              "text": "u/index_ian put it this way: “Sleeping better is valid but it's an emotional argument.”"
+            }
+          ],
+          "speaker": "host_b",
+          "speaker_label": "Host B"
+        }
+      ],
+      "start": 45.390375,
+      "title": "The main answers"
+    },
+    {
+      "end": 135.6675,
+      "id": "ch3",
+      "paragraphs": [
+        {
+          "segment_id": "ch3g1",
+          "sentences": [
+            {
+              "chapter_id": "ch3",
+              "cites": [],
+              "end": 111.11145833333333,
+              "id": "v20",
+              "segment_id": "ch3g1",
+              "speaker": "host_b",
+              "start": 107.57041666666667,
+              "text": "So what did people say about claims worth checking?"
+            }
+          ],
+          "speaker": "host_b",
+          "speaker_label": "Host B"
+        },
+        {
+          "segment_id": "ch3g2",
+          "sentences": [
+            {
+              "chapter_id": "ch3",
+              "cites": [
+                {
+                  "n": 2,
+                  "source_id": "c1.1"
+                }
+              ],
+              "end": 122.77241666666667,
+              "id": "v21",
+              "segment_id": "ch3g2",
+              "speaker": "host_b",
+              "start": 111.71145833333334,
+              "text": "u/index_ian claims (citing example.com): “Broad index funds have historically averaged more than 4% a year, see this chart [link: example.com].”"
+            },
+            {
+              "chapter_id": "ch3",
+              "cites": [
+                {
+                  "n": 4,
+                  "source_id": "c4.1"
+                }
+              ],
+              "end": 127.715125,
+              "id": "v22",
+              "segment_id": "ch3g2",
+              "speaker": "host_b",
+              "start": 123.02241666666667,
+              "text": "u/cautious_carla disputed this: “Over 5 years you can easily lose money.”"
+            }
+          ],
+          "speaker": "host_b",
+          "speaker_label": "Host B"
+        },
+        {
+          "segment_id": "ch3g3",
+          "sentences": [
+            {
+              "chapter_id": "ch3",
+              "cites": [
+                {
+                  "n": 3,
+                  "source_id": "c3.1"
+                }
+              ],
+              "end": 135.0675,
+              "id": "v23",
+              "segment_id": "ch3g3",
+              "speaker": "host_a",
+              "start": 128.315125,
+              "text": "u/index_ian claims: “Yes, the long-run real return is around 7%, though nothing is guaranteed.”"
+            }
+          ],
+          "speaker": "host_a",
+          "speaker_label": "Host A"
+        }
+      ],
+      "start": 106.07041666666667,
+      "title": "Claims worth checking"
+    },
+    {
+      "end": 149.767875,
+      "id": "ch4",
+      "paragraphs": [
+        {
+          "segment_id": "ch4g1",
+          "sentences": [
+            {
+              "chapter_id": "ch4",
+              "cites": [],
+              "end": 141.47616666666667,
+              "id": "v24",
+              "segment_id": "ch4g1",
+              "speaker": "host_b",
+              "start": 137.1675,
+              "text": "So what did people say about updates from the original poster?"
+            }
+          ],
+          "speaker": "host_b",
+          "speaker_label": "Host B"
+        },
+        {
+          "segment_id": "ch4g2",
+          "sentences": [
+            {
+              "chapter_id": "ch4",
+              "cites": [
+                {
+                  "n": 10,
+                  "source_id": "post.4"
+                }
+              ],
+              "end": 149.167875,
+              "id": "v25",
+              "segment_id": "ch4g2",
+              "speaker": "host_b",
+              "start": 142.07616666666667,
+              "text": "In an update, OP added: “I'm 29 and already max my 401k match.”"
+            }
+          ],
+          "speaker": "host_b",
+          "speaker_label": "Host B"
+        }
+      ],
+      "start": 135.6675,
+      "title": "Updates from the original poster"
+    },
+    {
+      "end": 168.40595833333333,
+      "id": "ch5",
+      "paragraphs": [
+        {
+          "segment_id": "ch5g1",
+          "sentences": [
+            {
+              "chapter_id": "ch5",
+              "cites": [],
+              "end": 153.1765,
+              "id": "v26",
+              "segment_id": "ch5g1",
+              "speaker": "host_a",
+              "start": 151.267875,
+              "text": "Finally, where the thread landed."
+            }
+          ],
+          "speaker": "host_a",
+          "speaker_label": "Host A"
+        },
+        {
+          "segment_id": "ch5g2",
+          "sentences": [
+            {
+              "chapter_id": "ch5",
+              "cites": [],
+              "end": 160.8535,
+              "id": "v27",
+              "segment_id": "ch5g2",
+              "speaker": "host_a",
+              "start": 153.7765,
+              "text": "This digest was put together offline, without an AI model, so it quotes commenters instead of summarizing them."
+            }
+          ],
+          "speaker": "host_a",
+          "speaker_label": "Host A"
+        },
+        {
+          "segment_id": "ch5g3",
+          "sentences": [
+            {
+              "chapter_id": "ch5",
+              "cites": [
+                {
+                  "n": 2,
+                  "source_id": "c1.1"
+                },
+                {
+                  "n": 3,
+                  "source_id": "c3.1"
+                },
+                {
+                  "n": 7,
+                  "source_id": "c5.1"
+                },
+                {
+                  "n": 8,
+                  "source_id": "c7.1"
+                }
+              ],
+              "end": 167.80595833333334,
+              "id": "v28",
+              "segment_id": "ch5g3",
+              "speaker": "host_b",
+              "start": 161.4535,
+              "text": "No single view clearly won out; the leading positions had about the same number of supporters."
+            }
+          ],
+          "speaker": "host_b",
+          "speaker_label": "Host B"
+        }
+      ],
+      "start": 149.767875,
+      "title": "Where the thread landed"
+    },
+    {
+      "end": 187.94683333333333,
+      "id": "ch6",
+      "paragraphs": [
+        {
+          "segment_id": "ch6g1",
+          "sentences": [
+            {
+              "chapter_id": "ch6",
+              "cites": [],
+              "end": 171.01504166666666,
+              "id": "v29",
+              "segment_id": "ch6g1",
+              "speaker": "host_a",
+              "start": 169.90595833333333,
+              "text": "That's the digest."
+            },
+            {
+              "chapter_id": "ch6",
+              "cites": [],
+              "end": 180.78979166666667,
+              "id": "v30",
+              "segment_id": "ch6g1",
+              "speaker": "host_a",
+              "start": 171.26504166666666,
+              "text": "Remember that it was put together automatically from a snapshot taken on December 1st, and that the most upvoted views are not necessarily correct."
+            },
+            {
+              "chapter_id": "ch6",
+              "cites": [],
+              "end": 185.34683333333334,
+              "id": "v31",
+              "segment_id": "ch6g1",
+              "speaker": "host_a",
+              "start": 181.03979166666667,
+              "text": "The full discussion, with every comment in context, is on Reddit."
+            }
+          ],
+          "speaker": "host_a",
+          "speaker_label": "Host A"
+        }
+      ],
+      "start": 168.40595833333333,
+      "title": "Wrap-up"
+    }
+  ],
+  "voices": [
+    {
+      "label": "tone-high",
+      "speaker": "host_a",
+      "voice": "tone-high"
+    },
+    {
+      "label": "tone-low",
+      "speaker": "host_b",
+      "voice": "tone-low"
+    }
+  ],
+  "vtt_path": "/media/ep_k7bxl2kywa.vtt"
+}

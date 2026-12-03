@@ -133,6 +133,22 @@ CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS devices (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    platform TEXT NOT NULL,
+    token_hash TEXT NOT NULL UNIQUE,
+    created_at TEXT NOT NULL,
+    last_seen_at TEXT
+);
+CREATE TABLE IF NOT EXISTS playback (
+    episode_id TEXT PRIMARY KEY REFERENCES episodes(id) ON DELETE CASCADE,
+    position_s REAL NOT NULL,
+    duration_s REAL,
+    finished INTEGER NOT NULL DEFAULT 0,
+    device TEXT,
+    updated_at TEXT NOT NULL
+);
 """
 
 ACTIVE_JOB_STATES = ("queued", "running", "cancelling")
@@ -167,6 +183,11 @@ class Store:
     def close(self) -> None:
         with self._lock:
             self._conn.close()
+
+    @property
+    def lock(self) -> threading.RLock:
+        """Held around read-modify-write sequences that must not interleave (re-entrant)."""
+        return self._lock  # type: ignore[return-value]
 
     @contextmanager
     def tx(self) -> Iterator[sqlite3.Connection]:
@@ -215,6 +236,47 @@ class Store:
         token = new_token()
         self.set_setting(key, token)
         return token
+
+    def delete_setting(self, key: str) -> None:
+        self._exec("DELETE FROM settings WHERE key = ?", (key,))
+
+    # ------------------------------------------------------------------ devices
+    def add_device(self, *, name: str, platform: str, token_hash: str) -> dict[str, Any]:
+        device_id = new_id("dv_")
+        self._exec("INSERT INTO devices(id, name, platform, token_hash, created_at, last_seen_at) "
+                   "VALUES(?, ?, ?, ?, ?, ?)", (device_id, name, platform, token_hash, iso(), iso()))
+        return self.get_device(device_id)  # type: ignore[return-value]
+
+    def get_device(self, device_id: str) -> dict[str, Any] | None:
+        return self._one("SELECT * FROM devices WHERE id = ?", (device_id,))
+
+    def device_by_token_hash(self, token_hash: str) -> dict[str, Any] | None:
+        return self._one("SELECT * FROM devices WHERE token_hash = ?", (token_hash,))
+
+    def list_devices(self) -> list[dict[str, Any]]:
+        return self._all("SELECT * FROM devices ORDER BY created_at")
+
+    def touch_device(self, device_id: str, when: str | None = None) -> None:
+        self._exec("UPDATE devices SET last_seen_at = ? WHERE id = ?", (when or iso(), device_id))
+
+    def delete_device(self, device_id: str) -> bool:
+        return self._exec("DELETE FROM devices WHERE id = ?", (device_id,)).rowcount > 0
+
+    # ----------------------------------------------------------------- playback
+    def set_playback(self, episode_id: str, *, position_s: float, duration_s: float | None, finished: bool,
+                     device: str | None) -> dict[str, Any]:
+        self._exec(
+            """INSERT INTO playback(episode_id, position_s, duration_s, finished, device, updated_at)
+               VALUES(?, ?, ?, ?, ?, ?)
+               ON CONFLICT(episode_id) DO UPDATE SET position_s = excluded.position_s,
+                 duration_s = excluded.duration_s, finished = excluded.finished, device = excluded.device,
+                 updated_at = excluded.updated_at""",
+            (episode_id, position_s, duration_s, int(finished), device, iso()),
+        )
+        return self.get_playback(episode_id)  # type: ignore[return-value]
+
+    def get_playback(self, episode_id: str) -> dict[str, Any] | None:
+        return self._one("SELECT * FROM playback WHERE episode_id = ?", (episode_id,))
 
     # ------------------------------------------------------------------ threads
     def upsert_thread(self, *, id: str, subreddit: str, title: str, url: str, author: str | None,

@@ -1,0 +1,25 @@
+{
+  "versions": [
+    {
+      "created_at": "2026-12-03T01:36:16Z",
+      "current": true,
+      "edited_by": "user",
+      "note": "Hid a section",
+      "version": 3
+    },
+    {
+      "created_at": "2026-12-03T01:36:16Z",
+      "current": false,
+      "edited_by": "user",
+      "note": "Edited a sentence",
+      "version": 2
+    },
+    {
+      "created_at": "2026-12-03T01:36:10Z",
+      "current": false,
+      "edited_by": "pipeline",
+      "note": "Generated",
+      "version": 1
+    }
+  ]
+}

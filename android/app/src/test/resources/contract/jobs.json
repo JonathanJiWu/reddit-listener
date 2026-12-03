@@ -1,0 +1,29 @@
+{
+  "jobs": [
+    {
+      "cost_usd": 0.0,
+      "digest_id": "dg_brv2kuxvme",
+      "error": null,
+      "finished": true,
+      "id": "job_u6ztlmzsci",
+      "kind": "digest",
+      "message": "Digest and episode ready",
+      "progress": 1.0,
+      "redirect": "/digests/dg_brv2kuxvme",
+      "result": {
+        "digest_id": "dg_brv2kuxvme",
+        "duration_s": 187.94683333333333,
+        "episode_id": "ep_dyjdm6lzfy",
+        "held": false
+      },
+      "stage": "done",
+      "status": "done",
+      "target": {
+        "digest_id": "dg_brv2kuxvme",
+        "episode_id": "ep_dyjdm6lzfy",
+        "type": "digest"
+      },
+      "title": "Should I pay off my 4% car loan early or invest the money?"
+    }
+  ]
+}

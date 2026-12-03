@@ -1,0 +1,140 @@
+{
+  "captured_at": "2026-12-01T12:00:00Z",
+  "choices": {
+    "coverage": [
+      {
+        "hint": "",
+        "label": "Top-scoring",
+        "value": "top"
+      },
+      {
+        "hint": "",
+        "label": "All captured",
+        "value": "all"
+      }
+    ],
+    "length": [
+      {
+        "hint": "about 3 min",
+        "label": "Quick",
+        "value": "quick"
+      },
+      {
+        "hint": "about 8 min",
+        "label": "Standard",
+        "value": "standard"
+      },
+      {
+        "hint": "about 20 min",
+        "label": "Deep dive",
+        "value": "deep"
+      }
+    ],
+    "names": [
+      {
+        "hint": "others by role",
+        "label": "Main participants",
+        "value": "main"
+      },
+      {
+        "hint": "“a nurse”, “one commenter”",
+        "label": "Never",
+        "value": "roles"
+      },
+      {
+        "hint": "",
+        "label": "Always",
+        "value": "always"
+      }
+    ],
+    "review_gate": [
+      {
+        "hint": "",
+        "label": "Make the audio right away, unless a check fails",
+        "value": "auto_hold"
+      },
+      {
+        "hint": "",
+        "label": "Let me review the digest first",
+        "value": "always_review"
+      }
+    ],
+    "style": [
+      {
+        "hint": "",
+        "label": "One narrator",
+        "value": "narrator"
+      },
+      {
+        "hint": "a conversation",
+        "label": "Two hosts",
+        "value": "two_hosts"
+      }
+    ]
+  },
+  "coverage": {
+    "captured": 11,
+    "deleted": 1,
+    "focus_comment_id": null,
+    "mode": "full",
+    "partial": false,
+    "removed": 0,
+    "reported": 11,
+    "unexpanded_comments": 0,
+    "with_content": 10
+  },
+  "digests": [],
+  "engine": "heuristic",
+  "estimate": {
+    "audio_minutes": 0.2,
+    "chunks": 1,
+    "comments_noise": 2,
+    "comments_selected": 9,
+    "comments_skipped": 0,
+    "engine": "heuristic",
+    "high_usd": 0.0,
+    "input_tokens": 65981,
+    "low_usd": 0.0,
+    "minutes": 0.2,
+    "output_tokens": 24320,
+    "over_limit": false,
+    "thread_type": "advice",
+    "total_label": "under a minute",
+    "usd": 0.0
+  },
+  "id": "sn_f69e0feb93e3b0d9",
+  "max_cost_usd": 5.0,
+  "notes": [],
+  "options": {
+    "coverage": "top",
+    "economy": false,
+    "focus": null,
+    "length": "standard",
+    "make_audio": true,
+    "max_comments": 2000,
+    "names": "main",
+    "review_gate": "auto_hold",
+    "style": "narrator"
+  },
+  "post": {
+    "archived": false,
+    "author": "careful_saver",
+    "created_utc": 1795183200.0,
+    "domain": null,
+    "flair": "Debt",
+    "id": "pf1",
+    "is_self": true,
+    "locked": false,
+    "nsfw": false,
+    "num_comments": 11,
+    "score": 812,
+    "subreddit": "personalfinance",
+    "text": "I have $9,000 left on a car loan at 4% APR. I also have an emergency fund of 6 months. Should I throw my $10k bonus at the loan or put it in an index fund?\n\nEDIT: I'm 29 and already max my 401k match.",
+    "title": "Should I pay off my 4% car loan early or invest the money?"
+  },
+  "previous": null,
+  "source": "fixture",
+  "thread_id": "pf1",
+  "url": "https://www.reddit.com/r/personalfinance/comments/pf1/should_i_pay_off_my_4_car_loan/",
+  "web_path": "/snapshots/sn_f69e0feb93e3b0d9"
+}

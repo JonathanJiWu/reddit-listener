@@ -8,10 +8,13 @@ from __future__ import annotations
 
 import dataclasses
 import gzip
+import hmac
 import json
+import secrets
 import threading
 from collections import OrderedDict
 from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -23,7 +26,7 @@ from listener.reddit.normalize import normalize_bundle
 from listener.schemas import Analysis, DigestDoc, Sentence
 from listener.snapshot import ThreadSnapshot
 from listener.store import Store
-from listener.util import atomic_write_bytes, atomic_write_text, normalize_ws
+from listener.util import atomic_write_bytes, atomic_write_text, iso, new_token, normalize_ws, parse_iso, sha256_hex
 
 DEVICE_TOKEN = "device_token"  # the capture extension's upload token
 FEED_TOKEN = "feed_token"  # the secret part of the private podcast feed URL
@@ -385,3 +388,132 @@ def approve_digest(store: Store, digest_id: str) -> str:
     """Release a held digest and queue its audio."""
     store.set_digest_status(digest_id, "ready")
     return start_audio(store, digest_id)
+
+
+# ------------------------------------------------------------------ devices
+PAIRING_CODE = "pairing_code"  # settings key: JSON {hash, expires_at, failures}
+PAIRING_TTL_S = 600
+PAIRING_MAX_FAILURES = 5
+PLATFORMS = ("android", "extension", "web", "other")
+_TOUCH_EVERY_S = 60
+
+
+class PairingError(ValueError):
+    """A pairing code that is wrong, expired or used up (the message says which)."""
+
+
+def _token_hash(token: str) -> str:
+    return sha256_hex("reddit-listener-device-v1", token.strip())
+
+
+def create_pairing_code(store: Store) -> dict[str, Any]:
+    """A fresh 8-digit, single-use code that pairs one phone. Replaces any earlier code."""
+    code = f"{secrets.randbelow(10 ** 8):08d}"
+    expires = datetime.now(timezone.utc) + timedelta(seconds=PAIRING_TTL_S)
+    store.set_setting(PAIRING_CODE, json.dumps({"hash": _token_hash(code), "expires_at": iso(expires),
+                                                "failures": 0}))
+    return {"code": code, "expires_at": iso(expires), "ttl_s": PAIRING_TTL_S}
+
+
+def pairing_code_status(store: Store) -> dict[str, Any] | None:
+    """The active code's expiry (never the code itself), or None."""
+    raw = store.get_setting(PAIRING_CODE)
+    if not raw:
+        return None
+    try:
+        data = json.loads(raw)
+        expires = parse_iso(data["expires_at"])
+    except (ValueError, KeyError, TypeError):
+        return None
+    if expires is None or expires <= datetime.now(timezone.utc):
+        return None
+    return {"expires_at": data["expires_at"]}
+
+
+def redeem_pairing_code(store: Store, code: str, *, name: str, platform: str) -> tuple[dict[str, Any], str]:
+    """Trade a pairing code for a device token. Returns (device row, token); the token is shown once."""
+    digits = "".join(ch for ch in str(code or "") if ch.isdigit())
+    with store.lock:
+        raw = store.get_setting(PAIRING_CODE)
+        if not raw:
+            raise PairingError("No pairing code is waiting. Open Settings → Phones on the computer and "
+                               "make a new code.")
+        try:
+            data = json.loads(raw)
+            expires = parse_iso(data["expires_at"])
+        except (ValueError, KeyError, TypeError):
+            store.delete_setting(PAIRING_CODE)
+            raise PairingError("The pairing code is unreadable; make a new one.") from None
+        if expires is None or expires <= datetime.now(timezone.utc):
+            store.delete_setting(PAIRING_CODE)
+            raise PairingError("That pairing code has expired. Make a new one in Settings → Phones.")
+        if len(digits) != 8 or not hmac.compare_digest(_token_hash(digits), str(data.get("hash", ""))):
+            failures = int(data.get("failures", 0)) + 1
+            if failures >= PAIRING_MAX_FAILURES:
+                store.delete_setting(PAIRING_CODE)
+                raise PairingError("Too many wrong codes. Make a new code in Settings → Phones.")
+            data["failures"] = failures
+            store.set_setting(PAIRING_CODE, json.dumps(data))
+            raise PairingError("That code isn't right. Check the 8 digits and try again.")
+        store.delete_setting(PAIRING_CODE)  # single use
+        token = new_token(32)
+        device = store.add_device(name=normalize_ws(name or "")[:80] or "Phone",
+                                  platform=platform if platform in PLATFORMS else "other",
+                                  token_hash=_token_hash(token))
+    return device, token
+
+
+def authenticate_device(store: Store, token: str | None) -> dict[str, Any] | None:
+    """The device a bearer token belongs to, or None.
+
+    The extension's shared token (Settings → Browser extension) still works; it appears as the
+    device "extension". Paired phones each have their own token, stored only as a hash.
+    """
+    token = (token or "").strip()
+    if not token:
+        return None
+    legacy = store.get_setting(DEVICE_TOKEN)
+    if legacy and hmac.compare_digest(token.encode(), legacy.encode()):
+        return {"id": "extension", "name": "Browser extension", "platform": "extension", "legacy": True}
+    device = store.device_by_token_hash(_token_hash(token))
+    if device is None:
+        return None
+    seen = parse_iso(device.get("last_seen_at"))
+    now = datetime.now(timezone.utc)
+    if seen is None or (now - seen).total_seconds() > _TOUCH_EVERY_S:
+        store.touch_device(device["id"], iso(now))
+    return device
+
+
+# ----------------------------------------------------------------- playback
+def save_progress(store: Store, episode_id: str, *, position_s: float, finished: bool = False,
+                  device: str | None = None) -> dict[str, Any]:
+    """Remember how far into an episode the listener got (the last write wins)."""
+    episode = store.get_episode(episode_id)
+    if episode is None:
+        raise KeyError(episode_id)
+    duration = float(episode.get("duration_s") or 0.0)
+    try:
+        position = max(0.0, float(position_s))
+    except (TypeError, ValueError):
+        raise ValueError("position_s must be a number of seconds.") from None
+    if duration > 0:
+        position = min(position, duration)
+        finished = bool(finished) or position >= duration - 1.0
+    row = store.set_playback(episode_id, position_s=round(position, 2), duration_s=duration or None,
+                             finished=bool(finished), device=(device or None))
+    return progress_payload(row, episode_id)
+
+
+def get_progress(store: Store, episode_id: str) -> dict[str, Any]:
+    if store.get_episode(episode_id) is None:
+        raise KeyError(episode_id)
+    return progress_payload(store.get_playback(episode_id), episode_id)
+
+
+def progress_payload(row: dict[str, Any] | None, episode_id: str) -> dict[str, Any]:
+    if row is None:
+        return {"episode_id": episode_id, "position_s": 0.0, "duration_s": None, "finished": False,
+                "device": None, "updated_at": None}
+    return {"episode_id": episode_id, "position_s": float(row["position_s"]), "duration_s": row["duration_s"],
+            "finished": bool(row["finished"]), "device": row["device"], "updated_at": row["updated_at"]}

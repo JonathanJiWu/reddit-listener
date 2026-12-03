@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
-import gzip
 import json
+import zlib
 from typing import Any
 
 BUNDLE_FORMAT = "reddit-listener.capture.v1"
 MAX_BUNDLE_BYTES = 64 * 1024 * 1024
+MAX_INFLATED_BYTES = 256 * 1024 * 1024  # a gzip body is refused if it inflates past this
 
 
 class CaptureError(ValueError):
@@ -37,9 +38,12 @@ def parse_bytes(data: bytes) -> Any:
         raise CaptureError("The file is larger than 64 MB.")
     if data[:2] == b"\x1f\x8b":
         try:
-            data = gzip.decompress(data)
-        except OSError as exc:
+            inflater = zlib.decompressobj(wbits=16 + zlib.MAX_WBITS)
+            data = inflater.decompress(data, MAX_INFLATED_BYTES + 1)
+        except zlib.error as exc:
             raise CaptureError("The file looks gzip-compressed but could not be decompressed.") from exc
+        if len(data) > MAX_INFLATED_BYTES or inflater.unconsumed_tail:
+            raise CaptureError("The capture is larger than 256 MB once decompressed.")
     try:
         return json.loads(data.decode("utf-8-sig"))
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:

@@ -1,0 +1,16 @@
+{
+  "device": {
+    "created_at": "2026-12-03T01:36:10Z",
+    "current": true,
+    "id": "dv_iudngpq7qm",
+    "last_seen_at": "2026-12-03T01:36:10Z",
+    "name": "Pixel 9",
+    "platform": "android"
+  },
+  "server": {
+    "api": 1,
+    "url": "http://testserver",
+    "version": "0.1.0"
+  },
+  "token": "S6lojvXtsbdMa05S19benwMtdalEOPIGSnSC1C7M3CE"
+}
