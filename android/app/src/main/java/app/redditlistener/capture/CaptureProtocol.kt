@@ -81,42 +81,29 @@ object CaptureProtocol {
         put("version", options.version)
     }.toString()
 
-    /**
-     * The script the WebView evaluates: the capture core and the runner, each in a private scope
-     * (their `globalThis` is a local object, so nothing is added to Reddit's page), then start().
-     * It evaluates to "started", or "no-bridge" if the page has no RedditListenerBridge.
-     */
-    fun startScript(core: String, runner: String, options: CaptureOptions): String = """
-        (function () {
-          "use strict";
-          if (!window.$BRIDGE) return "no-bridge";
-          var scope = {};
-          (function (globalThis, module) {
-        $core
-          })(scope, undefined);
-          (function (globalThis, module) {
-        $runner
-          })(scope, undefined);
-          var runner = scope.RedditListenerAndroid.createRunner({
-            Core: scope.RedditListenerCapture,
-            bridge: window.$BRIDGE,
-            fetch: function (url, init) { return window.fetch(url, init); },
-            setTimeout: function (fn, ms) { return window.setTimeout(fn, ms); },
-            clearTimeout: function (t) { window.clearTimeout(t); },
-            setInterval: function (fn, ms) { return window.setInterval(fn, ms); },
-            clearInterval: function (t) { window.clearInterval(t); },
-            now: function () { return Date.now(); },
-            document: document,
-            location: window.location
-          });
-          runner.start(${optionsJson(options)});
-          return "started";
-        })();
-    """.trimIndent()
+    private val PLACEHOLDER = Regex("""/\*@(CORE|RUNNER|OPTIONS)@\*/""")
 
+    /**
+     * The script the WebView evaluates to start a capture: [template] (assets/capture/start.js)
+     * with the capture core, the runner and the options filled in. One pass, inserting each text
+     * as is, so nothing in the core or the runner can be mistaken for a placeholder.
+     */
+    fun startScript(template: String, core: String, runner: String, options: CaptureOptions): String {
+        val found = PLACEHOLDER.findAll(template).map { it.groupValues[1] }.toList()
+        require(found.sorted() == listOf("CORE", "OPTIONS", "RUNNER")) { "start.js must have each placeholder once, has $found" }
+        return PLACEHOLDER.replace(template) { match ->
+            when (match.groupValues[1]) {
+                "CORE" -> core
+                "RUNNER" -> runner
+                else -> optionsJson(options)
+            }
+        }
+    }
+
+    /** The name of the object the app injects into reddit.com pages (see start.js). */
     const val BRIDGE = "RedditListenerBridge"
 
-    private fun JsonObject.str(key: String): String? = (get(key) as? JsonElement)?.let {
+    private fun JsonObject.str(key: String): String? = get(key)?.let {
         if (it is JsonNull) null else it.jsonPrimitive.contentOrNull
     }
 }

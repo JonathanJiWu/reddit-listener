@@ -172,6 +172,17 @@ class ListenerApi(
     suspend fun installVoiceModel(quality: String): Job =
         call<JobEnvelope>("settings/voice-model", "POST", body(VoiceModelRequest(quality))).job
 
+    /** A few seconds of [voice] as WAV, to try it before choosing it. */
+    suspend fun voicePreview(voice: String, speed: Double, engine: String = ""): ByteArray {
+        val creds = requireCredentials()
+        val url = creds.baseUrl.api("settings/voice-preview").newBuilder()
+            .addQueryParameter("voice", voice)
+            .addQueryParameter("speed", speed.toString())
+            .apply { if (engine.isNotEmpty()) addQueryParameter("engine", engine) }
+            .build()
+        return executeBytes(Request.Builder().url(url).build(), base = creds.baseUrl)
+    }
+
     /** A page of the web app on the paired server, e.g. a digest's `web_path`. */
     fun webUrl(path: String): String? = credentials()?.baseUrl?.resolve(path)?.toString()
 
@@ -214,7 +225,10 @@ class ListenerApi(
     private suspend fun requireCredentials(): Credentials = requireCredentialsNow()
 
     /** Sends the request (with the token unless [authenticated] is false) and returns the body text. */
-    private suspend fun execute(request: Request, base: HttpUrl, authenticated: Boolean = true): String {
+    private suspend fun execute(request: Request, base: HttpUrl, authenticated: Boolean = true): String =
+        executeBytes(request, base, authenticated).decodeToString()
+
+    private suspend fun executeBytes(request: Request, base: HttpUrl, authenticated: Boolean = true): ByteArray {
         val authed = if (authenticated) {
             request.newBuilder().header("Authorization", "Bearer ${requireCredentialsNow().token}").build()
         } else request
@@ -225,19 +239,20 @@ class ListenerApi(
         }
         return withContext(Dispatchers.IO) {
             response.use {
-                val text = try {
-                    it.body.string()
+                val bytes = try {
+                    it.body.bytes()
                 } catch (e: IOException) {
                     throw unreachable(base, e)
                 }
                 if (!it.isSuccessful) {
+                    val text = bytes.decodeToString()
                     val detail = runCatching { ApiJson.decodeFromString(ErrorBody.serializer(), text).detail }.getOrNull()
                         ?.takeIf { d -> d.isNotBlank() }
                         ?: "The server answered ${it.code}${it.message.takeIf { m -> m.isNotBlank() }?.let { m -> " ($m)" } ?: ""}."
                     if (it.code == 401 && authenticated) onUnauthorized(detail)
                     throw ApiException(it.code, detail, text)
                 }
-                text
+                bytes
             }
         }
     }
@@ -276,7 +291,7 @@ internal fun HttpUrl.api(path: String): HttpUrl = resolve("api/v1/$path")!!
 
 /** Runs the call on OkHttp's dispatcher and cancels it if the coroutine is cancelled. */
 suspend fun Call.await(): Response = suspendCancellableCoroutine { continuation ->
-    continuation.invokeOnCancellation { runCatching { cancel() } }
+    continuation.invokeOnCancellation { cancel() }
     enqueue(object : Callback {
         override fun onFailure(call: Call, e: IOException) {
             if (continuation.isActive) continuation.resumeWithException(e)

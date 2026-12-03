@@ -7,6 +7,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
+import android.util.Log
 import androidx.core.content.ContextCompat
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
@@ -24,6 +25,7 @@ import com.google.common.util.concurrent.MoreExecutors
 import java.io.ByteArrayOutputStream
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -148,8 +150,17 @@ class PlayerConnection(private val context: Context, private val container: AppC
         })
     }
 
+    /** A command for the player. If the player can't be reached, the command is dropped (and logged). */
     private fun withController(action: (MediaController) -> Unit) {
-        container.scope.launch { action(controller()) }
+        container.scope.launch {
+            try {
+                action(controller())
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "The player isn't available", e)
+            }
+        }
     }
 
     private fun publish() {
@@ -202,6 +213,7 @@ class PlayerConnection(private val context: Context, private val container: AppC
 
     companion object {
         const val EXTRA_DIGEST_ID = "digest_id"
+        private const val TAG = "PlayerConnection"
     }
 }
 

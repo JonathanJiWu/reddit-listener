@@ -154,6 +154,59 @@ test("a refusal from Reddit comes back as the capture core's message", async () 
   assert.equal(last.error, Core.REFUSED_MESSAGE);
 });
 
+/** start.js filled in the way CaptureProtocol.startScript does (each text inserted as is). */
+function startScript(options) {
+  const fs = require("node:fs");
+  const assets = path.join(ROOT, "android", "app", "src", "main", "assets", "capture");
+  const texts = {
+    CORE: fs.readFileSync(path.join(ROOT, "extension", "lib", "capture-core.js"), "utf8"),
+    RUNNER: fs.readFileSync(path.join(assets, "android-runner.js"), "utf8"),
+    OPTIONS: JSON.stringify(options),
+  };
+  return fs.readFileSync(path.join(assets, "start.js"), "utf8").replace(/\/\*@(CORE|RUNNER|OPTIONS)@\*\//g, (_, name) => texts[name]);
+}
+
+test("the start script runs the capture inside the page without adding globals to it", async () => {
+  const vm = require("node:vm");
+  const comments = F.ids("c", 40).map((id) => F.comment(id, { body: "word ".repeat(50) }));
+  const fake = threadServer(comments);
+  const bridge = fakeBridge();
+  const done = new Promise((resolve) => (bridge.onPost = (m) => (m.type === "result-end" || m.type === "error") && resolve()));
+  const page = {
+    // What a browser page has beyond the JavaScript built-ins, as far as the core and runner use it.
+    URL,
+    AbortController,
+    RedditListenerBridge: bridge,
+    fetch: fake.fetch,
+    setTimeout: (fn) => setImmediate(fn),
+    clearTimeout: (t) => clearImmediate(t),
+    setInterval: () => 0,
+    clearInterval: () => {},
+    document: null,
+    location: { href: F.THREAD_URL, origin: "https://www.reddit.com" },
+  };
+  page.window = page;
+  const before = Object.keys(page).sort();
+  const context = vm.createContext(page);
+
+  const result = vm.runInContext(startScript({ captureId: "cap-page", requestedUrl: F.THREAD_URL, mode: "full", maxComments: null, delayMs: 500, version: "9.9.9" }), context);
+  assert.equal(result, "started");
+  await done;
+  assert.equal(bridge.sent.at(-1).type, "result-end", JSON.stringify(bridge.sent.at(-1)));
+  const bundle = reassemble(bridge.sent);
+  assert.equal(bundle.source, "android_app");
+  assert.equal(bundle.client.version, "9.9.9");
+  assert.deepEqual(Object.keys(page).sort(), before, "nothing was added to the page's globals");
+  assert.equal(vm.runInContext("typeof RedditListenerCapture + typeof RedditListenerAndroid", context), "undefinedundefined");
+});
+
+test("the start script does nothing on a page without the bridge", () => {
+  const vm = require("node:vm");
+  const page = {};
+  page.window = page;
+  assert.equal(vm.runInContext(startScript({ captureId: "x" }), vm.createContext(page)), "no-bridge");
+});
+
 test("starting a new capture stops the one before it", async () => {
   const comments = F.ids("c", 260).map((id) => F.comment(id, { body: "word ".repeat(600) }));
   const bridge = fakeBridge({ autoAck: false });

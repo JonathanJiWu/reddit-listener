@@ -30,6 +30,8 @@ data class AppSettings(
     companion object {
         val MAX_COMMENT_CHOICES = listOf(500, 2000, 5000, 0) // 0: no cap
         const val MIN_DELAY_MS = 500
+        const val MAX_DELAY_MS = 60_000
+        val DELAY_CHOICES = listOf(500, 1000, 2000, 5000)
         val SPEEDS = listOf(0.8f, 1.0f, 1.2f, 1.5f, 1.75f, 2.0f)
     }
 }
@@ -39,7 +41,7 @@ class AppPrefs(private val store: DataStore<Preferences>, scope: CoroutineScope)
         AppSettings(
             captureMode = p[CAPTURE_MODE]?.takeIf { it == "full" || it == "visible" } ?: "full",
             maxComments = p[MAX_COMMENTS]?.takeIf { it in AppSettings.MAX_COMMENT_CHOICES } ?: 2000,
-            delayMs = (p[DELAY_MS] ?: 1000).coerceIn(AppSettings.MIN_DELAY_MS, 10_000),
+            delayMs = (p[DELAY_MS] ?: 1000).coerceIn(AppSettings.MIN_DELAY_MS, AppSettings.MAX_DELAY_MS),
             playbackSpeed = (p[SPEED] ?: 1.0f).coerceIn(0.5f, 2.0f),
             skipBackS = p[SKIP_BACK] ?: 15,
             skipForwardS = p[SKIP_FORWARD] ?: 30,
@@ -54,7 +56,7 @@ class AppPrefs(private val store: DataStore<Preferences>, scope: CoroutineScope)
             val next = change(current)
             p[CAPTURE_MODE] = next.captureMode
             p[MAX_COMMENTS] = next.maxComments
-            p[DELAY_MS] = next.delayMs.coerceAtLeast(AppSettings.MIN_DELAY_MS)
+            p[DELAY_MS] = next.delayMs.coerceIn(AppSettings.MIN_DELAY_MS, AppSettings.MAX_DELAY_MS)
             p[SPEED] = next.playbackSpeed
             p[SKIP_BACK] = next.skipBackS
             p[SKIP_FORWARD] = next.skipForwardS

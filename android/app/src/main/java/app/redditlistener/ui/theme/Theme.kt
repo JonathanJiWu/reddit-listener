@@ -93,8 +93,9 @@ val LocalTones = staticCompositionLocalOf { LightTones }
 /** Reading text (digests and transcripts) uses a serif, like the web app's reading column. */
 val ReadingStyle = TextStyle(fontFamily = FontFamily.Serif, fontSize = 17.sp, lineHeight = 26.sp)
 
+/** [dynamicColor] (wallpaper colors, Android 12+) is off: the app keeps the web app's colors. */
 @Composable
-fun ListenerTheme(dynamicColor: Boolean = true, content: @Composable () -> Unit) {
+fun ListenerTheme(dynamicColor: Boolean = false, content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()
     val context = LocalContext.current
     val scheme: ColorScheme = when {

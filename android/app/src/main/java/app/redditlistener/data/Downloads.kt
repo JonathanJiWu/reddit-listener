@@ -22,6 +22,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -57,6 +58,11 @@ class Downloads(private val context: Context, private val prefs: AppPrefs) {
         .mapNotNull { f -> localEpisode(f.nameWithoutExtension)?.takeIf { audioFile(it.id).isFile } }
 
     fun usedBytes(): Long = (dir.listFiles() ?: emptyArray()).sumOf { it.length() }
+
+    /** The ids of the episodes on the phone, updated as downloads finish or are deleted. */
+    val downloadedIds: Flow<Set<String>> = changes.map {
+        withContext(Dispatchers.IO) { all().mapTo(HashSet()) { it.id } }
+    }
 
     fun enqueue(episodeId: String) {
         val network = if (prefs.settings.value.downloadOnWifiOnly) NetworkType.UNMETERED else NetworkType.CONNECTED

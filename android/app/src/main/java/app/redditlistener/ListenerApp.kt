@@ -20,8 +20,6 @@ import app.redditlistener.playback.PlayerConnection
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
@@ -55,9 +53,6 @@ class ListenerApp : Application() {
     }
 }
 
-/** A message for whichever screen is showing (a snackbar), e.g. "Capture saved". */
-data class AppMessage(val text: String, val actionLabel: String? = null, val route: String? = null)
-
 /** Everything the screens and services share, created once per process. */
 class AppContainer(context: Context, secretBox: SecretBox) {
     val appContext: Context = context.applicationContext
@@ -83,16 +78,9 @@ class AppContainer(context: Context, secretBox: SecretBox) {
             val request = chain.request()
             val creds = session.credentials()
             val sameServer = creds != null && request.url.host == creds.baseUrl.host && request.url.port == creds.baseUrl.port
-            chain.proceed(if (sameServer) request.newBuilder().header("Authorization", "Bearer ${creds!!.token}").build() else request)
+            chain.proceed(if (sameServer) request.newBuilder().header("Authorization", "Bearer ${creds.token}").build() else request)
         })
         .build()
-
-    private val _messages = MutableSharedFlow<AppMessage>(extraBufferCapacity = 8)
-    val messages: SharedFlow<AppMessage> = _messages
-
-    fun post(message: AppMessage) {
-        _messages.tryEmit(message)
-    }
 
     val api = ListenerApi(http, credentials = { session.credentials() }, onUnauthorized = { detail ->
         scope.launch { if (session.pairing.value != null) session.clear(detail) }

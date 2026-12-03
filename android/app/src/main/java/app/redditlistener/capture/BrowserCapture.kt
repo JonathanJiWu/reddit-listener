@@ -48,15 +48,19 @@ class BrowserCapture(private val context: Context, private val container: AppCon
     private val main = Handler(Looper.getMainLooper())
     private var active: Active? = null
 
-    private class Active(val id: String, val url: String, val file: File, val writer: BundleWriter, val webView: WebView) {
+    private class Active(val id: String, val url: String, val file: File, val writer: BundleWriter) {
+        val postId: String? = RedditUrls.parse(url)?.postId
         var reply: JavaScriptReplyProxy? = null
         var uploading = false
+        var lastHeardAt = System.currentTimeMillis()
     }
 
     private val scripts by lazy {
         fun asset(name: String) = context.assets.open("capture/$name").bufferedReader().use { it.readText() }
-        asset("capture-core.js") to asset("android-runner.js")
+        Scripts(asset("start.js"), asset("capture-core.js"), asset("android-runner.js"))
     }
+
+    private class Scripts(val template: String, val core: String, val runner: String)
 
     val busy: Boolean get() = active != null
 
@@ -81,12 +85,13 @@ class BrowserCapture(private val context: Context, private val container: AppCon
         val id = UUID.randomUUID().toString()
         val file = File(context.cacheDir, "capture-$id.json.gz")
         val writer = BundleWriter(OutputStreamWriter(GZIPOutputStream(FileOutputStream(file), 64 * 1024), Charsets.UTF_8))
-        val current = Active(id, url!!, file, writer, webView)
+        val current = Active(id, url!!, file, writer)
         active = current
         _state.value = CaptureState.Running(url, 0, "Starting…")
+        watch(current)
         val options = CaptureOptions(id, url, mode ?: settings.captureMode, settings.maxComments, settings.delayMs, BuildConfig.VERSION_NAME)
-        val (core, runner) = scripts
-        webView.evaluateJavascript(CaptureProtocol.startScript(core, runner, options)) { result ->
+        val s = scripts
+        webView.evaluateJavascript(CaptureProtocol.startScript(s.template, s.core, s.runner, options)) { result ->
             if (result?.contains("started") != true) {
                 fail(current, "The capture couldn't start on this page. Reload it and try again.")
             }
@@ -96,14 +101,42 @@ class BrowserCapture(private val context: Context, private val container: AppCon
     fun cancel() {
         val current = active ?: return
         if (current.uploading) return
-        current.reply?.postMessage(CaptureProtocol.cancel(current.id))
+        try {
+            current.reply?.postMessage(CaptureProtocol.cancel(current.id))
+        } catch (_: RuntimeException) {
+            // The page is already gone; nothing to tell.
+        }
         fail(current, "Capture cancelled.", cancelled = true)
     }
 
-    /** A new page replaces the one being captured, and the capture with it. */
-    fun onPageStarted(url: String?) {
+    /** The page is gone (its renderer crashed): end the capture without talking to it. */
+    fun abandon(message: String) {
         val current = active ?: return
-        if (!current.uploading && url != current.url) fail(current, "The page changed before the capture finished. Try again.")
+        if (!current.uploading) fail(current, message)
+    }
+
+    /**
+     * The WebView moved on. A new page ([fullLoad]) ends the script doing the capture, and so ends
+     * the capture; the page changing its own address (Reddit does, e.g. adding tracking
+     * parameters) only matters if it now shows another thread.
+     */
+    fun onNavigation(url: String?, fullLoad: Boolean) {
+        val current = active ?: return
+        if (current.uploading) return
+        val samePost = current.postId != null && RedditUrls.parse(url)?.postId == current.postId
+        if (fullLoad || !samePost) fail(current, "The page changed before the capture finished. Try again.")
+    }
+
+    /** The runner reports at least every 15 seconds (a heartbeat); silence means the page is gone. */
+    private fun watch(current: Active) {
+        main.postDelayed({
+            if (active !== current || current.uploading) return@postDelayed
+            if (System.currentTimeMillis() - current.lastHeardAt > SILENCE_MS) {
+                fail(current, "The page stopped responding during the capture. Reload it and try again.")
+            } else {
+                watch(current)
+            }
+        }, WATCH_MS)
     }
 
     /** The screen has shown the result. */
@@ -121,6 +154,7 @@ class BrowserCapture(private val context: Context, private val container: AppCon
             return
         }
         current.reply = reply
+        current.lastHeardAt = System.currentTimeMillis()
         when (message) {
             is RunnerMessage.Progress -> if (!current.uploading) {
                 _state.value = CaptureState.Running(current.url, message.comments, message.message.ifBlank { "Capturing…" })
@@ -180,7 +214,11 @@ class BrowserCapture(private val context: Context, private val container: AppCon
         if (active !== current) return
         active = null
         io.execute {
-            runCatching { current.writer.finish() }
+            try {
+                current.writer.finish()
+            } catch (_: Exception) {
+                // Incomplete, as expected: the file is deleted either way.
+            }
             current.file.delete()
         }
         _state.value = CaptureState.Failed(message, refused = refused, cancelled = cancelled)
@@ -192,5 +230,7 @@ class BrowserCapture(private val context: Context, private val container: AppCon
 
     companion object {
         val ALLOWED_ORIGINS = setOf("https://reddit.com", "https://*.reddit.com")
+        private const val WATCH_MS = 10_000L
+        private const val SILENCE_MS = 50_000L
     }
 }
