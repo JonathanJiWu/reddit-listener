@@ -21,3 +21,11 @@ node_modules/
 .DS_Store
 .idea/
 .vscode/
+
+# Android
+android/.gradle/
+android/.kotlin/
+android/local.properties
+android/keystore.properties
+*.jks
+*.keystore
