@@ -12,6 +12,7 @@ from __future__ import annotations
 import gzip
 import json
 import os
+import re
 from pathlib import Path
 
 import pytest
@@ -102,12 +103,17 @@ def _differences(expected, actual, path="$") -> list[str]:
     return []
 
 
+_TMP_PATH = re.compile(r"/[^\s\"']*?/pytest-of-[^/\s\"']+/pytest-\d+/[^/\s\"']+")
+
+
 def contract(name: str, payload) -> None:
     """Compare a payload's shape with its contract fixture (or rewrite the fixture)."""
     path = CONTRACT_DIR / f"{name}.json"
     if UPDATE:
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(payload, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+        text = json.dumps(payload, indent=2, ensure_ascii=False, sort_keys=True) + "\n"
+        # The test's temporary folders say nothing about the API (and differ on every machine).
+        path.write_text(_TMP_PATH.sub("/path/to/listener", text), encoding="utf-8")
         return
     assert path.is_file(), f"No contract fixture {path.name}; run UPDATE_CONTRACT=1 pytest tests/test_api.py"
     expected = json.loads(path.read_text(encoding="utf-8"))
@@ -389,6 +395,17 @@ def test_settings_through_the_api(client, app):
     assert client.patch("/api/v1/settings", content=b"[1]", headers=auth).status_code == 400
     bad = client.post("/api/v1/settings/voice-model", json={"quality": "ultra"}, headers=auth)
     assert bad.status_code == 422
+
+
+def test_voice_preview_through_the_api(client, app):
+    auth = _pair(client, app)
+    assert client.get("/api/v1/settings/voice-preview").status_code == 401
+    res = client.get("/api/v1/settings/voice-preview", params={"speed": 1.2}, headers=auth)
+    assert res.status_code == 200 and res.headers["content-type"] == "audio/wav"
+    assert res.content[:4] == b"RIFF" and res.content[8:12] == b"WAVE"
+    assert client.get("/api/v1/settings/voice-preview", params={"speed": 5}, headers=auth).status_code == 422
+    unknown = client.get("/api/v1/settings/voice-preview", params={"engine": "robot"}, headers=auth)
+    assert unknown.status_code == 400 and "robot" in unknown.json()["detail"]
 
 
 def test_validation_errors_are_plain_messages(client, app):

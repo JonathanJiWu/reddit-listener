@@ -9,7 +9,7 @@
     {
       "auto": false,
       "available": false,
-      "detail": "no model files in /tmp/pytest-of-root/pytest-34/test_settings_through_the_api0/data/models: run `listener tts setup`",
+      "detail": "no model files in /path/to/listener/data/models: run `listener tts setup`",
       "name": "kokoro"
     },
     {

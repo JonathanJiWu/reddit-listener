@@ -154,6 +154,19 @@ def tts_name(settings: Settings) -> str:
     return next((e["name"] for e in available_engines(settings.models_dir) if e.get("auto")), "tone")
 
 
+PREVIEW_TEXT = "Here's what the thread said, who said it, and where people disagreed."
+
+
+def voice_preview_wav(settings: Settings, voice: str = "", speed: float = 1.0, engine: str = "") -> bytes:
+    """A short sample of a voice, as WAV, for the settings pages. Raises TTSError with a message."""
+    from listener.audio.wav import wav_bytes
+    from listener.tts import get_engine
+
+    tts = get_engine(engine or settings.tts, settings.models_dir)
+    samples = tts.synthesize(PREVIEW_TEXT, tts.check_voice(voice or None), tts.check_speed(speed))
+    return wav_bytes(samples, tts.sample_rate)
+
+
 def estimate(snapshot, options: DigestOptions, settings: Settings) -> dict[str, Any]:
     """Time and cost estimate for a digest of this snapshot with these options."""
     from listener.pipeline.runner import estimate_cost

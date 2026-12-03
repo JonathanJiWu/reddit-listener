@@ -38,7 +38,8 @@ from listener.store import Store
 from listener.util import format_duration, human_int, iso, parse_iso, short_date
 from listener.web import api, presenters
 from listener.web.common import (DigestView, clean_preferences, kind_label, lan_addresses, pairing_link,
-                                 phone_cannot_reach, public_base, qr_svg, relation_label, voice_label)
+                                 phone_cannot_reach, public_base, qr_svg, relation_label, voice_label,
+                                 voice_preview_wav)
 from listener.web.common import episode_file as _episode_file
 from listener.web.common import job_event_stream
 from listener.web.common import estimate as _estimate
@@ -785,19 +786,13 @@ async def settings_tts_setup(request: Request):
 
 @router.get("/settings/voice-preview")
 def voice_preview(request: Request, voice: str = "", speed: float = 1.0, engine: str = ""):
-    from listener.audio.wav import wav_bytes
-    from listener.tts import TTSError, get_engine
+    from listener.tts import TTSError
 
-    settings = _ctx(request).settings
     try:
-        tts = get_engine(engine or settings.tts, settings.models_dir)
-        chosen = tts.check_voice(voice or None)
-        samples = tts.synthesize("Here's what the thread said, who said it, and where people disagreed.", chosen,
-                                 tts.check_speed(speed))
+        wav = voice_preview_wav(_ctx(request).settings, voice, speed, engine)
     except TTSError as exc:
         raise HTTPException(400, str(exc)) from None
-    return Response(wav_bytes(samples, tts.sample_rate), media_type="audio/wav",
-                    headers={"Cache-Control": "private, max-age=600"})
+    return Response(wav, media_type="audio/wav", headers={"Cache-Control": "private, max-age=600"})
 
 
 # ==================================================================== feed

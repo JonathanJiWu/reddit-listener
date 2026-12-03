@@ -23,7 +23,7 @@ from listener.reddit.urls import parse_reddit_url
 from listener.web import presenters
 from listener.web.common import (clean_preferences, episode_file, estimate, job_event_stream, job_payload, job_title,
                                  last_options, log_payload, options_from, public_base, remember_options, tts_name,
-                                 validation_message, voice_label)
+                                 validation_message, voice_label, voice_preview_wav)
 
 router = APIRouter(prefix="/api/v1")
 CAPTURE_SOURCES = {"android": "android_app", "extension": "browser_extension"}
@@ -541,6 +541,20 @@ async def patch_settings(request: Request, _device: Device):
     services.save_preferences(ctx.store, cleaned)
     ctx._voices.clear()
     return settings_payload(request)
+
+
+@router.get("/settings/voice-preview")
+async def voice_preview(request: Request, _device: Device, voice: str = "", speed: float = 1.0, engine: str = ""):
+    """A sample of a voice (WAV), so the phone can try voices before choosing one."""
+    from listener.tts import TTSError
+
+    if not 0.5 <= speed <= 2.0:
+        raise HTTPException(422, "speed must be between 0.5 and 2.")
+    try:
+        wav = await run_in_threadpool(voice_preview_wav, _ctx(request).settings, voice, speed, engine)
+    except TTSError as exc:
+        raise HTTPException(400, str(exc)) from None
+    return Response(wav, media_type="audio/wav", headers={"Cache-Control": "private, max-age=600"})
 
 
 class VoiceModelBody(BaseModel):
