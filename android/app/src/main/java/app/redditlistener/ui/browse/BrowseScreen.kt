@@ -400,8 +400,8 @@ private fun StartPage(
             }
             Spacer(Modifier.height(8.dp))
             Text(
-                "Logged out, Reddit shows most public threads. Logging in helps with its limits: use your Reddit username and " +
-                    "password (signing in with Google or Apple doesn't work inside apps).",
+                "Logged out, you can read public threads, but Reddit usually refuses the requests a full capture makes. " +
+                    "Log in with your Reddit username and password (signing in with Google or Apple doesn't work inside apps).",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -1,8 +1,10 @@
 # Reddit Listener: Product & Technical Plan
 
-*Draft v1 · 2 December 2026 · Status: phases 0–3 implemented as a personal tool; see [Implementation status](#implementation-status) at the end.*
+*Draft v2 · 3 December 2026 · Status: implemented as a personal tool, with a web app and an Android app on one server; see [Implementation status](#implementation-status) at the end.*
 
-Reddit Listener turns a Reddit thread into an organized digest that says who argued what. You can read it, edit it, and listen to it as a podcast-style episode.
+Reddit Listener turns a Reddit thread into an organized digest that says who argued what. You can read it, edit it, and listen to it as a podcast-style episode, in the web app or in the Android app. Both are complete clients of the same server.
+
+*v2 adds the Android app, a built-in browser for finding threads on both platforms, and the API they share. See decisions 8 and 9 in §1, §2.5, §8.1, §9.7 and the new rows in §14.*
 
 **Contents**
 1. Summary of key decisions
@@ -61,7 +63,17 @@ Reddit Listener turns a Reddit thread into an organized digest that says who arg
    - A personal web MVP.
    - Trust and editing features.
    - Podcast polish.
+   - The Android app and the built-in browser.
    - A public version, only with access Reddit has approved.
+8. **Two complete clients on one server** (§8.1, §9.7).
+   - The web app and a native Android app (Kotlin, Jetpack Compose) cover the same flow: browse or paste → select → capture → preflight → progress → review and edit → listen.
+   - Neither is a companion to the other. Anything you can do on one, you can do on the other, with the same words, options and defaults.
+   - Everything that matters lives on the server: digests and their versions, edits, favorite subreddits, settings and listening positions. A change made on one client shows up on the other.
+   - Both use one versioned API (`/api/v1`). The server's tests write example responses to `contracts/api/`, and the Android tests decode the same files, so a change to the API can't quietly break the app.
+9. **A built-in browser on both platforms** for finding and selecting threads (§2.5).
+   - **Android:** a browser inside the app. You log in to Reddit there once. Its "Digest this thread" button, named like the extension's, reads the thread on screen with the same capture code the extension uses.
+   - **Web:** reddit.com refuses to be shown inside another site. So the Browse page (your subreddits, recent threads, a go-to box) opens Reddit in a tab next to the app, and the extension puts a "Digest this thread" button on every thread page.
+   - The server still never contacts Reddit. Showing Reddit through the server would mean the server fetching Reddit, which §2.2 rules out.
 
 ---
 
@@ -131,7 +143,30 @@ A design that fetches from a server without credentials won't work.
   2. The app hands it to the extension, via `externally_connectable` or a content-script bridge.
   3. The extension captures the thread from a reddit.com page and uploads the snapshot, and the job starts.
 
-  A toolbar button on any thread page does the same thing.
+  A toolbar button on any thread page does the same thing, and so does the "Digest this thread" button the extension adds to the page.
+
+### 2.5 The built-in browser on Android (also path A)
+
+- **What it is:** a WebView inside the app, kept for the whole session, so the page, its history and your Reddit login survive switching tabs.
+  - Reddit pages stay in it. Other sites open in a Custom Tab.
+  - `reddit://` and `intent://` links, which would leave for the Reddit app, stay inside.
+  - Your Reddit login is a cookie in the WebView, on the phone only. The server never sees it.
+- **Capture** runs the extension's own `capture-core.js`.
+  - The file is copied into the APK at build time and never edited there, so a fix to capture fixes both platforms.
+  - A small runner (`android-runner.js`) drives it. Nothing is added to Reddit's page until you press "Digest this thread".
+  - The runner talks to the app over a message channel (`addWebMessageListener`) that accepts messages only from reddit.com origins.
+  - Comments are written to a gzip file as they arrive, so a 10,000-comment thread never has to fit in memory. The file is uploaded to `POST /api/v1/captures`.
+- **Etiquette:** the same rules as the extension.
+  - One request at a time, with a pause between requests: 1 s by default, never under 0.5 s.
+  - `Retry-After` and Reddit's `x-ratelimit-*` headers are honored, and failed requests back off (5, 10, 20 s).
+  - A comment budget, and cancel at any time.
+- **When the page goes away:**
+  - The runner sends a heartbeat. After 50 s of silence, or if the page's renderer crashes, the capture ends with a message and nothing half-captured is kept.
+  - Loading another page ends the capture. Reddit rewriting the address of the same thread (it adds tracking parameters) doesn't.
+- **From other apps:** share a link from the Reddit app, or any app, to Reddit Listener.
+  - The app first asks the server whether it knows the thread.
+  - A new thread opens in the built-in browser and is captured as soon as it has loaded.
+  - A thread captured before shows its earlier captures and digests first, with the option to capture it again.
 
 ---
 
@@ -161,11 +196,13 @@ What sets it apart from generic "AI podcast" tools:
 ### 3.2 Core flow
 
 ```
-Paste URL ─► Preflight card ─► Processing (live progress) ─► Review & edit ─► Listen
-             title, size,        outline appears first,        sources panel,    player, chapters,
-             est. time/cost,     audio follows                 flags, regenerate  synced transcript,
-             options                                                              download / RSS
+Browse or paste ─► Select & capture ─► Preflight card ─► Processing (live progress) ─► Review & edit ─► Listen
+built-in browser,  the thread on       title, size,       outline appears first,        sources panel,    player, chapters,
+your subreddits,   screen, or a        est. time/cost,    audio follows                 flags, versions,  synced transcript,
+a shared link      shared link         options                                          regenerate        download / RSS
 ```
+
+The flow is the same on the web and on Android, step for step (§8.1).
 
 Preflight options:
 
@@ -528,16 +565,20 @@ Every template sits inside the same frame:
    - A large URL field: "Paste a Reddit thread link".
    - Recent episodes.
    - The processing queue.
-2. **Preflight card:**
+2. **Browse:**
+   - Your subreddits (saved on the server, so both clients share them), suggestions and recently captured threads.
+   - A "Go to" box that takes a thread link, a subreddit, a user or search words.
+   - Reddit itself: in the built-in browser on Android, in a tab next to the app on the web (§1, decision 9).
+3. **Preflight card:**
    - Facts about the thread.
    - Time and cost estimates.
    - The options from §3.2.
    - A Generate button.
-3. **Progress:**
+4. **Progress:**
    - A stepper with live counts: Capturing 1,240/3,400 → Analyzing 7/12 chunks → Organizing → Writing → Verifying → Voicing 9/14 segments.
    - The outline shows up as soon as it's ready.
    - Jobs keep running if you close the tab, and you get a notification when they finish.
-4. **Review and edit:**
+5. **Review and edit:**
    - The digest on the left, with each section as a card.
    - The sources for the selected point on the right, with the quoted spans highlighted.
    - Inline flags with their reasons.
@@ -547,24 +588,45 @@ Every template sits inside the same frame:
      - Reorder or remove sections.
      - Pin a comment so it's included.
    - Sections you've edited are **locked** against regeneration, and every save creates a new version.
-5. **Listen:**
+6. **Listen:**
    - A player with chapters, 0.75–2× speed and ±15-second skips.
    - A synced transcript: tap a sentence to see its sources.
    - Download, "Add to my podcast feed", and a sleep timer.
-6. **Library:** search, re-run, refresh and delete episodes.
-
-**Mobile.** Mobile is mainly for listening.
-- Listening:
-  - In the progressive web app (PWA): the Media Session API gives lock-screen controls.
-  - More reliably, through the private RSS feed in your podcast app.
-- Capturing:
-  - Happens on desktop through the extension, and later through a Safari extension on iOS.
-  - On Android, a PWA share target can add a thread link to the queue, to be captured on desktop next time.
+7. **Library:** search, re-run, refresh and delete episodes.
 
 **Accessibility.**
 - Every episode comes with a transcript.
-- The player works fully from the keyboard.
-- The product is itself an accessibility aid, so the web UI should meet WCAG AA.
+- The player works fully from the keyboard on the web, and with TalkBack and system media controls on Android.
+- The product is itself an accessibility aid, so both clients should meet WCAG AA.
+
+### 8.1 Web and Android
+
+v1 of this plan treated the phone as a place to listen, with capture left to the desktop. v2 makes the Android app a complete client.
+
+**Why native rather than the PWA:**
+- A PWA can't show Reddit inside itself or run code in Reddit's page, so it can't have a built-in browser that captures.
+- Background playback needs a media session the system won't stop: a notification, lock-screen and headset controls, audio focus.
+- Downloads for offline listening, notifications when a digest is ready, and receiving links from the share sheet are all native features.
+
+**Each step on each platform:**
+
+| Step | Web | Android |
+|---|---|---|
+| Find a thread | Browse page; Reddit opens in a tab next to the app | Browse tab: the same start page, then Reddit in the built-in browser |
+| Select and capture | The extension's "Digest this thread" button, its toolbar button, or a link pasted on Home | The browser's "Digest this thread" button, a link shared to the app, or a link pasted on Home |
+| Preflight | The options of §3.2, with a live estimate | The same options, defaults and estimate |
+| Progress | Live steps over server-sent events; keeps running if you close the tab | The same live steps; a notification when the job finishes while the app is in the background |
+| Review and edit | Edit mode: tap a sentence to edit or delete it; hide or move sections; rewrite a section; versions; flags | The same, with a sheet per sentence and per source |
+| Listen | Chapters, a synced transcript, speed, skips, a sleep timer, lock-screen controls | The same, playing in the background with a media notification; downloads for offline listening |
+| Settings | The server's settings: who writes the digest, the cost limit, voices with a preview, the voice model, the feed, paired phones | The same server settings, plus this phone's capture, listening and download choices |
+
+**Rules that keep them consistent:**
+- **One source of truth.** Whatever should be the same everywhere lives on the server. The phone keeps only its own preferences (skip lengths, Wi-Fi-only downloads) and its downloads.
+- **The same words.** The Android screens use the web templates' wording, and a change of wording is made in both.
+- **The same behavior.** The web pages and the API call the same service functions, so a rule (what counts as a thread link, what an estimate includes) exists once.
+- **Edits are made on a version.** Each edit carries the version it was made on. If the digest changed on the other client in the meantime, the server refuses the edit with `409` and the digest as it is now, and the client shows that instead of overwriting it.
+- **The listening position follows you.** The phone reports it every 15 seconds while playing, and on pause, seek and end. Offline, it keeps the position and sends it later. Resuming uses whichever is newer, the phone's or the server's.
+- **Layouts adapt.** Phones get a bottom navigation bar. Tablets, foldables and landscape get a navigation rail and two panes, like the web layout at desktop widths.
 
 ---
 
@@ -574,16 +636,19 @@ Every template sits inside the same frame:
 
 ```
 ┌────────────────── Your browser ──────────────────┐      ┌───────────────────── Backend ─────────────────────┐
-│ Web app (PWA): paste URL, review/edit, player    │◄────►│ API: jobs, digests, edits, audio, RSS, SSE        │
+│ Web app: browse, paste, review/edit, player      │◄────►│ Web pages + API v1 (/api/v1, device tokens), SSE  │
 │ Capture extension: runs in a reddit.com page,    │─────►│ Worker(s): pipeline stages, resumable             │
 │   uploads raw thread JSON (your session only)    │      │ DB: SQLite (MVP) → Postgres                       │
 └──────────────────────────────────────────────────┘      │ Blob store: local disk → S3/R2 (snapshots, audio) │
-                                                          │ LLM adapter → Claude API                          │
-         Podcast app ◄── private RSS feed ────────────────│ TTS adapter → cloud provider(s) or local model    │
-                                                          └───────────────────────────────────────────────────┘
+┌─────────────────── Your phone ───────────────────┐      │ LLM adapter → Claude API, or the offline engine   │
+│ Android app: browse, review/edit, player,        │◄────►│ TTS adapter → cloud provider(s) or local model    │
+│   downloads, notifications                       │      └───────────────────────────────────────────────────┘
+│ Built-in browser: runs the extension's capture   │─────►                          │
+│   code in a reddit.com page (your session only)  │           Podcast app ◄── private RSS feed
+└──────────────────────────────────────────────────┘
 ```
 
-On paths A and B, the backend never calls Reddit. It can run on your own machine with Docker Compose. Only the RSS feed and audio files need to be reachable from outside, and only if you want to listen away from home.
+On paths A and B, the backend never calls Reddit. It can run on your own machine with Docker Compose. Only the RSS feed and audio files need to be reachable from outside, and only if you want to listen away from home. The phone needs to reach the server too: on your home network, or from anywhere over a private network such as Tailscale (§9.6).
 
 ### 9.2 Stack recommendation
 
@@ -591,21 +656,23 @@ On paths A and B, the backend never calls Reddit. It can run on your own machine
 |---|---|---|
 | Pipeline and API | **Python**: FastAPI, Pydantic models doubling as the JSON schemas, the official Anthropic SDK | The best ecosystem for structured LLM calls, embeddings (sentence-transformers), clustering (scikit-learn, HDBSCAN) and audio (ffmpeg, mutagen) |
 | Jobs | A job table in the database plus worker processes; stage outputs keyed by hash | Resumable and cache-friendly with no extra infrastructure. Switch to a workflow engine only if needed. |
-| Web | TypeScript with React (Next.js) or SvelteKit, whichever you know, built as a PWA | Player, editor, live progress over server-sent events |
-| Extension | TypeScript, Manifest V3 | Chrome, Edge and Firefox from one codebase |
+| Web | Server-rendered semantic HTML with small vanilla JS files and no build step (chosen over React or SvelteKit, §13) | Pages work before the scripts load; the player, editor and live progress are progressive enhancements |
+| Android | Kotlin with Jetpack Compose and Material 3; Navigation Compose with type-safe routes; Media3 (ExoPlayer in a `MediaSessionService`); WorkManager; DataStore; OkHttp; kotlinx.serialization | Background playback with system controls, downloads, notifications and the built-in browser; one codebase for phones, tablets and foldables |
+| Extension | JavaScript, Manifest V3 | Chrome, Edge and Firefox from one codebase. Its capture core also runs in the Android app's browser. |
 | Storage | SQLite and local files, later Postgres and S3/R2 | Start single-user. The upgrade is mechanical. |
 | Audio | ffmpeg (concatenate, loudness-normalize, encode); mutagen (ID3 chapters) | Standard and scriptable |
 | Observability | Structured logs; tokens, cost and latency recorded per stage in the database | Cost per episode is visible from day one |
 
-Suggested repo layout:
+Repo layout (as built):
 
 ```
-pipeline/   sources/ stages/ prompts/ schemas/ tts/ audio/   (Python package + CLI)
-api/        FastAPI app (jobs, digests, edits, audio, RSS, SSE)
-web/        PWA
-extension/  MV3 capture extension
-evals/      runners, metrics, annotations (captured threads kept out of git)
-docs/       this plan, decisions log
+listener/   reddit/ pipeline/ llm/ tts/ audio/   (Python package + CLI)
+            web/   the FastAPI app: web pages, API v1, RSS
+extension/  MV3 capture extension; lib/capture-core.js is shared with the Android app
+android/    the Android app (Gradle project)
+contracts/  API fixtures and URL test vectors, read by the server's and the app's tests
+evals/      runner data, annotations (captured threads kept out of git)
+docs/       this plan, the capture format
 ```
 
 ### 9.3 Core data model
@@ -639,6 +706,11 @@ StageRun(id, stage, key_hash, model_config, prompt_version, usage, cost, latency
   - Reuse the full-thread prefix across consolidation and verification.
   - On the current Opus and Sonnet tiers, cached input costs about 5% of the normal input price.
 - **Batch API** for economy mode: about 50% cheaper, results arrive asynchronously.
+- **Rate and spend limits:**
+  - The SDK retries rate-limit (`429`) and overload errors with backoff, up to four times.
+  - Extraction runs at most four chunks at once, so a big thread doesn't burst past the per-minute token limits.
+  - Each job adds up what its calls cost. When it goes past the cost limit in Settings, it stops and says how much it spent.
+  - Stage outputs are saved, so raising the limit and retrying pays only for the work still to do.
 - **Citations API (an alternative, not a requirement).**
   - Supply the comments as a custom-content document with one block per comment.
   - Claude then returns citations that point at exactly the blocks, which means the exact comments, that it used.
@@ -686,6 +758,38 @@ The interface is `synthesize(segment_text, voice, style) → audio + optional ti
 - **No training** on captured content. Reddit's terms prohibit it without consent.
 - **Comments are untrusted input** (§6.1). The analysis stages have no tools that can change anything.
 - **The RSS feed and audio URLs** are unguessable, can be revoked, and are kept out of podcast directories.
+- **Pairing a phone:**
+  - In the web app, Settings → Phones shows a one-time code, valid for 10 minutes, and a QR code. The QR code holds `redditlistener://pair?server=…&code=…`.
+  - The phone scans it, opens the link, or takes the address and code typed in.
+  - Each phone gets its own token. The server stores only a hash of it.
+  - A phone can be removed from either client. Its next request gets `401`, and the app unpairs and says why.
+- **On the phone:**
+  - The token is encrypted with a key kept in the Android Keystore. If it can't be decrypted (after a backup is restored on a new phone, say), the app asks you to pair again.
+  - The server usually runs at home and is reached over the home network or Tailscale, so the app allows plain HTTP. The pairing page warns when the address it shows is one a phone can't reach, such as `localhost`. Away from home, use a private network or HTTPS.
+  - The Reddit login in the built-in browser stays in the phone's WebView. The capture bridge accepts messages only from reddit.com pages.
+
+### 9.7 One API for both clients
+
+- **Scope.** `/api/v1` covers everything the web pages do:
+  - pairing and devices;
+  - browse favorites, and checking a link before capture;
+  - captures, snapshots and estimates;
+  - digests: edits, section rewrites, the script, audio, versions, restore, export;
+  - jobs, with server-sent events;
+  - the library;
+  - episodes: audio with range requests, listening progress;
+  - settings, including the voice preview and the voice model download.
+- **Conventions:**
+  - JSON with snake_case names.
+  - Errors are `{"detail": "…"}`, written as a sentence a person can act on, so the app shows it as it is.
+  - `401` means the token is no longer valid: the app unpairs and shows the reason.
+  - `409` on an edit means the digest has moved on, and the body carries the current digest.
+  - Long operations answer `202` with a job. Clients follow `GET /jobs/{id}/events` and fall back to polling if the stream drops.
+- **Contracts.**
+  - The server's API tests compare real responses with `contracts/api/*.json`. `UPDATE_CONTRACT=1` rewrites the files after a deliberate change.
+  - The Android tests decode the same files. The app's flow tests serve them from a fake server (§12).
+  - So an API change shows up as a failing test on one side or the other, not as a crash on the phone.
+- **One implementation.** The web routes and the API call the same service functions (`listener/services.py`, `listener/web/common.py`), so the two clients get the same rules, estimates and messages.
 
 ---
 
@@ -722,6 +826,7 @@ These figures are only rough. Phase 0 replaces them with measured numbers from t
 | **1. Personal MVP** | Capture extension and file import; API and worker. Web: paste URL → progress → digest with sources → audio player with chapters → download. SQLite and local files. Verification v1 (programmatic checks plus judge flags). | You use it daily for a week without going back to the raw thread | 2–4 weeks |
 | **2. Trust and editing** | Sentence-level sources in the transcript; synced transcript; inline editing with re-verification; regenerate a section; re-render only changed audio segments; length, focus and naming options; preflight estimates; capture budgets with a coverage display; incremental refresh | The targets in §6.2 are met; edits re-render in seconds | 2–3 weeks |
 | **3. Podcast polish** | Private RSS feed. Two-host mode: every host line that carries content must cite sources, and banter is capped. Voice choice and pronunciation dictionary; intro and outro; queue and playlists; PWA share target; Safari extension. | Episodes feel like a show, and two-host mode passes the same faithfulness bar | 2–3 weeks |
+| **3b. Two platforms** | API v1 with phone pairing; listening positions synced through the server; the web Browse page and the extension's on-page button; the Android app: the built-in browser with capture, every screen of the web flow, background playback, downloads and notifications | Every row of §8.1 works on both clients; the flow tests pass against the shared fixtures | 3–4 weeks |
 | **4. Public (gated)** | Only with access Reddit has approved (an agreement or a Devvit rebuild): accounts, multiple users, quotas and billing, syncing Reddit deletions, abuse prevention, terms of service and privacy pages, a product rename | You have written permission from Reddit | n/a |
 
 ---
@@ -743,7 +848,12 @@ These figures are only rough. Phase 0 replaces them with measured numbers from t
   - Integrated loudness within 1 LU of the target, with no clipping.
   - Chapters present and in order.
   - A high segment-cache hit rate on re-renders.
-- **CI:** linting, type checks and unit tests on every push. The golden-set runs are manual or nightly.
+- **The Android app:**
+  - JVM unit tests: URL parsing against the same test vectors the server uses (`contracts/reddit-urls.json`, `contracts/browse-targets.json`), decoding every API fixture, the API client against a mock server, pairing links, resume rules, the capture protocol and formatting.
+  - Flow tests, run on the JVM with Robolectric and Compose's test tools. They drive the real screens and navigation against a fake server that answers with `contracts/api/`. The flows: pairing; home → digest → library → player; settings; a shared link; a notification; preflight → job; an edit saved, and an edit refused with `409`; unpairing; a phone removed on the server; listening offline.
+  - Node tests for the script that runs the capture in the built-in browser.
+  - No emulator is needed for any of these. Before a release, also capture a real thread on a real phone.
+- **CI:** linting, type checks and unit tests on every push, for the server, the extension and the Android app (which also builds the APK). The golden-set runs are manual or nightly.
 
 ---
 
@@ -762,6 +872,7 @@ These figures are only rough. Phase 0 replaces them with measured numbers from t
 5. **Hosting:** your own machine, or a small cloud server? A cloud server is needed if the RSS feed should work away from home.
 6. **Usernames in audio by default:** roles only, or main participants?
 7. **Frontend framework:** whichever you're most comfortable with.
+8. **Phone app:** native Android (recommended in v2, §8.1), the PWA only, or a cross-platform framework? A cross-platform framework would still need native code for the browser bridge and background playback. iOS is out of scope for now.
 
 ---
 
@@ -776,6 +887,12 @@ These figures are only rough. Phase 0 replaces them with measured numbers from t
 | TTS quality, pronunciation, listener fatigue | Medium | Medium | Blind listening test, pronunciation dictionary, style rules, spot-check listening |
 | Providers retire models or change pricing | High | Low to medium | Adapters, model IDs in config, checks against the Models API |
 | Personal stories get amplified as audio | Low (personal use) | Medium | Role-based naming, short quotes, no public sharing |
+| Reddit changes its web app, or treats WebViews differently, and the built-in browser's capture breaks | Medium | High on the phone | The capture code is shared with the extension, so one fix covers both; visible capture as a fallback; share the link to the desktop instead |
+| Signing in to Reddit with Google fails in the built-in browser (Google refuses sign-in from embedded WebViews) | High for Google accounts | Medium | Log in with a Reddit username and password in the built-in browser, as its start page says. Logged out, Reddit refuses a full capture, but the comments shown on the page can still be captured (visible capture). |
+| The phone can't reach the server (it's at home, on another network, or the address is `localhost`) | Medium | High on the phone | The pairing page checks the address it shows; clear "can't reach" messages; downloaded episodes play offline, and positions sync later; Tailscale for away from home |
+| Android throttles the built-in browser when the app is in the background, and a long capture stalls | Medium | Low | The app keeps the page running while a capture is in progress; a stalled capture ends with a message after 50 s of silence; captures are paced, so capturing again costs only time |
+| The web and Android clients drift apart | Medium | Medium | One API and shared service functions; contract fixtures checked on both sides; the same wording; flow tests for every step of §8.1 |
+| CI can't download the Android test runtime (Robolectric fetches Android jars from Maven Central) | Low | Low | Cached between runs; `ROBOLECTRIC_REPO_URL` points it at a mirror |
 
 ---
 
@@ -836,12 +953,13 @@ These figures are only rough. Phase 0 replaces them with measured numbers from t
 
 ## Implementation status
 
-*Updated 2 December 2026.* The decisions in §13 were made as follows:
+*Updated 3 December 2026.* The decisions in §13 were made as follows:
 
 - A personal tool.
-- No Data API app: capture runs in the browser (the extension), with file import as a fallback.
+- No Data API app: capture runs in the browser (the extension, and the Android app's built-in browser), with file import as a fallback.
 - Free local TTS (Kokoro).
 - FastAPI with server-rendered semantic HTML and vanilla JS, with no build step.
+- A native Android app in Kotlin and Jetpack Compose, as a complete second client.
 
 | Phase | Status |
 |---|---|
@@ -849,6 +967,7 @@ These figures are only rough. Phase 0 replaces them with measured numbers from t
 | 1. Personal MVP | Done: the capture extension and file import, the API and background worker, the web flow (paste → capture → preflight → progress → digest with sources → player → download), SQLite and local files, and verification (programmatic checks, plus judge flags with Claude) |
 | 2. Trust and editing | Done: sentence sources in the reading view and the synced transcript, inline editing with re-checks and versions, section regeneration, segment-level audio caching, length, focus, naming and coverage options, preflight estimates, coverage notes and incremental refresh ("what's new") |
 | 3. Podcast polish | Mostly done: the private RSS feed with chapters and transcripts, two-host mode (content lines must cite sources, banter is limited by the prompt), voice choice, a pronunciation lexicon, the intro and outro, and a PWA share target. Not done: playlists, and Safari packaging of the extension. |
+| 3b. Two platforms | Done: API v1 with phone pairing and per-device tokens; listening positions synced through the server; the web Browse page and the extension's "Digest this thread" button; the Android app with the built-in browser and capture, every screen of the web flow (home, browse, link check, preflight, progress, digest review and editing, library, player, settings), background playback with a sleep timer, downloads, job notifications and layouts for wide screens. Not done: a capture test on a real phone in CI (the flow tests run on the JVM), and iOS. |
 | 4. Public | Not started; it needs Reddit's permission (§2) |
 
 Changes from the plan that came out of building it:
@@ -856,4 +975,11 @@ Changes from the plan that came out of building it:
 - An **offline engine** implements every stage with rules, so the whole product works, and is tested, without an API key.
 - Triage sets aside **comments that address instructions to AI summarizers**, and their authors' other comments. The coverage note says how many were ignored.
 - The eval found the trap cases this needed: a cited moderator removal notice, an injected product plug, and quoted rebuttals counted toward the view they quote.
+- The **Android flow tests** found bugs that unit tests had missed:
+  - a crash on the home screen whenever the server failed;
+  - a crash when the player service couldn't be reached;
+  - a link shared to the app before its navigation was ready;
+  - messages dismissed by the screen change they announced.
+
+  They now run in CI with the rest of the tests.
 

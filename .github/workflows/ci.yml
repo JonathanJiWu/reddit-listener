@@ -43,12 +43,53 @@ jobs:
           if-no-files-found: ignore
 
   extension:
-    name: Extension
+    name: Extension and capture scripts
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - name: Tests
+      - name: Extension tests
         run: node extension/tests/index.js
+      - name: Android capture runner tests (the same capture core, driven by the app's browser)
+        run: node --test android/app/src/test/js/android-runner.test.cjs
+
+  android:
+    name: Android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - name: Install the Android SDK platform the app compiles against
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses > /dev/null
+          "$sdkmanager" "platforms;android-37.2" "build-tools;37.0.0"
+      - name: Cache the Android runtime the tests run on (Robolectric downloads it)
+        uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-${{ hashFiles('android/gradle/libs.versions.toml') }}
+      - name: Unit and flow tests
+        working-directory: android
+        run: ./gradlew --no-daemon testDebugUnitTest
+      - name: Build the APK
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+      - name: Keep the test report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-test-report
+          path: android/app/build/reports/tests/
+          if-no-files-found: ignore
+      - name: Keep the APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: reddit-listener-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
