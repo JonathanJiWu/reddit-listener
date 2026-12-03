@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Reddit Listener Capture",
   "short_name": "Listener Capture",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Captures a Reddit thread in your logged-in browser and sends it to your own Reddit Listener app.",
   "minimum_chrome_version": "116",
   "icons": {
@@ -39,6 +39,18 @@
       "matches": ["http://localhost/*", "http://127.0.0.1/*"],
       "js": ["bridge.js"],
       "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://www.reddit.com/*",
+        "https://old.reddit.com/*",
+        "https://new.reddit.com/*",
+        "https://np.reddit.com/*",
+        "https://reddit.com/*"
+      ],
+      "js": ["lib/capture-core.js", "onpage.js"],
+      "run_at": "document_idle",
       "all_frames": false
     }
   ]

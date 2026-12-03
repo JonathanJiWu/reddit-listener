@@ -28,6 +28,8 @@ You must also be **logged in to Reddit** in this browser profile.
 
 **From the app.** Paste a thread link in the Listener app and press its **Capture** button. The app talks to the extension through the bridge (§4 of the contract): the extension opens the thread in a background tab, captures it there, closes the tab and uploads the snapshot. The app shows the progress and then the snapshot. If that thread is already open in a tab, that tab is used and left open.
 
+**From the Reddit page.** While you read a thread on reddit.com, a small **Digest this thread** button sits in the bottom-right corner. Press it and the extension captures the tab you are in (the button shows the comment count as it goes, and ■ stops it). When the snapshot is saved, the Listener app's options page for it opens in a new tab next to the thread. × hides the button on that thread; the **Show a “Digest this thread” button** setting turns it off everywhere. Reddit is a single-page app, so the button follows you as you move between threads, and it is not shown on feeds, profiles or search.
+
 **From the popup.** Open a thread on reddit.com, click the toolbar button and press **Capture this thread**. The popup shows what it is doing (opening, fetching, loading more replies, uploading). When it finishes, **Open in Listener** takes you to the snapshot's preflight page. You can close the popup during a capture; it keeps going, and the toolbar badge shows the count, then ✓ or !. **Cancel** stops it.
 
 Any of these links works: `www.`, `old.`, `new.`, `np.` and `m.reddit.com` thread links, comment permalinks (the comment and its replies are captured), `/s/` share links and `redd.it` short links. Tracking parameters (`utm_*`, `share_id`, `context`) don't matter.
@@ -41,6 +43,7 @@ Any of these links works: `www.`, `old.`, `new.`, `np.` and `m.reddit.com` threa
 | Max comments per capture | 2,000 | 500, 2,000, 5,000 or Unlimited. The app's Capture button may ask for a different cap per capture. |
 | Mode | Full | **Full** loads the thread and its hidden replies through Reddit's JSON endpoints. **Visible** only reads the comments rendered on the page: no extra requests, but only what is loaded (the app marks it partial). Use it if full capture fails. |
 | Pause between Reddit requests | 1000 ms | At least 500 ms. Applies to every capture, including ones started by the app. |
+| Show a “Digest this thread” button on Reddit | On | The floating button on thread pages. Off removes it; pages already open lose it when reloaded. |
 
 `localhost` and `127.0.0.1` are different origins. Use the address you actually open the app at.
 
@@ -64,6 +67,7 @@ At the default pace, the 150-request budget takes about 3 minutes.
 - Captured data goes to one place: the Listener app address you configured. Nothing is sent anywhere else, and there is no analytics.
 - The device token and settings live in `chrome.storage.local`. Access is restricted to the extension's own pages and its service worker, so content scripts can't read the token. The token is sent only to the configured app.
 - The bridge only listens to the app's own pages and only accepts messages from that page's own window and origin (§4).
+- The button script (`onpage.js`) runs in the top frame of reddit.com pages. It reads only the page address, makes no requests, and lives in a closed shadow root, so the page can't read or restyle it. It can't see the device token: it asks the service worker whether the button is wanted, and the worker captures the tab's own address (from `chrome.tabs`), not anything the page says.
 - The extension's permissions:
   - `tabs` reads the final URL of a thread tab;
   - `scripting` runs the capture in that tab;
@@ -87,9 +91,10 @@ background.js ◀──── bundle in acknowledged 1 Mi-char chunks ───�
 
 | File | Role |
 |---|---|
-| `manifest.json` | MV3 manifest. `bridge.js` is declared for `http://localhost/*` and `http://127.0.0.1/*`. |
-| `background.js` | Service worker: job queue, tabs, injection, keep-alive, upload, connection test, bridge registration for a custom app address. |
+| `manifest.json` | MV3 manifest. `bridge.js` is declared for `http://localhost/*` and `http://127.0.0.1/*`; `lib/capture-core.js` + `onpage.js` for reddit.com pages. |
+| `background.js` | Service worker: job queue, tabs, injection, keep-alive, upload, connection test, bridge registration for a custom app address, the on-page button's port (`onpage`). |
 | `bridge.js` | Content script on the app's pages (§4 of the contract). |
+| `onpage.js` | Content script on reddit.com: the "Digest this thread" button. Its controller is DOM-free and tested in Node. |
 | `lib/capture-core.js` | Everything that can be tested without a browser: URL parsing, endpoints, the paced request loop, stub priority, budget, bundle assembly, visible-mode scraper. `fetch`, `sleep` and `now` are injected. |
 | `lib/page-runner.js` | Injected into the Reddit tab with the core; runs the capture there and streams the result back. |
 | `lib/settings.js` | Settings defaults, validation and origin matching (shared by the worker, the popup and the tests). |

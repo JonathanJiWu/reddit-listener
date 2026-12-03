@@ -61,18 +61,21 @@ test("normalizeSettings fills defaults and enforces limits", () => {
     maxComments: 2000,
     mode: "full",
     delayMs: 1000,
+    onPageButton: true,
   });
   assert.deepEqual(
     Settings.normalizeSettings({ backendUrl: "localhost:9000/", deviceToken: "  tok  ", maxComments: null, mode: "visible", delayMs: 100 }),
-    { backendUrl: "http://localhost:9000", deviceToken: "tok", maxComments: null, mode: "visible", delayMs: 500 }
+    { backendUrl: "http://localhost:9000", deviceToken: "tok", maxComments: null, mode: "visible", delayMs: 500, onPageButton: true }
   );
   assert.deepEqual(
     Settings.normalizeSettings({ backendUrl: "ftp://x", deviceToken: 42, maxComments: "lots", mode: "turbo", delayMs: 10 ** 9 }),
-    { backendUrl: "http://localhost:8000", deviceToken: "", maxComments: 2000, mode: "full", delayMs: 60000 }
+    { backendUrl: "http://localhost:8000", deviceToken: "", maxComments: 2000, mode: "full", delayMs: 60000, onPageButton: true }
   );
   assert.equal(Settings.normalizeSettings({ maxComments: "5000" }).maxComments, 5000);
   assert.equal(Settings.normalizeSettings({ maxComments: "unlimited" }).maxComments, null);
   assert.equal(Settings.normalizeSettings({ delayMs: "1500" }).delayMs, 1500);
+  assert.equal(Settings.normalizeSettings({ onPageButton: false }).onPageButton, false);
+  assert.equal(Settings.normalizeSettings({ onPageButton: "no" }).onPageButton, true);
 });
 
 test("isConfigured needs a device token and a valid address", () => {

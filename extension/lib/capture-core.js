@@ -22,6 +22,11 @@
   const FORMAT = "reddit-listener.capture.v1";
   const SOURCE = "browser_extension";
   const CLIENT_NAME = "reddit-listener-extension";
+  // The Android app runs this same file in its built-in browser and labels its captures.
+  const CLIENTS = {
+    "reddit-listener-extension": "browser_extension",
+    "reddit-listener-android": "android_app",
+  };
   const DEFAULT_CLIENT_VERSION = "0.1.0";
 
   const DEFAULT_DELAY_MS = 1000;
@@ -376,9 +381,10 @@
   }
 
   function assembleBundle(o) {
+    const clientName = Object.prototype.hasOwnProperty.call(CLIENTS, o.clientName) ? o.clientName : CLIENT_NAME;
     return {
       format: FORMAT,
-      source: SOURCE,
+      source: CLIENTS[clientName] || SOURCE,
       captured_at: isoSeconds(o.capturedAt),
       url: o.url,
       requested_url: o.requestedUrl,
@@ -395,7 +401,7 @@
         elapsed_ms: o.stats.elapsed_ms,
         errors: o.stats.errors,
       },
-      client: { name: CLIENT_NAME, version: o.version || DEFAULT_CLIENT_VERSION, mode: o.mode },
+      client: { name: clientName, version: o.version || DEFAULT_CLIENT_VERSION, mode: o.mode },
     };
   }
 
@@ -415,6 +421,7 @@
    *   maxComments    number | null (unlimited), default 2000
    *   maxRequests    default 150;  delayMs default 1000 (min 500);  sort default "confidence"
    *   version        client version for the bundle
+   *   clientName     "reddit-listener-extension" (default) or "reddit-listener-android"
    *   onProgress({ phase, comments, requests, message })
    *   signal         AbortSignal to cancel
    * Resolves with a reddit-listener.capture.v1 bundle. Rejects with a CaptureError on
@@ -784,6 +791,7 @@
       unexpanded,
       stats,
       version: p.version,
+      clientName: p.clientName,
       mode: "full",
     });
   }
@@ -973,6 +981,7 @@
         errors: [],
       },
       version: o.version,
+      clientName: o.clientName,
       mode: "visible",
     });
   }
@@ -1274,6 +1283,7 @@
       capturedAt: startedAt,
       elapsedMs: now() - startedAt,
       version: p.version,
+      clientName: p.clientName,
       maxComments: p.maxComments,
     });
   }
@@ -1282,6 +1292,7 @@
     FORMAT,
     SOURCE,
     CLIENT_NAME,
+    CLIENTS,
     DEFAULT_CLIENT_VERSION,
     DEFAULT_DELAY_MS,
     MIN_DELAY_MS,

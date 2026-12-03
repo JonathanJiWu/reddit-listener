@@ -450,3 +450,13 @@ test("progress: phases and running counts", async () => {
   assert.match(last.message, /Captured 3 comments in 2 requests/);
   for (const e of events) assert.deepEqual(Object.keys(e), ["phase", "comments", "requests", "message"]);
 });
+
+test("captures can be labelled as coming from the Android app (and only known clients are accepted)", async () => {
+  const body = F.thread([F.comment("c1")]);
+  const android = await capture(server(body), { clientName: "reddit-listener-android", version: "1.0.0" });
+  assert.equal(android.source, "android_app");
+  assert.deepEqual(android.client, { name: "reddit-listener-android", version: "1.0.0", mode: "full" });
+  const unknown = await capture(server(body), { clientName: "something-else" });
+  assert.equal(unknown.source, "browser_extension");
+  assert.equal(unknown.client.name, "reddit-listener-extension");
+});

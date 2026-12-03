@@ -23,6 +23,7 @@
     form: $("settings-form"),
     backend: $("backend-url"),
     token: $("device-token"),
+    onPage: $("on-page-button"),
     toggleToken: $("toggle-token"),
     maxComments: $("max-comments"),
     delay: $("delay-ms"),
@@ -218,6 +219,7 @@
     el.maxComments.value = value;
     for (const radio of el.form.querySelectorAll('input[name="mode"]')) radio.checked = radio.value === s.mode;
     el.delay.value = String(s.delayMs);
+    if (el.onPage) el.onPage.checked = s.onPageButton !== false;
   }
 
   function readForm() {
@@ -228,6 +230,7 @@
       maxComments: el.maxComments.value === "unlimited" ? null : Number(el.maxComments.value),
       mode: mode ? mode.value : "full",
       delayMs: el.delay.value.trim(),
+      onPageButton: el.onPage ? el.onPage.checked : true,
     };
   }
 

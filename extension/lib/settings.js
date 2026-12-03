@@ -28,6 +28,7 @@
     maxComments: DEFAULT_MAX_COMMENTS,
     mode: "full",
     delayMs: DEFAULT_DELAY_MS,
+    onPageButton: true,
   });
 
   /**
@@ -124,6 +125,7 @@
       maxComments: normalizeMaxComments(s.maxComments, DEFAULT_MAX_COMMENTS),
       mode: MODES.includes(s.mode) ? s.mode : "full",
       delayMs: normalizeDelay(s.delayMs),
+      onPageButton: s.onPageButton !== false,
     };
   }
 

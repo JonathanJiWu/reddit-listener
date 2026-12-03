@@ -1,7 +1,9 @@
 /*
  * Reddit Listener capture extension: background service worker.
  *
- *  - Answers the bridge (ping, capture) and the popup (capture, status, test connection).
+ *  - Answers the bridge (ping, capture), the popup (capture, status, test connection) and the
+ *    "Digest this thread" button on Reddit pages (onpage.js: capture this tab, then open the
+ *    app's options page for it).
  *  - Runs one capture at a time: opens the thread in a background tab (or reuses a tab that
  *    already shows it), waits for it to load, reads the final tab URL (which resolves /s/ share
  *    links and redd.it), injects lib/capture-core.js + lib/page-runner.js and receives progress
@@ -316,6 +318,7 @@ async function runJob(job) {
     setProgress(job, { phase: "uploading", message: "Uploading " + formatBytes(blob.size) + " to the Listener app…" });
     const saved = await uploadCapture(settings, blob, job.abort.signal);
     finishJob(job, Object.assign({ ok: true }, saved));
+    if (job.openWhenDone) await openPreflight(job, saved.preflightUrl);
   } catch (err) {
     finishJob(job, { ok: false, error: job.cancelled ? TEXT.cancelled : errorText(err) });
   } finally {
@@ -323,6 +326,20 @@ async function runJob(job) {
     if (activeJob === job) activeJob = null;
     releaseKeepAlive();
   }
+}
+
+/** After a capture started from the on-page button: show the app's options page next to the thread. */
+async function openPreflight(job, url) {
+  const opener = job.openerTab;
+  if (opener && Number.isInteger(opener.windowId) && Number.isInteger(opener.index)) {
+    try {
+      await chrome.tabs.create({ url, active: true, windowId: opener.windowId, index: opener.index + 1, openerTabId: opener.id });
+      return;
+    } catch (_) {
+      /* the thread's window is gone */
+    }
+  }
+  quiet(chrome.tabs.create({ url, active: true }));
 }
 
 function formatBytes(bytes) {
@@ -792,6 +809,53 @@ function handlePopupPort(port) {
   port.onDisconnect.addListener(() => unsubscribe(port));
 }
 
+/** The top frame of a reddit.com tab (where onpage.js runs). */
+function isRedditTabPage(sender) {
+  if (!sender || !sender.tab || (sender.frameId || 0) !== 0) return false;
+  try {
+    const url = new URL(sender.url || sender.tab.url || "");
+    return url.protocol === "https:" && CAPTURABLE_HOST_RE.test(url.hostname);
+  } catch (_) {
+    return false;
+  }
+}
+
+/** The "Digest this thread" button: capture the tab the button is in. */
+function handleOnPagePort(port) {
+  const sender = port.sender || {};
+  if (!isRedditTabPage(sender)) {
+    port.disconnect();
+    return;
+  }
+  port.onMessage.addListener(async (msg) => {
+    if (!msg || typeof msg !== "object") return;
+    try {
+      if (msg.type === "digest") {
+        const settings = await loadSettings();
+        if (!Settings.isConfigured(settings)) throw new UserError(TEXT.notConfigured);
+        // The tab's own address, not anything the page says.
+        const tab = await chrome.tabs.get(sender.tab.id);
+        const job = createJob({ requestedUrl: String(tab.url || ""), options: {}, reuseTabId: tab.id, openerTab: tab });
+        job.openWhenDone = true;
+        subscribe(job, port);
+        port.postMessage(progressMessage(job));
+      } else if (msg.type === "cancel") {
+        cancelJob(findJobForTab(sender.tab.id, sender.tab.url));
+      }
+    } catch (err) {
+      try {
+        port.postMessage({ type: "result", ok: false, error: errorText(err) });
+      } catch (_) {
+        /* the page went away */
+      }
+    }
+  });
+  port.onDisconnect.addListener(() => {
+    void chrome.runtime.lastError;
+    unsubscribe(port);
+  });
+}
+
 function handleBridgePort(port) {
   const sender = port.sender || {};
   let handled = false;
@@ -827,6 +891,7 @@ chrome.runtime.onConnect.addListener((port) => {
   }
   if (port.name === "popup") handlePopupPort(port);
   else if (port.name === "bridge-capture") handleBridgePort(port);
+  else if (port.name === "onpage") handleOnPagePort(port);
   else if (port.name.startsWith(PAGE_PORT_PREFIX)) handlePagePort(port);
   else port.disconnect();
 });
@@ -836,6 +901,13 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.type === "bridge-ping") {
     loadSettings().then(
       (settings) => sendResponse({ version: VERSION, configured: Settings.isConfigured(settings), backendMatches: isBackendPage(sender, settings) }),
+      () => sendResponse(null)
+    );
+    return true;
+  }
+  if (message.type === "onpage-config" && isRedditTabPage(sender)) {
+    loadSettings().then(
+      (settings) => sendResponse({ enabled: settings.onPageButton !== false, configured: Settings.isConfigured(settings) }),
       () => sendResponse(null)
     );
     return true;
