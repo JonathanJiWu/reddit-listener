@@ -40,6 +40,34 @@ def test_parse_reddit_url_rejects(url):
     assert parse_reddit_url(url) is None
 
 
+def _contract(name: str) -> dict:
+    import json
+    from pathlib import Path
+
+    return json.loads((Path(__file__).resolve().parents[1] / "contracts" / name).read_text(encoding="utf-8"))
+
+
+def test_shared_url_vectors():
+    """The same vectors the extension's and the Android app's tests use."""
+    vectors = _contract("reddit-urls.json")
+    for case in vectors["accept"]:
+        link = parse_reddit_url(case["url"])
+        assert link is not None, case["url"]
+        got = {"post_id": link.post_id, "comment_id": link.comment_id, "subreddit": link.subreddit,
+               "share": link.needs_browser}
+        assert got == {k: case[k] for k in got}, case["url"]
+    for url in vectors["reject"]:
+        assert parse_reddit_url(url) is None, url
+
+
+def test_shared_browse_targets():
+    from listener.reddit.urls import browse_target
+
+    for case in _contract("browse-targets.json")["cases"]:
+        target = browse_target(case["input"])
+        assert (target.kind, target.url) == (case["kind"], case["url"]), case["input"]
+
+
 # ----------------------------------------------------------------------- markdown
 def test_markdown_quotes_links_spoilers_updates():
     src = (

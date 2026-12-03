@@ -421,3 +421,87 @@ def test_missing_things_are_404(client):
     assert client.get("/jobs/job_missing").status_code == 404
     assert client.get("/media/ep_missing.mp3").status_code == 404
     assert client.get("/ui/jobs/job_missing").json()["detail"]
+
+
+# ------------------------------------------------------- browse and phones
+def test_browse_page_and_go_box(client, app):
+    page = client.get("/browse")
+    assert page.status_code == 200 and "Digest this thread" in page.text and 'href="/browse" aria-current' in page.text
+    go = client.get("/browse/go", params={"q": "r/AskHistorians"}, follow_redirects=False)
+    assert go.status_code == 303 and go.headers["location"] == "https://www.reddit.com/r/AskHistorians/"
+    search = client.get("/browse/go", params={"q": "car loan"}, follow_redirects=False)
+    assert search.headers["location"] == "https://www.reddit.com/search/?q=car+loan"
+    thread = client.get("/browse/go", params={"q": "https://redd.it/abc123"}, follow_redirects=False)
+    assert thread.headers["location"].startswith("/capture?url=")
+
+    csrf = _csrf(client)
+    client.post("/browse/favorites", data={"csrf": csrf, "name": "r/books", "action": "add"})
+    client.post("/browse/favorites", data={"csrf": csrf, "name": "AskHistorians", "action": "add"})
+    assert services.get_favorites(_store(app)) == ["books", "AskHistorians"]
+    bad = client.post("/browse/favorites", data={"csrf": csrf, "name": "no spaces allowed", "action": "add"},
+                      follow_redirects=False)
+    assert bad.status_code == 303 and services.get_favorites(_store(app)) == ["books", "AskHistorians"]
+    client.post("/browse/favorites", data={"csrf": csrf, "name": "books", "action": "remove"})
+    assert services.get_favorites(_store(app)) == ["AskHistorians"]
+    assert 'href="https://www.reddit.com/r/AskHistorians/"' in client.get("/browse").text
+    no_csrf = client.post("/browse/favorites", data={"name": "x1", "action": "add"})
+    assert no_csrf.status_code == 403
+
+
+def test_pairing_a_phone_from_settings(client, app):
+    store = _store(app)
+    settings_page = client.get("/settings").text
+    assert 'id="phones"' in settings_page and "No phones are paired yet" in settings_page
+    assert client.post("/settings/pair", data={}).status_code == 403  # needs the CSRF token
+    res = client.post("/settings/pair", data={"csrf": _csrf(client)})
+    assert res.status_code == 200 and res.headers["cache-control"] == "no-store"
+    code = re.search(r'class="pair-code"><span class="visually-hidden">Pairing code: </span>(\d{4}) (\d{4})',
+                     res.text)
+    assert code and "<svg" in res.text and "http://testserver" in res.text
+    since = re.search(r'data-since="([^"]+)"', res.text).group(1)
+    assert client.get("/ui/pairing", params={"since": since}).json() == {"waiting": True, "paired": []}
+
+    paired = client.post("/api/v1/pair", json={"code": code.group(1) + code.group(2), "name": "Pixel 9"})
+    assert paired.status_code == 201
+    status = client.get("/ui/pairing", params={"since": since}).json()
+    assert status["waiting"] is False and [d["name"] for d in status["paired"]] == ["Pixel 9"]
+
+    page = client.get("/settings").text
+    assert "Pixel 9" in page and "/settings/devices/" in page
+    device_id = store.list_devices()[0]["id"]
+    removed = client.post(f"/settings/devices/{device_id}/delete", data={"csrf": _csrf(client)},
+                          follow_redirects=False)
+    assert removed.status_code == 303 and store.list_devices() == []
+    token = paired.json()["token"]
+    assert client.get("/api/v1/me", headers={"Authorization": f"Bearer {token}"}).status_code == 401
+
+
+def test_pairing_page_warns_when_the_phone_cannot_reach_the_server(settings, monkeypatch):
+    import dataclasses
+
+    local = dataclasses.replace(settings, public_url="http://localhost:8000")
+    application = create_app(local, start_worker=False, runner_factory=_runner)
+    with TestClient(application, base_url="http://localhost:8000") as c:
+        csrf = re.search(r'name="csrf-token" content="([^"]+)"', c.get("/").text).group(1)
+        page = c.post("/settings/pair", data={"csrf": csrf}).text
+        assert "Your phone can't reach this server yet" in page and "--host 0.0.0.0" in page
+    application.state.ctx.store.close()
+
+
+def test_web_player_saves_progress_for_the_phone(client, app, small_bundle):
+    store = _store(app)
+    snap = _upload(client, app, small_bundle)
+    job_id = _make_digest(client, app, snap["snapshot_id"])
+    digest_id = store.get_job(job_id)["digest_id"]
+    episode = store.latest_episode(digest_id)
+    url = f"/ui/episodes/{episode['id']}/progress"
+    assert client.put(url, json={"position_s": 12}).status_code == 403  # no CSRF header
+    assert client.put(url, json={"position_s": 12}, headers={"X-CSRF-Token": _csrf(client),
+                                                             "Origin": "https://evil.example"}).status_code == 403
+    ok = client.put(url, json={"position_s": 12.5}, headers={"X-CSRF-Token": _csrf(client)})
+    assert ok.status_code == 200 and ok.json()["position_s"] == 12.5 and ok.json()["device"] == "Web browser"
+    listen = client.get(f"/digests/{digest_id}/listen").text
+    assert 'data-position="12.5"' in listen and 'data-progress-url="/ui/episodes/' in listen
+    assert 'class="cite" href="#lsrc-' in listen and "lsources-title" in listen
+    bad = client.put(url, json={"position_s": "later"}, headers={"X-CSRF-Token": _csrf(client)})
+    assert bad.status_code == 422

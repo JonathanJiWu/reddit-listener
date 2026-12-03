@@ -26,20 +26,72 @@
   let sleepChapter = null;
 
   // ------------------------------------------------------------ position
-  const saved = Number(store.get(`listener:pos:${episode}`) || 0);
+  // Kept in this browser and on the server, so a phone (or another browser) resumes here too.
+  // Whichever was saved last wins.
+  const posKey = `listener:pos:${episode}`;
+  const csrf = document.querySelector('meta[name="csrf-token"]')?.content || "";
+  const resumeNote = document.getElementById("resume-note");
+  function readLocal() {
+    const raw = store.get(posKey);
+    if (!raw) return null;
+    try {
+      const value = JSON.parse(raw);
+      if (typeof value === "number") return { p: value, t: 0 };  // saved by an older version
+      if (value && typeof value.p === "number") return value;
+    } catch (_) { /* unreadable: ignore */ }
+    return null;
+  }
+  const local = readLocal();
+  const server = { p: Number(player.dataset.position || 0), t: Date.parse(player.dataset.positionAt || "") || 0 };
+  const fromServer = !local || server.t > local.t;
+  const resumeAt = fromServer ? server.p : local.p;
   audio.addEventListener("loadedmetadata", () => {
-    if (saved > 5 && saved < audio.duration - 10) audio.currentTime = saved;
+    if (resumeAt > 5 && resumeAt < audio.duration - 10) {
+      audio.currentTime = resumeAt;
+      const device = player.dataset.positionDevice;
+      if (resumeNote && fromServer && device && device !== "Web browser") {
+        resumeNote.textContent = `Picking up at ${clock(resumeAt)}, where you stopped on ${device}.`;
+        resumeNote.hidden = false;
+      }
+    }
   }, { once: true });
-  let lastSave = 0;
+
+  function clock(seconds) {
+    const s = Math.floor(seconds % 60), m = Math.floor(seconds / 60) % 60, h = Math.floor(seconds / 3600);
+    return (h ? `${h}:${String(m).padStart(2, "0")}` : `${m}`) + `:${String(s).padStart(2, "0")}`;
+  }
+  function saveLocal(position = audio.currentTime) {
+    store.set(posKey, JSON.stringify({ p: Math.floor(position), t: Date.now() }));
+  }
+  let lastLocal = 0;
+  let lastSent = 0;
+  let sentPosition = -1;
+  function sendProgress({ finished = false, keepalive = false } = {}) {
+    const url = player.dataset.progressUrl;
+    if (!url) return;
+    const position = finished ? (audio.duration || audio.currentTime) : audio.currentTime;
+    if (!finished && Math.abs(position - sentPosition) < 1) return;
+    sentPosition = position;
+    lastSent = Date.now();
+    fetch(url, {
+      method: "PUT", credentials: "same-origin", keepalive,
+      headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf },
+      body: JSON.stringify({ position_s: Math.max(0, position), finished }),
+    }).catch(() => { /* offline: the local copy still works */ });
+  }
   audio.addEventListener("timeupdate", () => {
     const now = Date.now();
-    if (now - lastSave > 4000) {
-      lastSave = now;
-      store.set(`listener:pos:${episode}`, String(Math.floor(audio.currentTime)));
+    if (now - lastLocal > 4000) {
+      lastLocal = now;
+      saveLocal();
     }
+    if (!audio.paused && now - lastSent > 15000) sendProgress();
     sync();
   });
-  audio.addEventListener("ended", () => store.set(`listener:pos:${episode}`, "0"));
+  audio.addEventListener("pause", () => { saveLocal(); sendProgress(); });
+  audio.addEventListener("seeked", () => { saveLocal(); if (audio.paused) sendProgress(); });
+  audio.addEventListener("ended", () => { saveLocal(0); sendProgress({ finished: true }); });
+  window.addEventListener("pagehide", () => { if (audio.currentTime > 0 && !audio.ended) sendProgress({ keepalive: true }); });
 
   // --------------------------------------------------------------- speed
   const savedRate = Number(store.get("listener:rate") || 1) || 1;

@@ -54,6 +54,9 @@ def voice_label(name: str) -> str:
     return f"{m.group(3).capitalize()} ({lang}, {gender})"
 
 
+LOCAL_NAMES = ("localhost", "127.0.0.1", "::1", "0.0.0.0", "[::1]")
+
+
 def public_base(request: Request) -> str:
     """The address other devices should use for this server (feed links, pairing codes)."""
     configured = request.app.state.ctx.base_settings.public_url.rstrip("/")
@@ -400,3 +403,42 @@ def episode_file(store: Store, episode_id: str, kind: str) -> tuple[Path, str]:
     if not path or not Path(path).is_file():
         raise HTTPException(404, "That file is missing.")
     return Path(path), media_type
+
+
+# ================================================================ pairing
+def pairing_link(server: str, code: str) -> str:
+    """What the pairing QR code holds; the Android app opens it (and so does its scanner)."""
+    from urllib.parse import urlencode
+
+    return "redditlistener://pair?" + urlencode({"server": server, "code": code})
+
+
+def qr_svg(text: str, title: str) -> Markup:
+    import segno
+
+    svg = segno.make(text, error="m").svg_inline(scale=5, border=3, dark="#000", light="#fff", title=title)
+    return Markup(svg)
+
+
+def phone_cannot_reach(server: str) -> bool:
+    from urllib.parse import urlsplit
+
+    host = (urlsplit(server).hostname or "").lower()
+    return host in LOCAL_NAMES or host.endswith(".localhost")
+
+
+def lan_addresses() -> list[str]:
+    """This computer's address on the local network, if it has one (no packets are sent)."""
+    import socket
+
+    found: list[str] = []
+    for family, probe in ((socket.AF_INET, ("192.0.2.1", 9)),):  # TEST-NET-1: never routed anywhere
+        try:
+            with socket.socket(family, socket.SOCK_DGRAM) as sock:
+                sock.connect(probe)
+                address = sock.getsockname()[0]
+        except OSError:
+            continue
+        if address and not address.startswith("127.") and address not in found:
+            found.append(address)
+    return found

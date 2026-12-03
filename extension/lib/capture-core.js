@@ -43,7 +43,7 @@
   const REFUSED_MESSAGE = "Reddit refused the request — are you logged in?";
   const CANCELLED_MESSAGE = "Capture cancelled.";
 
-  const REDDIT_HOST_RE = /^(?:(?:www|old|new|np|m)\.)?reddit\.com$/;
+  const REDDIT_HOST_RE = /^(?:(?:www|old|new|np|m|i|amp|sh)\.)?reddit\.com$/;
   const SHORT_HOST_RE = /^(?:www\.)?redd\.it$/;
   const ID_RE = /^[a-z0-9]{1,13}$/;
   const PROFILE_PREFIX_RE = /^(?:r|u|user)$/i;
@@ -172,7 +172,7 @@
     const url = toUrl(input);
     if (parsed.shortLink) return "https://" + url.hostname.toLowerCase() + url.pathname;
     let host = url.hostname.toLowerCase();
-    if (host === "reddit.com" || host === "m.reddit.com") host = "www.reddit.com";
+    if (!["www.reddit.com", "old.reddit.com", "new.reddit.com", "np.reddit.com"].includes(host)) host = "www.reddit.com";
     return "https://" + host + url.pathname.replace(/\.json$/i, "");
   }
 

@@ -1,5 +1,5 @@
 {
-  "audio_path": "/api/v1/episodes/ep_k7bxl2kywa/audio",
+  "audio_path": "/api/v1/episodes/ep_xwlslpvej4/audio",
   "chapters": [
     {
       "end": 20.67845833333333,
@@ -44,14 +44,14 @@
       "title": "Wrap-up"
     }
   ],
-  "created_at": "2026-12-03T01:36:21Z",
+  "created_at": "2026-12-03T01:44:23Z",
   "description": "An automatic digest of a discussion on r/personalfinance. Covers 11 comments, captured Dec 1, 2026. 1 was deleted or removed. OP asks: “Should I pay off my 4% car loan early or invest the money?” No single view dominated; replies ranged from “Broad index funds have historically averaged more than 4% a…” to “Over 5 years you can easily lose money”. Original thread: https://www.reddit.com/r/personalfinance/comments/pf1/should_i_pay_off_my_4_car_loan/",
-  "digest_id": "dg_brv2kuxvme",
+  "digest_id": "dg_ihm4k763ca",
   "digest_version": 5,
   "duration_s": 187.94683333333333,
   "engine": "tone",
   "finished": false,
-  "id": "ep_k7bxl2kywa",
+  "id": "ep_xwlslpvej4",
   "in_feed": true,
   "loudness_lufs": -16.4,
   "mime": "audio/mpeg",
@@ -884,5 +884,5 @@
       "voice": "tone-low"
     }
   ],
-  "vtt_path": "/media/ep_k7bxl2kywa.vtt"
+  "vtt_path": "/media/ep_xwlslpvej4.vtt"
 }

@@ -4,6 +4,42 @@
 {% block content %}
 <h1>Settings</h1>
 
+<section class="panel" id="phones" aria-labelledby="phones-title">
+  <h2 id="phones-title">Phones</h2>
+  <p>The Android app does everything this site does and adds a built-in Reddit browser. Pair it once with this
+    server; your library, edits and listening position stay in sync.</p>
+  {% if phone_cannot_reach %}
+  <p class="notice warning">Right now this server answers only on this computer ({{ server_url }}). The pairing page
+    explains how to make it reachable from your phone.</p>
+  {% endif %}
+  <form method="post" action="/settings/pair" class="actions">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <button type="submit" class="primary">Pair a phone</button>
+  </form>
+  {% if devices %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Device</th><th scope="col">Paired</th><th scope="col">Last used</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+      <tbody>
+        {% for d in devices %}
+        <tr>
+          <td>{{ d.name }} <span class="hint">{{ d.platform|capitalize }}</span></td>
+          <td><time datetime="{{ d.created_at }}">{{ d.created_at|ago }}</time></td>
+          <td>{% if d.last_seen_at %}<time datetime="{{ d.last_seen_at }}">{{ d.last_seen_at|ago }}</time>{% endif %}</td>
+          <td><form method="post" action="/settings/devices/{{ d.id }}/delete" data-confirm="Remove {{ d.name }}? It has to be paired again to connect.">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <button type="submit" class="link-button danger">Remove</button>
+          </form></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="hint">No phones are paired yet.</p>
+  {% endif %}
+</section>
+
 <section class="panel" id="extension" aria-labelledby="ext-title">
   <h2 id="ext-title">Capture extension</h2>
   <p>The extension captures threads from your logged-in browser and sends them here. To install it, open

@@ -108,6 +108,32 @@ def remove_device(request: Request, device_id: str, _device: Device):
     return Response(status_code=204)
 
 
+# ================================================================== browse
+@router.get("/browse")
+def browse(request: Request, _device: Device):
+    """The start page of the phone's Reddit browser: the same shortcuts as the web Browse page."""
+    store = _ctx(request).store
+    favorites = services.get_favorites(store)
+    taken = {f.lower() for f in favorites}
+    return {"favorites": favorites,
+            "suggestions": [s for s in services.BROWSE_SUGGESTIONS if s.lower() not in taken],
+            "recent": [{"id": t["id"], "title": t["title"], "subreddit": t["subreddit"], "url": t["url"]}
+                       for t in store.list_threads()[:12]]}
+
+
+class FavoritesBody(BaseModel):
+    favorites: list[str] = Field(max_length=200)
+
+
+@router.put("/browse/favorites")
+def put_favorites(request: Request, body: FavoritesBody, device: Device):
+    try:
+        services.set_favorites(_ctx(request).store, body.favorites)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from None
+    return browse(request, device)
+
+
 # ================================================================ captures
 class LinkBody(BaseModel):
     url: str = Field(max_length=4000)

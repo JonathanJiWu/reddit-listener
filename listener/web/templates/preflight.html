@@ -36,45 +36,27 @@
   <form method="post" action="/snapshots/{{ snapshot.id }}/digest" id="options-form"
         data-estimate-url="/ui/snapshots/{{ snapshot.id }}/estimate">
     <input type="hidden" name="csrf" value="{{ csrf }}">
+    {% for key, legend in (("length", "Length"), ("style", "Voices"), ("names", "Saying usernames aloud")) %}
     <fieldset>
-      <legend>Length</legend>
+      <legend>{{ legend }}</legend>
       <div class="choices">
-        {% for key, label in (("quick", "Quick"), ("standard", "Standard"), ("deep", "Deep dive")) %}
+        {% for c in choices[key] %}
         <div class="choice">
-          <input type="radio" id="length-{{ key }}" name="length" value="{{ key }}"{% if options.length == key %} checked{% endif %}>
-          <label for="length-{{ key }}">{{ label }}<small>about {{ lengths[key] }} min</small></label>
+          <input type="radio" id="{{ key }}-{{ c.value }}" name="{{ key }}" value="{{ c.value }}"{% if options[key] == c.value %} checked{% endif %}>
+          <label for="{{ key }}-{{ c.value }}">{{ c.label }}{% if c.hint %}<small>{{ c.hint }}</small>{% endif %}</label>
         </div>
         {% endfor %}
       </div>
+      {% if key == "names" %}<p class="hint">The written digest always shows usernames with links.</p>{% endif %}
     </fieldset>
-    <fieldset>
-      <legend>Voices</legend>
-      <div class="choices">
-        <div class="choice"><input type="radio" id="style-narrator" name="style" value="narrator"{% if options.style == "narrator" %} checked{% endif %}>
-          <label for="style-narrator">One narrator</label></div>
-        <div class="choice"><input type="radio" id="style-two" name="style" value="two_hosts"{% if options.style == "two_hosts" %} checked{% endif %}>
-          <label for="style-two">Two hosts<small>a conversation</small></label></div>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>Saying usernames aloud</legend>
-      <div class="choices">
-        <div class="choice"><input type="radio" id="names-main" name="names" value="main"{% if options.names == "main" %} checked{% endif %}>
-          <label for="names-main">Main participants<small>others by role</small></label></div>
-        <div class="choice"><input type="radio" id="names-roles" name="names" value="roles"{% if options.names == "roles" %} checked{% endif %}>
-          <label for="names-roles">Never<small>“a nurse”, “one commenter”</small></label></div>
-        <div class="choice"><input type="radio" id="names-always" name="names" value="always"{% if options.names == "always" %} checked{% endif %}>
-          <label for="names-always">Always</label></div>
-      </div>
-      <p class="hint">The written digest always shows usernames with links.</p>
-    </fieldset>
+    {% endfor %}
     <fieldset>
       <legend>Which comments</legend>
       <div class="choices">
-        <div class="choice"><input type="radio" id="coverage-top" name="coverage" value="top"{% if options.coverage == "top" %} checked{% endif %}>
-          <label for="coverage-top">Top-scoring</label></div>
-        <div class="choice"><input type="radio" id="coverage-all" name="coverage" value="all"{% if options.coverage == "all" %} checked{% endif %}>
-          <label for="coverage-all">All captured</label></div>
+        {% for c in choices.coverage %}
+        <div class="choice"><input type="radio" id="coverage-{{ c.value }}" name="coverage" value="{{ c.value }}"{% if options.coverage == c.value %} checked{% endif %}>
+          <label for="coverage-{{ c.value }}">{{ c.label }}{% if c.hint %}<small>{{ c.hint }}</small>{% endif %}</label></div>
+        {% endfor %}
       </div>
       <p><label for="max-comments">Up to</label>
         <input id="max-comments" name="max_comments" type="number" min="50" max="100000" step="50"
@@ -88,10 +70,10 @@
     </fieldset>
     <fieldset>
       <legend>Before the audio</legend>
-      <label class="check"><input type="radio" name="review_gate" value="auto_hold"{% if options.review_gate == "auto_hold" %} checked{% endif %}>
-        Make the audio right away, unless a check fails</label>
-      <label class="check"><input type="radio" name="review_gate" value="always_review"{% if options.review_gate == "always_review" %} checked{% endif %}>
-        Let me review the digest first</label>
+      {% for c in choices.review_gate %}
+      <label class="check"><input type="radio" name="review_gate" value="{{ c.value }}"{% if options.review_gate == c.value %} checked{% endif %}>
+        {{ c.label }}</label>
+      {% endfor %}
       <label class="check"><input type="checkbox" name="make_audio"{% if options.make_audio %} checked{% endif %}>
         Make an audio episode</label>
       {% if engine != "heuristic" %}

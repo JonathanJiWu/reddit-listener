@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Pair a phone · Reddit Listener{% endblock %}
+{% block main_class %}narrow{% endblock %}
+{% block content %}
+<h1>Pair a phone</h1>
+{% if phone_cannot_reach %}
+<div class="notice warning" role="alert">
+  <p><strong>Your phone can't reach this server yet.</strong> {{ server_url }} only works on this computer.
+    Stop the server and start it so that other devices on your network can reach it:</p>
+  <p><code>LISTENER_UI_PASSWORD=choose-one LISTENER_PUBLIC_URL=http://{{ lan_addresses[0] if lan_addresses else "192.168.1.20" }}:{{ port }} listener serve --host 0.0.0.0</code></p>
+  <p>Then open this page from that address and make a new code. {% if lan_addresses %}This computer's address on your
+    network is {{ lan_addresses|join(", ") }}.{% endif %} Away from home, use a private network such as Tailscale.</p>
+</div>
+{% endif %}
+<div class="pairing panel" id="pairing" data-since="{{ started_at }}" data-expires="{{ expires_at }}">
+  <figure class="qr">
+    {{ qr }}
+    <figcaption>Scan this with the Reddit Listener app (Settings → Pair with a computer).</figcaption>
+  </figure>
+  <div>
+    <p>Or type this code in the app:</p>
+    <p class="pair-code"><span class="visually-hidden">Pairing code: </span>{{ code[:4] }} {{ code[4:] }}</p>
+    <p>with the server address <code>{{ server_url }}</code></p>
+    <p class="hint" id="pair-expiry">The code works once and expires in {{ (ttl_s / 60)|round|int }} minutes.</p>
+    <p id="pair-status" role="status" aria-live="polite">Waiting for the phone…</p>
+  </div>
+</div>
+<p><a href="/settings#phones">Back to Settings</a></p>
+{% endblock %}
+{% block scripts %}<script src="/static/pair.js?v={{ version }}" defer></script>{% endblock %}

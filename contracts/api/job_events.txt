@@ -1,0 +1,56 @@
+retry: 2000
+
+id: 1
+event: log
+data: {"id": 1, "ts": "2026-12-03T01:44:13Z", "level": "info", "stage": "start", "message": "Starting"}
+
+id: 2
+event: log
+data: {"id": 2, "ts": "2026-12-03T01:44:13Z", "level": "info", "stage": null, "message": "Using the offline engine on 11 captured comments."}
+
+id: 3
+event: log
+data: {"id": 3, "ts": "2026-12-03T01:44:13Z", "level": "info", "stage": "triage", "message": "Sorting comments"}
+
+id: 4
+event: log
+data: {"id": 4, "ts": "2026-12-03T01:44:13Z", "level": "info", "stage": "triage", "message": "9 comments selected in 1 chunk(s); 2 set aside as noise or agreement; 0 left out by the comment budget."}
+
+id: 5
+event: log
+data: {"id": 5, "ts": "2026-12-03T01:44:13Z", "level": "info", "stage": "extract", "message": "Reading comments: 0 of 1 parts done"}
+
+id: 6
+event: log
+data: {"id": 6, "ts": "2026-12-03T01:44:13Z", "level": "info", "stage": "consolidate", "message": "Grouping similar points"}
+
+id: 7
+event: log
+data: {"id": 7, "ts": "2026-12-03T01:44:13Z", "level": "info", "stage": "write", "message": "Writing the digest"}
+
+id: 8
+event: log
+data: {"id": 8, "ts": "2026-12-03T01:44:13Z", "level": "info", "stage": "script", "message": "Writing the listening script"}
+
+id: 9
+event: log
+data: {"id": 9, "ts": "2026-12-03T01:44:13Z", "level": "info", "stage": "verify", "message": "Checking every sentence against its sources"}
+
+id: 10
+event: log
+data: {"id": 10, "ts": "2026-12-03T01:44:13Z", "level": "info", "stage": "audio", "message": "Recording the episode"}
+
+id: 11
+event: log
+data: {"id": 11, "ts": "2026-12-03T01:44:19Z", "level": "info", "stage": "audio", "message": "Recorded 3.1 minutes with tone (2 sentences reused, 29 synthesized)."}
+
+id: 12
+event: log
+data: {"id": 12, "ts": "2026-12-03T01:44:19Z", "level": "info", "stage": null, "message": "Digest and episode ready (6 s)."}
+
+event: job
+data: {"id": "job_umxz2tnpeu", "kind": "digest", "status": "done", "stage": "done", "progress": 1.0, "message": "Digest and episode ready", "error": null, "cost_usd": 0.0, "digest_id": "dg_ihm4k763ca", "result": {"digest_id": "dg_ihm4k763ca", "held": false, "episode_id": "ep_2s7miw7bgm", "duration_s": 187.94683333333333}, "finished": true, "target": {"type": "digest", "digest_id": "dg_ihm4k763ca", "episode_id": "ep_2s7miw7bgm"}, "redirect": "/digests/dg_ihm4k763ca"}
+
+event: end
+data: {}
+

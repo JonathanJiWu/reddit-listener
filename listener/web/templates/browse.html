@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Browse Reddit · Reddit Listener{% endblock %}
+{% block content %}
+<h1>Browse Reddit</h1>
+<p>Find a thread on Reddit, then press <strong>Digest this thread</strong> on its page. You don't need to copy any links.</p>
+
+<section class="panel" id="browse-extension" data-server="{{ server_url }}" aria-labelledby="browse-ext-title">
+  <h2 id="browse-ext-title" class="visually-hidden">Capture extension</h2>
+  <p id="browse-ext-status" aria-live="polite">Checking for the capture extension…</p>
+  <p class="hint">Reddit doesn't let other sites show its pages, so Reddit opens in a tab of its own. The capture
+    extension adds a <strong>Digest this thread</strong> button to every thread there. On Android, the app has a
+    Reddit browser built in.</p>
+</section>
+
+<form class="panel" action="/browse/go" method="get" target="_blank" aria-labelledby="go-title">
+  <h2 id="go-title"><label for="go">Go to</label></h2>
+  <div class="row">
+    <input id="go" name="q" type="search" placeholder="r/AskHistorians, a search, or a thread link" autocomplete="off"
+           enterkeyhint="go" style="flex:1; min-width:14rem">
+    <button type="submit" class="primary">Open</button>
+  </div>
+  <p class="hint">A thread link goes straight to capture; anything else opens on Reddit.</p>
+</form>
+
+<section class="panel" aria-labelledby="fav-title">
+  <h2 id="fav-title">Your subreddits</h2>
+  {% if favorites %}
+  <ul class="chip-list">
+    {% for name in favorites %}
+    <li class="chip">
+      <a href="https://www.reddit.com/r/{{ name }}/" target="_blank" rel="noreferrer">r/{{ name }}</a>
+      <form method="post" action="/browse/favorites">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="name" value="{{ name }}">
+        <button type="submit" name="action" value="remove" class="link-button" aria-label="Remove r/{{ name }}">×</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="hint">Add the subreddits you read most. They show up in the Android app's browser too.</p>
+  {% endif %}
+  <form method="post" action="/browse/favorites" class="row">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <label for="fav-name" class="visually-hidden">Subreddit to add</label>
+    <input id="fav-name" name="name" placeholder="r/name" required maxlength="24" autocomplete="off">
+    <button type="submit" name="action" value="add" class="small">Add</button>
+  </form>
+  {% if suggestions %}
+  <p class="hint">Ideas: {% for s in suggestions %}<a href="https://www.reddit.com/r/{{ s }}/" target="_blank" rel="noreferrer">r/{{ s }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+  {% endif %}
+</section>
+
+{% if recent %}
+<section class="panel" aria-labelledby="recent-title">
+  <h2 id="recent-title">Threads you've captured</h2>
+  <ul class="job-list">
+    {% for t in recent %}
+    <li class="job-row"><a href="/threads/{{ t.id }}">{{ t.title }}</a>
+      <span class="meta">r/{{ t.subreddit }} · <a href="{{ t.url }}" target="_blank" rel="noreferrer">Open on Reddit</a>
+        to capture its newest comments</span></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="/static/browse.js?v={{ version }}" defer></script>{% endblock %}

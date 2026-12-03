@@ -1,25 +1,25 @@
 {
   "job": {
     "cost_usd": 0.0,
-    "digest_id": "dg_brv2kuxvme",
+    "digest_id": "dg_ihm4k763ca",
     "error": null,
     "finished": true,
-    "id": "job_u6ztlmzsci",
+    "id": "job_umxz2tnpeu",
     "kind": "digest",
     "message": "Digest and episode ready",
     "progress": 1.0,
-    "redirect": "/digests/dg_brv2kuxvme",
+    "redirect": "/digests/dg_ihm4k763ca",
     "result": {
-      "digest_id": "dg_brv2kuxvme",
+      "digest_id": "dg_ihm4k763ca",
       "duration_s": 187.94683333333333,
-      "episode_id": "ep_dyjdm6lzfy",
+      "episode_id": "ep_2s7miw7bgm",
       "held": false
     },
     "stage": "done",
     "status": "done",
     "target": {
-      "digest_id": "dg_brv2kuxvme",
-      "episode_id": "ep_dyjdm6lzfy",
+      "digest_id": "dg_ihm4k763ca",
+      "episode_id": "ep_2s7miw7bgm",
       "type": "digest"
     },
     "title": "Should I pay off my 4% car loan early or invest the money?"
@@ -30,84 +30,84 @@
       "level": "info",
       "message": "Starting",
       "stage": "start",
-      "ts": "2026-12-03T01:36:10Z"
+      "ts": "2026-12-03T01:44:13Z"
     },
     {
       "id": 2,
       "level": "info",
       "message": "Using the offline engine on 11 captured comments.",
       "stage": null,
-      "ts": "2026-12-03T01:36:10Z"
+      "ts": "2026-12-03T01:44:13Z"
     },
     {
       "id": 3,
       "level": "info",
       "message": "Sorting comments",
       "stage": "triage",
-      "ts": "2026-12-03T01:36:10Z"
+      "ts": "2026-12-03T01:44:13Z"
     },
     {
       "id": 4,
       "level": "info",
       "message": "9 comments selected in 1 chunk(s); 2 set aside as noise or agreement; 0 left out by the comment budget.",
       "stage": "triage",
-      "ts": "2026-12-03T01:36:10Z"
+      "ts": "2026-12-03T01:44:13Z"
     },
     {
       "id": 5,
       "level": "info",
       "message": "Reading comments: 0 of 1 parts done",
       "stage": "extract",
-      "ts": "2026-12-03T01:36:10Z"
+      "ts": "2026-12-03T01:44:13Z"
     },
     {
       "id": 6,
       "level": "info",
       "message": "Grouping similar points",
       "stage": "consolidate",
-      "ts": "2026-12-03T01:36:10Z"
+      "ts": "2026-12-03T01:44:13Z"
     },
     {
       "id": 7,
       "level": "info",
       "message": "Writing the digest",
       "stage": "write",
-      "ts": "2026-12-03T01:36:10Z"
+      "ts": "2026-12-03T01:44:13Z"
     },
     {
       "id": 8,
       "level": "info",
       "message": "Writing the listening script",
       "stage": "script",
-      "ts": "2026-12-03T01:36:10Z"
+      "ts": "2026-12-03T01:44:13Z"
     },
     {
       "id": 9,
       "level": "info",
       "message": "Checking every sentence against its sources",
       "stage": "verify",
-      "ts": "2026-12-03T01:36:10Z"
+      "ts": "2026-12-03T01:44:13Z"
     },
     {
       "id": 10,
       "level": "info",
       "message": "Recording the episode",
       "stage": "audio",
-      "ts": "2026-12-03T01:36:10Z"
+      "ts": "2026-12-03T01:44:13Z"
     },
     {
       "id": 11,
       "level": "info",
       "message": "Recorded 3.1 minutes with tone (2 sentences reused, 29 synthesized).",
       "stage": "audio",
-      "ts": "2026-12-03T01:36:16Z"
+      "ts": "2026-12-03T01:44:19Z"
     },
     {
       "id": 12,
       "level": "info",
       "message": "Digest and episode ready (6 s).",
       "stage": null,
-      "ts": "2026-12-03T01:36:16Z"
+      "ts": "2026-12-03T01:44:19Z"
     }
   ]
 }

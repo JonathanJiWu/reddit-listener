@@ -1,0 +1,24 @@
+{
+  "about": "What the \"Go to\" box does with what you type, on the web Browse page (listener/reddit/urls.py browse_target) and in the Android browser's address bar (RedditUrls.browseTarget).",
+  "cases": [
+    {"input": "", "kind": "home", "url": "https://www.reddit.com/"},
+    {"input": "   ", "kind": "home", "url": "https://www.reddit.com/"},
+    {"input": "https://www.reddit.com/r/sub/comments/abc123/some_slug/?utm_source=share", "kind": "thread", "url": "https://www.reddit.com/r/sub/comments/abc123/"},
+    {"input": "redd.it/abc123", "kind": "thread", "url": "https://www.reddit.com/comments/abc123/"},
+    {"input": "https://old.reddit.com/r/sub/comments/abc123/slug/def456/", "kind": "thread", "url": "https://www.reddit.com/r/sub/comments/abc123/_/def456/"},
+    {"input": "https://www.reddit.com/r/sub/s/AbCdEf123", "kind": "share", "url": "https://www.reddit.com/r/sub/s/AbCdEf123"},
+    {"input": "r/AskHistorians", "kind": "subreddit", "url": "https://www.reddit.com/r/AskHistorians/"},
+    {"input": "/r/personalfinance/", "kind": "subreddit", "url": "https://www.reddit.com/r/personalfinance/"},
+    {"input": "R/books", "kind": "subreddit", "url": "https://www.reddit.com/r/books/"},
+    {"input": "u/spez", "kind": "user", "url": "https://www.reddit.com/user/spez/"},
+    {"input": "user/some_one", "kind": "user", "url": "https://www.reddit.com/user/some_one/"},
+    {"input": "https://old.reddit.com/r/sub/top/?t=week", "kind": "page", "url": "https://old.reddit.com/r/sub/top/?t=week"},
+    {"input": "reddit.com/r/sub/new/", "kind": "page", "url": "https://www.reddit.com/r/sub/new/"},
+    {"input": "https://m.reddit.com/r/sub/", "kind": "page", "url": "https://www.reddit.com/r/sub/"},
+    {"input": "car loan or invest", "kind": "search", "url": "https://www.reddit.com/search/?q=car+loan+or+invest"},
+    {"input": "AskHistorians", "kind": "search", "url": "https://www.reddit.com/search/?q=AskHistorians"},
+    {"input": "r/a b", "kind": "search", "url": "https://www.reddit.com/search/?q=r%2Fa+b"},
+    {"input": "example.com/page", "kind": "search", "url": "https://www.reddit.com/search/?q=example.com%2Fpage"},
+    {"input": "cats & dogs?", "kind": "search", "url": "https://www.reddit.com/search/?q=cats+%26+dogs%3F"}
+  ]
+}

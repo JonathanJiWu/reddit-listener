@@ -1,6 +1,6 @@
 """API v1 (the Android app's API): pairing, the whole flow, edits, playback progress.
 
-Each payload is also checked against a fixture in android/app/src/test/resources/contract/.
+Each payload is also checked against a fixture in contracts/api/.
 The Android unit tests parse the same files, so a change to a payload's shape fails here
 until the fixtures are regenerated, and then fails there if the app can't read it:
 
@@ -22,7 +22,7 @@ from listener.jobs import JobRunner
 from listener.tts.tone import ToneEngine
 from listener.web import create_app
 
-CONTRACT_DIR = Path(__file__).resolve().parents[1] / "android" / "app" / "src" / "test" / "resources" / "contract"
+CONTRACT_DIR = Path(__file__).resolve().parents[1] / "contracts" / "api"
 UPDATE = os.environ.get("UPDATE_CONTRACT") == "1"
 
 
@@ -398,3 +398,16 @@ def test_validation_errors_are_plain_messages(client, app):
     assert res.json()["detail"].startswith("position_s:")
     assert client.put("/api/v1/episodes/ep_x/progress", json={"position_s": 3},
                       headers=auth).status_code == 404
+
+
+def test_browse_shortcuts_are_shared_with_the_web(client, app):
+    auth = _pair(client, app)
+    start = client.get("/api/v1/browse", headers=auth).json()
+    assert start["favorites"] == [] and "AskHistorians" in start["suggestions"]
+    saved = client.put("/api/v1/browse/favorites", json={"favorites": ["r/AskHistorians", "books", "BOOKS"]},
+                       headers=auth).json()
+    contract("browse", saved)
+    assert saved["favorites"] == ["AskHistorians", "books"] and "AskHistorians" not in saved["suggestions"]
+    assert "r/books" in client.get("/browse").text  # the web page shows the same list
+    bad = client.put("/api/v1/browse/favorites", json={"favorites": ["not a sub!"]}, headers=auth)
+    assert bad.status_code == 422 and "isn't a subreddit" in bad.json()["detail"]

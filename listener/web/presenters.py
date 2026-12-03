@@ -3,7 +3,7 @@
 The web pages and these payloads render through the same `DigestView`, so a sentence, a
 citation number or a "who said it" label reads the same on a phone as in the browser. The
 Android app parses these shapes; tests/test_api.py writes example payloads to
-android/app/src/test/resources/contract/ so both sides are checked against the same files.
+contracts/api/ so both sides are checked against the same files.
 """
 
 from __future__ import annotations

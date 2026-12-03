@@ -3,6 +3,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const Core = require("../lib/capture-core.js");
+const VECTORS = require("../../contracts/reddit-urls.json");
 
 function pick(parsed) {
   return parsed && { kind: parsed.kind, postId: parsed.postId, commentId: parsed.commentId, subreddit: parsed.subreddit };
@@ -123,4 +124,17 @@ test("normalizeOptions enforces the etiquette limits", () => {
   assert.equal(Core.normalizeOptions({ maxComments: 5000 }).maxComments, 5000);
   assert.equal(Core.normalizeOptions({ maxComments: -3 }).maxComments, 2000);
   assert.equal(Core.normalizeOptions({ sort: "qa" }).sort, "qa");
+});
+
+test("parseThreadUrl agrees with the shared vectors (contracts/reddit-urls.json)", () => {
+  for (const c of VECTORS.accept) {
+    const parsed = Core.parseThreadUrl(c.url);
+    assert.ok(parsed, c.url);
+    assert.deepEqual(
+      { post_id: parsed.postId, comment_id: parsed.commentId, subreddit: parsed.subreddit, share: parsed.kind === "share" },
+      { post_id: c.post_id, comment_id: c.comment_id, subreddit: c.subreddit, share: c.share },
+      c.url
+    );
+  }
+  for (const url of VECTORS.reject) assert.equal(Core.parseThreadUrl(url), null, url);
 });

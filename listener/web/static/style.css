@@ -298,11 +298,28 @@ dialog .preview { background: var(--surface-2); border-radius: 8px; padding: 0.5
 .copy-row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
 .copy-row .token { flex: 1 1 18rem; }
 
+/* Browse and pairing */
+.chip-list { list-style: none; padding: 0; margin: 0.5rem 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.4rem 0.25rem 0.7rem;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); }
+.chip form { display: inline; margin: 0; }
+.chip .link-button { text-decoration: none; font-size: 1.05rem; line-height: 1; padding: 0 0.3rem; color: var(--muted); }
+.pairing { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center; }
+.pairing.expired .qr, .pairing.expired .pair-code { opacity: 0.25; }
+.pairing.paired { border-color: var(--accent); }
+.qr { margin: 0; text-align: center; max-width: 16rem; }
+.qr svg { width: 15rem; height: auto; background: #fff; border-radius: 8px; display: block; margin: 0 auto 0.4rem; }
+.qr figcaption { font-size: 0.88rem; color: var(--muted); }
+.pair-code { font-family: var(--mono); font-size: 2.3rem; letter-spacing: 0.12em; font-variant-numeric: tabular-nums;
+  margin: 0.2rem 0 0.6rem; font-weight: 700; }
+
 @media (max-width: 36rem) {
   body { font-size: 15.5px; }
   h1, .hero h1 { font-size: 1.45rem; }
   .site-header { position: static; }
   .site-header .inner { gap: 0.4rem; }
+  .site-nav ul { gap: 0; }
+  .site-nav a { padding: 0.35rem 0.55rem; }
   .player { top: 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }

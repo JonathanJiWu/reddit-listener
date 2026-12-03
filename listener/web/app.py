@@ -31,14 +31,14 @@ from starlette.middleware.cors import CORSMiddleware
 from listener import __version__, services
 from listener.config import Settings, get_settings
 from listener.jobs import JOB_LABELS, Worker
-from listener.pipeline.options import LENGTH_MINUTES
 from listener.pipeline.render import script_to_text, to_markdown
 from listener.reddit.capture import MAX_BUNDLE_BYTES, CaptureError
-from listener.reddit.urls import parse_reddit_url
+from listener.reddit.urls import browse_target, parse_reddit_url
 from listener.store import Store
-from listener.util import format_duration, human_int, parse_iso, short_date
-from listener.web import api
-from listener.web.common import DigestView, clean_preferences, kind_label, public_base, relation_label, voice_label
+from listener.util import format_duration, human_int, iso, parse_iso, short_date
+from listener.web import api, presenters
+from listener.web.common import (DigestView, clean_preferences, kind_label, lan_addresses, pairing_link,
+                                 phone_cannot_reach, public_base, qr_svg, relation_label, voice_label)
 from listener.web.common import episode_file as _episode_file
 from listener.web.common import job_event_stream
 from listener.web.common import estimate as _estimate
@@ -48,7 +48,6 @@ from listener.web.common import last_options as _last_options
 from listener.web.common import log_payload as _log_payload
 from listener.web.common import options_from as _options_from
 from listener.web.common import remember_options
-from listener.web.common import transcript as _transcript
 from listener.web.common import validation_message as _validation_message
 from listener.web.security import PasswordMiddleware, csrf_token, same_origin, tokens_match
 
@@ -206,6 +205,15 @@ async def read_form(request: Request) -> dict[str, Any]:
     return dict(form)
 
 
+def _check_fetch(request: Request) -> None:
+    """The CSRF and same-origin checks for the pages' own fetch() calls (token in X-CSRF-Token)."""
+    ctx = _ctx(request)
+    if not same_origin(request.headers.get("origin"), _allowed_hosts(request, ctx)):
+        raise HTTPException(403, "This request came from another site.")
+    if not tokens_match(request.headers.get("x-csrf-token") or "", ctx.csrf):
+        raise HTTPException(403, "The page expired; reload it and try again.")
+
+
 def _allowed_hosts(request: Request, ctx: Context) -> set[str]:
     hosts = {request.headers.get("host", "").lower(), urlsplit(ctx.base_settings.public_url).netloc.lower()}
     forwarded = request.headers.get("x-forwarded-host")
@@ -289,7 +297,7 @@ def preflight(request: Request, snapshot_id: str):
     estimate = _estimate(snapshot, options, settings)
     return page(request, "preflight.html", snapshot=snapshot, meta=meta, thread=thread, previous=previous,
                 digests=digests, options=options, estimate=estimate, engine=settings.engine_name(),
-                lengths=LENGTH_MINUTES, max_cost=settings.max_cost_usd)
+                choices=presenters.OPTION_CHOICES, max_cost=settings.max_cost_usd)
 
 
 @router.get("/ui/snapshots/{snapshot_id}/estimate")
@@ -527,10 +535,29 @@ def listen(request: Request, digest_id: str, episode: str | None = None):
     episodes = ctx.store.list_episodes(digest_id=digest_id)
     current = next((e for e in episodes if e["id"] == episode), None) if episode else (episodes[0] if episodes else None)
     active = ctx.store.find_active_job(digest_id=digest_id)
-    transcript = _transcript(current) if current else []
+    transcript, sources = presenters.episode_transcript(ctx.store, current) if current else ([], [])
+    progress = services.get_progress(ctx.store, current["id"]) if current else None
     return page(request, "listen.html", meta=meta, doc=doc, episode=current, episodes=episodes,
-                transcript=transcript, active_job=active,
+                transcript=transcript, sources=sources, progress=progress, active_job=active,
                 episode_stale=bool(current and current["digest_version"] != meta["current_version"]))
+
+
+@router.put("/ui/episodes/{episode_id}/progress")
+async def ui_progress(request: Request, episode_id: str):
+    """The web player saves its position here, so the phone can pick up where you stopped."""
+    _check_fetch(request)
+    try:
+        body = await request.json()
+        position = float(body.get("position_s"))
+    except (ValueError, TypeError, AttributeError):
+        raise HTTPException(422, "position_s must be a number of seconds.") from None
+    try:
+        return services.save_progress(_ctx(request).store, episode_id, position_s=position,
+                                      finished=bool(body.get("finished")), device="Web browser")
+    except KeyError:
+        raise HTTPException(404, "That episode doesn't exist.") from None
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from None
 
 
 # ------------------------------------------------------------------- media
@@ -574,6 +601,51 @@ async def episode_delete(request: Request, episode_id: str):
         raise HTTPException(404, "That episode doesn't exist.")
     store.delete_episode(episode_id)
     return redirect(f"/digests/{ep['digest_id']}/listen", "Deleted the episode.")
+
+
+# ------------------------------------------------------------------ browse
+@router.get("/browse", response_class=HTMLResponse)
+def browse(request: Request):
+    """Reddit can't be shown inside this page, so Browse opens it in a tab next to this one.
+
+    With the extension installed, every thread there gets a "Digest this thread" button.
+    """
+    ctx = _ctx(request)
+    favorites = services.get_favorites(ctx.store)
+    recent = ctx.store.list_threads()[:12]
+    return page(request, "browse.html", favorites=favorites, suggestions=[
+        s for s in services.BROWSE_SUGGESTIONS if s.lower() not in {f.lower() for f in favorites}],
+        recent=recent, server_url=public_base(request))
+
+
+@router.get("/browse/go")
+def browse_go(request: Request, q: str = ""):
+    """The "Go to" box without JavaScript: a thread link goes to capture, anything else to Reddit."""
+    target = browse_target(q)
+    if target.kind in ("thread", "share"):
+        return RedirectResponse("/capture?" + urlencode({"url": q.strip()}), status_code=303)
+    return RedirectResponse(target.url, status_code=303)
+
+
+@router.post("/browse/favorites")
+async def browse_favorites(request: Request):
+    form = await read_form(request)
+    store = _ctx(request).store
+    names = services.get_favorites(store)
+    name = services.clean_subreddit(str(form.get("name") or ""))
+    if name is None:
+        return redirect("/browse", "Type a subreddit name, like r/AskHistorians.", "error")
+    if form.get("action") == "remove":
+        names = [n for n in names if n.lower() != name.lower()]
+        message = f"Removed r/{name}."
+    else:
+        names.append(name)
+        message = f"Added r/{name}."
+    try:
+        services.set_favorites(store, names)
+    except ValueError as exc:
+        return redirect("/browse", str(exc), "error")
+    return redirect("/browse", message)
 
 
 # ----------------------------------------------------------------- library
@@ -631,7 +703,44 @@ def settings_page(request: Request):
                 qualities=list(QUALITIES), device_token=ctx.store.ensure_token(services.DEVICE_TOKEN),
                 server_url=base, feed_url=f"{base}/feed/{feed_token}.xml", costs=ctx.store.cost_summary(),
                 has_key=bool(settings.anthropic_api_key), llm_engine=settings.engine_name(),
-                tts_job=ctx.store.find_active_job(kind="tts_setup"))
+                tts_job=ctx.store.find_active_job(kind="tts_setup"), devices=ctx.store.list_devices(),
+                phone_cannot_reach=phone_cannot_reach(base), lan_addresses=lan_addresses())
+
+
+@router.post("/settings/pair", response_class=HTMLResponse)
+async def settings_pair(request: Request):
+    """Show a fresh pairing code and its QR code (the code is shown only here, once)."""
+    await read_form(request)
+    ctx = _ctx(request)
+    base = public_base(request)
+    code = services.create_pairing_code(ctx.store)
+    link = pairing_link(base, code["code"])
+    response = page(request, "pair.html", code=code["code"], expires_at=code["expires_at"], ttl_s=code["ttl_s"],
+                    server_url=base, qr=qr_svg(link, "Pairing code for the Reddit Listener app"),
+                    phone_cannot_reach=phone_cannot_reach(base), lan_addresses=lan_addresses(),
+                    started_at=iso(), port=urlsplit(base).port or (443 if base.startswith("https") else 80))
+    response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+@router.get("/ui/pairing")
+def ui_pairing(request: Request, since: str = ""):
+    """For the pairing page: is the code still waiting, and which devices paired since it was made?"""
+    store = _ctx(request).store
+    paired = [{"name": d["name"], "platform": d["platform"], "created_at": d["created_at"]}
+              for d in store.list_devices() if since and d["created_at"] >= since]
+    return {"waiting": services.pairing_code_status(store) is not None, "paired": paired}
+
+
+@router.post("/settings/devices/{device_id}/delete")
+async def settings_device_delete(request: Request, device_id: str):
+    await read_form(request)
+    store = _ctx(request).store
+    device = store.get_device(device_id)
+    if device is None:
+        raise HTTPException(404, "That device isn't paired.")
+    store.delete_device(device_id)
+    return redirect("/settings#phones", f"Removed “{device['name']}”. It has to be paired again to connect.")
 
 
 @router.post("/settings")

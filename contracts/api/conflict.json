@@ -19,17 +19,17 @@
     "content_notes": [],
     "cost_usd": 0.0,
     "coverage_note": "Covers 11 comments, captured Dec 1, 2026. 1 was deleted or removed.",
-    "created_at": "2026-12-03T01:36:10Z",
+    "created_at": "2026-12-03T01:44:13Z",
     "current_version": 2,
     "engine": "heuristic",
     "episode": {
-      "audio_path": "/api/v1/episodes/ep_dyjdm6lzfy/audio",
-      "created_at": "2026-12-03T01:36:16Z",
-      "digest_id": "dg_brv2kuxvme",
+      "audio_path": "/api/v1/episodes/ep_2s7miw7bgm/audio",
+      "created_at": "2026-12-03T01:44:19Z",
+      "digest_id": "dg_ihm4k763ca",
       "digest_version": 1,
       "duration_s": 187.94683333333333,
       "finished": false,
-      "id": "ep_dyjdm6lzfy",
+      "id": "ep_2s7miw7bgm",
       "in_feed": true,
       "mime": "audio/mpeg",
       "position_s": 0.0,
@@ -37,7 +37,7 @@
       "title": "Should I pay off my 4% car loan early or invest the money?"
     },
     "episode_stale": true,
-    "id": "dg_brv2kuxvme",
+    "id": "dg_ihm4k763ca",
     "new_contributions": 0,
     "newer_snapshot": null,
     "options": {
@@ -1605,8 +1605,8 @@
         "verdict": null
       }
     ],
-    "updated_at": "2026-12-03T01:36:16Z",
+    "updated_at": "2026-12-03T01:44:19Z",
     "version": 2,
-    "web_path": "/digests/dg_brv2kuxvme"
+    "web_path": "/digests/dg_ihm4k763ca"
   }
 }

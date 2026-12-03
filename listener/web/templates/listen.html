@@ -25,7 +25,11 @@
 <div class="listen-layout">
   <div>
     <section class="player" id="player" aria-label="Player" data-episode="{{ episode.id }}"
-             data-title="{{ episode.title }}" data-subreddit="r/{{ doc.thread.subreddit }}">
+             data-title="{{ episode.title }}" data-subreddit="r/{{ doc.thread.subreddit }}"
+             data-progress-url="/ui/episodes/{{ episode.id }}/progress"
+             data-position="{{ progress.position_s if progress else 0 }}"
+             data-position-at="{{ progress.updated_at or '' if progress else '' }}"
+             data-position-device="{{ progress.device or '' if progress else '' }}">
       <p class="now" id="now-playing" aria-live="polite">{{ transcript[0].title if transcript else episode.title }}</p>
       <audio id="audio" controls preload="metadata" src="/media/{{ episode.id }}.mp3">
         <a href="/media/{{ episode.id }}.mp3">Download the episode</a>
@@ -51,6 +55,7 @@
         </label>
         <label class="check"><input type="checkbox" id="follow" checked> Follow along</label>
       </div>
+      <p class="hint" id="resume-note" aria-live="polite" hidden></p>
     </section>
     {% if episode_stale %}
     <form method="post" action="/digests/{{ meta.id }}/audio" class="notice actions">
@@ -65,11 +70,27 @@
         <h2 id="tch-{{ loop.index0 }}">{{ ch.title }}</h2>
         {% for para in ch.paragraphs %}
         <p>{% if para.speaker and para.speaker != "narrator" %}<span class="speaker">{{ "Host A" if para.speaker == "host_a" else "Host B" }}</span>{% endif %}
-          {% for s in para.sentences %}<span class="t" data-start="{{ '%.2f'|format(s.start) }}" data-end="{{ '%.2f'|format(s.end) }}">{{ s.text }}</span> {% endfor %}</p>
+          {% for s in para.sentences %}<span class="t" data-start="{{ '%.2f'|format(s.start) }}" data-end="{{ '%.2f'|format(s.end) }}">{{ s.text }}</span>
+          {%- for c in s.cites %}<a class="cite" href="#lsrc-{{ c.source_id }}" aria-label="Source {{ c.n }}">{{ c.n }}</a>{% endfor %} {% endfor %}</p>
         {% endfor %}
       </section>
       {% endfor %}
     </article>
+    {% if sources %}
+    <section class="sources reading" aria-labelledby="lsources-title">
+      <h2 id="lsources-title">Sources</h2>
+      <ol>
+        {% for src in sources %}
+        <li id="lsrc-{{ src.id }}" value="{{ src.n }}">
+          <a href="{{ src.url }}" rel="noreferrer" target="_blank">{{ src.who }}</a>
+          {%- if src.score is not none %} · {{ src.score|num }} points{% endif %}
+          {%- if src.expertise %} · says they're {{ src.expertise }}{% endif %}
+          {% if src.quote %}<q>{{ src.quote }}</q>{% else %}<span>{{ src.excerpt|truncate(260) }}</span>{% endif %}
+        </li>
+        {% endfor %}
+      </ol>
+    </section>
+    {% endif %}
   </div>
   <aside>
     <section class="panel" aria-labelledby="chapters-title">

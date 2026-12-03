@@ -10,6 +10,7 @@ import dataclasses
 import gzip
 import hmac
 import json
+import re
 import secrets
 import threading
 from collections import OrderedDict
@@ -517,3 +518,41 @@ def progress_payload(row: dict[str, Any] | None, episode_id: str) -> dict[str, A
                 "device": None, "updated_at": None}
     return {"episode_id": episode_id, "position_s": float(row["position_s"]), "duration_s": row["duration_s"],
             "finished": bool(row["finished"]), "device": row["device"], "updated_at": row["updated_at"]}
+
+
+# ------------------------------------------------------------------- browse
+BROWSE_FAVORITES = "browse_favorites"
+BROWSE_SUGGESTIONS = ("AskHistorians", "explainlikeimfive", "personalfinance", "AskScience", "books", "NoStupidQuestions")
+_SUBREDDIT_NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_]{1,20}$")
+MAX_FAVORITES = 40
+
+
+def clean_subreddit(name: str) -> str | None:
+    """"r/AskHistorians", "/r/AskHistorians/" or "AskHistorians" → "AskHistorians" (None if invalid)."""
+    text = (name or "").strip().strip("/")
+    if text.lower().startswith("r/"):
+        text = text[2:]
+    return text if _SUBREDDIT_NAME.match(text) else None
+
+
+def get_favorites(store: Store) -> list[str]:
+    try:
+        names = json.loads(store.get_setting(BROWSE_FAVORITES) or "[]")
+    except ValueError:
+        return []
+    return [n for n in names if isinstance(n, str) and clean_subreddit(n)]
+
+
+def set_favorites(store: Store, names: list[str]) -> list[str]:
+    """Save the Browse page's subreddit shortcuts (shared by the web app and the phone)."""
+    out: list[str] = []
+    for raw in names:
+        name = clean_subreddit(str(raw))
+        if name is None:
+            raise ValueError(f"“{raw}” isn't a subreddit name.")
+        if name.lower() not in (n.lower() for n in out):
+            out.append(name)
+    if len(out) > MAX_FAVORITES:
+        raise ValueError(f"Keep it to {MAX_FAVORITES} subreddits.")
+    store.set_setting(BROWSE_FAVORITES, json.dumps(out))
+    return out

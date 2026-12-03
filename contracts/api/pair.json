@@ -1,9 +1,9 @@
 {
   "device": {
-    "created_at": "2026-12-03T01:36:10Z",
+    "created_at": "2026-12-03T01:44:13Z",
     "current": true,
-    "id": "dv_iudngpq7qm",
-    "last_seen_at": "2026-12-03T01:36:10Z",
+    "id": "dv_gua6uqftcy",
+    "last_seen_at": "2026-12-03T01:44:13Z",
     "name": "Pixel 9",
     "platform": "android"
   },
@@ -12,5 +12,5 @@
     "url": "http://testserver",
     "version": "0.1.0"
   },
-  "token": "S6lojvXtsbdMa05S19benwMtdalEOPIGSnSC1C7M3CE"
+  "token": "Z2d3iOc3pReqjnQs1SZGK-yeHZDM1syQqK8WXqMbvCs"
 }

@@ -9,7 +9,7 @@
     {
       "auto": false,
       "available": false,
-      "detail": "no model files in /tmp/pytest-of-root/pytest-31/test_settings_through_the_api0/data/models: run `listener tts setup`",
+      "detail": "no model files in /tmp/pytest-of-root/pytest-34/test_settings_through_the_api0/data/models: run `listener tts setup`",
       "name": "kokoro"
     },
     {
@@ -25,7 +25,7 @@
       "name": "tone"
     }
   ],
-  "feed_url": "http://testserver/feed/nn19g5kqb7XZnN2XJRYSYjpp3yUtPPUX.xml",
+  "feed_url": "http://testserver/feed/pNWyKWdi-Oy8xKjY8QRPDywWGxmu2JIe.xml",
   "has_api_key": false,
   "llm": "heuristic",
   "llm_engine": "heuristic",
