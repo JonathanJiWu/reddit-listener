@@ -185,6 +185,8 @@ node --test android/app/src/test/js/android-runner.test.cjs   # the Android app'
 (cd android && ./gradlew testDebugUnitTest)                     # Android unit and flow tests
 ```
 
+To look at the Android screens without a phone, `LISTENER_SCREENS=/tmp/screens ./gradlew testDebugUnitTest --tests '*ScreenTourTest*'` (in `android/`) renders the main ones to PNG files: a phone in light and dark, and a tablet.
+
 The API is described by example: the server's tests compare its responses with `contracts/api/*.json`, and the Android tests decode the same files. After a deliberate API change, rewrite them with `UPDATE_CONTRACT=1 pytest tests/test_api.py`, then run the Android tests.
 
 | Path | What's there |

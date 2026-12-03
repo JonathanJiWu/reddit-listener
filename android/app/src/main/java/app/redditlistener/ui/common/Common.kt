@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.browser.customtabs.CustomTabsIntent
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -132,7 +133,21 @@ fun EmptyState(text: String, modifier: Modifier = Modifier) {
 
 enum class Tone { Info, Warning, Error, Ok }
 
-/** A boxed message, like the web app's `.notice` blocks. */
+/** A panel for a task or a set of facts, like the web app's `.panel`: the surface color, with a border. */
+@Composable
+fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Card(
+        modifier = modifier,
+        colors = CardDefaults.cardColors(containerColor = LocalTones.current.panel, contentColor = MaterialTheme.colorScheme.onSurface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        content = content,
+    )
+}
+
+/**
+ * A boxed message, like the web app's `.notice` blocks: a plain panel for news, and the tone's weak
+ * color with a border in its strong one for warnings, errors and successes.
+ */
 @Composable
 fun Notice(
     tone: Tone = Tone.Info,
@@ -141,7 +156,7 @@ fun Notice(
 ) {
     val tones = LocalTones.current
     val (container, accent) = when (tone) {
-        Tone.Info -> MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.primary
+        Tone.Info -> tones.panel to MaterialTheme.colorScheme.primary
         Tone.Warning -> tones.warningContainer to tones.warning
         Tone.Error -> MaterialTheme.colorScheme.errorContainer to MaterialTheme.colorScheme.error
         Tone.Ok -> tones.okContainer to tones.ok
@@ -149,6 +164,7 @@ fun Notice(
     Card(
         modifier = modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = container, contentColor = MaterialTheme.colorScheme.onSurface),
+        border = BorderStroke(1.dp, if (tone == Tone.Info) MaterialTheme.colorScheme.outlineVariant else accent),
     ) {
         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.Top) {
             Icon(

@@ -852,6 +852,7 @@ These figures are only rough. Phase 0 replaces them with measured numbers from t
   - JVM unit tests: URL parsing against the same test vectors the server uses (`contracts/reddit-urls.json`, `contracts/browse-targets.json`), decoding every API fixture, the API client against a mock server, pairing links, resume rules, the capture protocol and formatting.
   - Flow tests, run on the JVM with Robolectric and Compose's test tools. They drive the real screens and navigation against a fake server that answers with `contracts/api/`. The flows: pairing; home → digest → library → player; settings; a shared link; a notification; preflight → job; an edit saved, and an edit refused with `409`; unpairing; a phone removed on the server; listening offline.
   - Node tests for the script that runs the capture in the built-in browser.
+  - A screen tour, run by hand: it renders the main screens to PNG files (a phone in light and dark, and a tablet), to look at the layouts next to the web app's.
   - No emulator is needed for any of these. Before a release, also capture a real thread on a real phone.
 - **CI:** linting, type checks and unit tests on every push, for the server, the extension and the Android app (which also builds the APK). The golden-set runs are manual or nightly.
 
@@ -982,4 +983,5 @@ Changes from the plan that came out of building it:
   - messages dismissed by the screen change they announced.
 
   They now run in CI with the rest of the tests.
+- The **screen renders** showed the Android app still using Material's default purple tones for selected tabs, chips and switches, and gray boxes where the web app has bordered panels. The theme now maps every color role to the web app's CSS tokens, and a shared `Panel` matches the web's `.panel`.
 

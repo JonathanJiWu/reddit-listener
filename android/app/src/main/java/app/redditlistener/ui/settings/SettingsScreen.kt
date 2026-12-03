@@ -25,7 +25,6 @@ import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -82,6 +81,7 @@ import app.redditlistener.ui.common.Load
 import app.redditlistener.ui.common.LocalContainer
 import app.redditlistener.ui.common.LocalSnackbar
 import app.redditlistener.ui.common.Notice
+import app.redditlistener.ui.common.Panel
 import app.redditlistener.ui.common.ScreenPadding
 import app.redditlistener.ui.common.SectionTitle
 import app.redditlistener.ui.common.SwitchRow
@@ -684,7 +684,7 @@ private fun Feed(s: ServerSettings) {
 
 @Composable
 private fun Facts(vararg rows: Pair<String, String>) {
-    Card(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
+    Panel(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             rows.forEach { (k, v) ->
                 Column {

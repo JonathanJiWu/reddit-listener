@@ -61,13 +61,13 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 /** Robolectric has no Android Keystore; the token is kept as is. */
-private class PlainBox : SecretBox {
+internal class PlainBox : SecretBox {
     override fun seal(plain: ByteArray) = plain
     override fun open(sealed: ByteArray) = sealed
 }
 
 /** A Listener server that answers with the API fixtures the server's own tests write (contracts/api). */
-private class FixtureServer : Dispatcher() {
+internal class FixtureServer : Dispatcher() {
     val requests = CopyOnWriteArrayList<RecordedRequest>()
 
     /** The phone was removed on the server: every signed-in request is refused. */

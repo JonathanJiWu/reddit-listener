@@ -98,6 +98,12 @@ android {
                 // Robolectric downloads Android SDK jars while testing. Where Maven Central limits
                 // those large downloads, point it at a mirror (e.g. Google's Maven Central mirror).
                 System.getenv("ROBOLECTRIC_REPO_URL")?.let { url -> it.systemProperty("robolectric.dependency.repo.url", url) }
+                // ScreenTourTest renders the main screens to PNG files in this folder (skipped without it).
+                // The pictures aren't among the task's outputs, so it runs every time it's asked to.
+                System.getenv("LISTENER_SCREENS")?.let { dir ->
+                    it.systemProperty("listener.screens", dir)
+                    it.outputs.upToDateWhen { false }
+                }
             }
         }
     }

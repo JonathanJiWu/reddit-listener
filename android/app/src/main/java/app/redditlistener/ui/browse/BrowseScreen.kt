@@ -32,7 +32,6 @@ import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -85,6 +84,7 @@ import app.redditlistener.data.api.BrowseStart
 import app.redditlistener.ui.common.Load
 import app.redditlistener.ui.common.LocalSnackbar
 import app.redditlistener.ui.common.Notice
+import app.redditlistener.ui.common.Panel
 import app.redditlistener.ui.common.SectionTitle
 import app.redditlistener.ui.common.Tone
 import app.redditlistener.ui.common.containerViewModel
@@ -501,7 +501,7 @@ private fun CapturePanel(
     modifier: Modifier = Modifier,
 ) {
     when (capture) {
-        is CaptureState.Running -> Card(modifier.readingWidth(560)) {
+        is CaptureState.Running -> Panel(modifier.readingWidth(560)) {
             Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(if (capture.uploading) "Sending the capture…" else "Capturing the thread…", style = MaterialTheme.typography.titleMedium)
                 Text(
@@ -525,7 +525,7 @@ private fun CapturePanel(
             }
         }
         is CaptureState.Failed -> if (!capture.cancelled) {
-            Card(modifier.readingWidth(560)) {
+            Panel(modifier.readingWidth(560)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("The capture didn't work", style = MaterialTheme.typography.titleMedium)
                     Text(capture.message, style = MaterialTheme.typography.bodyMedium)

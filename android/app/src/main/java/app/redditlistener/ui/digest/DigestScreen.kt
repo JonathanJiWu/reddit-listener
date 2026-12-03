@@ -31,6 +31,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -51,6 +52,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -73,6 +75,7 @@ import app.redditlistener.ui.common.Load
 import app.redditlistener.ui.common.LoadContent
 import app.redditlistener.ui.common.LocalSnackbar
 import app.redditlistener.ui.common.Notice
+import app.redditlistener.ui.common.Panel
 import app.redditlistener.ui.common.SwitchRow
 import app.redditlistener.ui.common.Tone
 import app.redditlistener.ui.common.containerViewModel
@@ -251,7 +254,7 @@ private fun LazyListScope.digestTab(
     if (!d.readOnly) item { AudioPanel(d, vm, nav) }
     d.checks?.let { checks ->
         item {
-            Card(Modifier.fillMaxWidth().padding(vertical = 6.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
+            Panel(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("Checks", style = MaterialTheme.typography.titleMedium)
                     Text(checks.summary, style = MaterialTheme.typography.bodyMedium)
@@ -265,6 +268,7 @@ private fun LazyListScope.digestTab(
                             ListItem(
                                 onClick = { sentence?.let(onSheet) },
                                 enabled = sentence != null,
+                                colors = ListItemDefaults.colors(containerColor = Color.Transparent), // the panel's own color
                                 overlineContent = { Text("${f.locationLabel.ifBlank { f.location }} · ${f.severity ?: ""}") },
                                 supportingContent = { Text(f.messages.joinToString(" · "), style = MaterialTheme.typography.bodySmall) },
                             ) { Text(f.text, maxLines = 3, overflow = TextOverflow.Ellipsis) }
@@ -362,12 +366,8 @@ private fun StatusNotices(d: Digest, vm: DigestViewModel, nav: DigestNav) {
 
 @Composable
 private fun AudioPanel(d: Digest, vm: DigestViewModel, nav: DigestNav) {
-    val tones = LocalTones.current
     val subtitle = d.thread.subreddit?.let { "r/$it" } ?: "Reddit Listener"
-    Card(
-        Modifier.fillMaxWidth().padding(vertical = 6.dp),
-        colors = CardDefaults.cardColors(containerColor = if (d.heldForReview) tones.warningContainer else MaterialTheme.colorScheme.surfaceContainer),
-    ) {
+    Panel(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             val episode = d.episode
             when {

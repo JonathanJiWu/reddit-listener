@@ -17,7 +17,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ContentPaste
 import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -55,6 +54,7 @@ import app.redditlistener.data.api.LibraryItem
 import app.redditlistener.ui.common.EmptyState
 import app.redditlistener.ui.common.ErrorState
 import app.redditlistener.ui.common.Load
+import app.redditlistener.ui.common.Panel
 import app.redditlistener.ui.common.SectionTitle
 import app.redditlistener.ui.common.containerViewModel
 import app.redditlistener.ui.common.load
@@ -173,7 +173,7 @@ private fun LinkCard(onLink: (String) -> Unit, onBrowse: () -> Unit) {
     var link by rememberSaveable { mutableStateOf("") }
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
-    Card(Modifier.fillMaxWidth().padding(16.dp)) {
+    Panel(Modifier.fillMaxWidth().padding(16.dp)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text("Turn a Reddit thread into a digest you can listen to", style = MaterialTheme.typography.titleLarge)
             OutlinedTextField(

@@ -26,8 +26,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -67,6 +65,7 @@ import app.redditlistener.ui.common.Load
 import app.redditlistener.ui.common.LocalContainer
 import app.redditlistener.ui.common.LocalSnackbar
 import app.redditlistener.ui.common.Notice
+import app.redditlistener.ui.common.Panel
 import app.redditlistener.ui.common.SwitchRow
 import app.redditlistener.ui.common.Tone
 import app.redditlistener.ui.common.containerViewModel
@@ -344,10 +343,7 @@ private fun MaxComments(value: Int, onChange: (Int) -> Unit) {
 
 @Composable
 private fun EstimateCard(estimate: Estimate?, estimating: Boolean, snap: Snapshot) {
-    Card(
-        Modifier.fillMaxWidth().padding(vertical = 8.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-    ) {
+    Panel(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Estimate", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
