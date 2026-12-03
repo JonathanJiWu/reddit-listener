@@ -636,16 +636,16 @@ v1 of this plan treated the phone as a place to listen, with capture left to the
 
 ```
 ┌────────────────── Your browser ──────────────────┐      ┌───────────────────── Backend ─────────────────────┐
-│ Web app: browse, paste, review/edit, player      │◄────►│ Web pages + API v1 (/api/v1, device tokens), SSE  │
-│ Capture extension: runs in a reddit.com page,    │─────►│ Worker(s): pipeline stages, resumable             │
-│   uploads raw thread JSON (your session only)    │      │ DB: SQLite (MVP) → Postgres                       │
-└──────────────────────────────────────────────────┘      │ Blob store: local disk → S3/R2 (snapshots, audio) │
-┌─────────────────── Your phone ───────────────────┐      │ LLM adapter → Claude API, or the offline engine   │
-│ Android app: browse, review/edit, player,        │◄────►│ TTS adapter → cloud provider(s) or local model    │
-│   downloads, notifications                       │      └───────────────────────────────────────────────────┘
-│ Built-in browser: runs the extension's capture   │─────►                          │
-│   code in a reddit.com page (your session only)  │           Podcast app ◄── private RSS feed
-└──────────────────────────────────────────────────┘
+│ Web app: browse, paste, review/edit, player      │◄────►│ Web pages, and API v1 for the phone (/api/v1)     │
+│ Capture extension: runs in a reddit.com page,    │─────►│ Captures in; job progress out (SSE)               │
+│   uploads raw thread JSON (your session only)    │      │ Worker(s): pipeline stages, resumable             │
+└──────────────────────────────────────────────────┘      │ DB: SQLite (MVP) → Postgres                       │
+┌─────────────────── Your phone ───────────────────┐      │ Blob store: local disk → S3/R2 (snapshots, audio) │
+│ Android app: browse, review/edit, player,        │◄────►│ Device tokens: one per paired phone               │
+│   downloads, notifications                       │      │ LLM adapter → Claude API, or the offline engine   │
+│ Built-in browser: runs the extension's capture   │─────►│ TTS adapter → cloud provider(s) or local model    │
+│   code in a reddit.com page (your session only)  │      │ Private RSS feed ──► your podcast app             │
+└──────────────────────────────────────────────────┘      └───────────────────────────────────────────────────┘
 ```
 
 On paths A and B, the backend never calls Reddit. It can run on your own machine with Docker Compose. Only the RSS feed and audio files need to be reachable from outside, and only if you want to listen away from home. The phone needs to reach the server too: on your home network, or from anywhere over a private network such as Tailscale (§9.6).
