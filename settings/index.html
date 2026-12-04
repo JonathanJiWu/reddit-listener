@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · Reddit Listener</title>
+  <meta name="theme-color" content="#1f5f5b">
+  <meta name="csrf-token" content="7d8b6fa6ac09cac94076c58aa4fd3ddd813fa976">
+  <link rel="icon" href="../static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/style.css">
+  <link rel="stylesheet" href="../static/demo.css">
+  <script src="../static/demo.js"></script>
+  <script src="../static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html"><img src="../static/icon.svg" alt="" width="28" height="28">Reddit Listener</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../browse/index.html">Browse</a></li>
+          <li><a href="../library/index.html">Library</a></li>
+          <li><a href="../jobs/index.html">Jobs</a></li>
+          <li><a href="index.html" aria-current="page">Settings</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="narrow">
+  <div class="notice demo-note" role="note">
+    <p><strong>This is a demo</strong> with made-up threads: read the digests and play the episodes. To capture
+      real threads and make your own, run Reddit Listener on your computer.
+      <a href="https://github.com/JonathanJiWu/reddit-listener#quick-start">How to run it</a> · <a href="https://github.com/JonathanJiWu/reddit-listener/releases/latest">Android app</a></p>
+  </div>
+<h1>Settings</h1>
+
+<section class="panel" id="phones" aria-labelledby="phones-title">
+  <h2 id="phones-title">Phones</h2>
+  <p>The Android app does everything this site does and adds a built-in Reddit browser. Pair it once with this
+    server; your library, edits and listening position stay in sync.</p>
+  <p class="notice warning">Right now this server answers only on this computer (http://localhost:8000). The pairing page
+    explains how to make it reachable from your phone.</p>
+  <form method="post" action="#" data-demo-off="" class="actions">
+    <input type="hidden" name="csrf" value="7d8b6fa6ac09cac94076c58aa4fd3ddd813fa976">
+    <button type="submit" class="primary">Pair a phone</button>
+  </form>
+  <p class="hint">No phones are paired yet.</p>
+</section>
+
+<section class="panel" id="extension" aria-labelledby="ext-title">
+  <h2 id="ext-title">Capture extension</h2>
+  <p>The extension captures threads from your logged-in browser and sends them here. To install it, open
+    <code>chrome://extensions</code>, turn on Developer mode, choose “Load unpacked” and pick the
+    <code>extension</code> folder of this project (Firefox: <code>about:debugging</code> → “Load Temporary Add-on”).
+    Then open its settings and paste these two values:</p>
+  <p><label for="server-url">Server address</label></p>
+  <div class="copy-row"><span class="token" id="server-url">http://localhost:8000</span>
+    <button type="button" class="small" data-copy="#server-url">Copy</button></div>
+  <p><label for="device-token">Device token</label></p>
+  <details>
+    <summary>Show the device token</summary>
+    <div class="copy-row"><span class="token" id="device-token">your-own-device-token</span>
+      <button type="button" class="small" data-copy="#device-token">Copy</button></div>
+  </details>
+  <form method="post" action="#" data-demo-off="" class="actions" data-confirm="Make a new token? The extension stops working until you paste the new one.">
+    <input type="hidden" name="csrf" value="7d8b6fa6ac09cac94076c58aa4fd3ddd813fa976">
+    <input type="hidden" name="which" value="device">
+    <button type="submit" class="small">Make a new token</button>
+  </form>
+</section>
+
+<section class="panel" id="feed" aria-labelledby="feed-title">
+  <h2 id="feed-title">Podcast feed</h2>
+  <p>Add this private address to a podcast app (“Add by URL”) to get every new episode there. Anyone with the
+    address can listen, so keep it to yourself. Podcast apps on your phone can reach it only if this server is
+    reachable from your phone (for example on the same Wi-Fi, or through a private network such as Tailscale).</p>
+  <details>
+    <summary>Show the feed address</summary>
+    <div class="copy-row"><span class="token" id="feed-url">http://localhost:8000/feed/your-own-feed-token.xml</span>
+      <button type="button" class="small" data-copy="#feed-url">Copy</button></div>
+  </details>
+  <form method="post" action="#" data-demo-off="" class="actions" data-confirm="Make a new feed address? The old one stops working.">
+    <input type="hidden" name="csrf" value="7d8b6fa6ac09cac94076c58aa4fd3ddd813fa976">
+    <input type="hidden" name="which" value="feed">
+    <button type="submit" class="small">Make a new feed address</button>
+  </form>
+</section>
+
+<form method="post" action="#" data-demo-off="">
+  <input type="hidden" name="csrf" value="7d8b6fa6ac09cac94076c58aa4fd3ddd813fa976">
+  <section class="panel" id="analysis" aria-labelledby="analysis-title">
+    <h2 id="analysis-title">Analysis</h2>
+    <fieldset>
+      <legend>Who writes the digest</legend>
+      <label class="check"><input type="radio" name="llm" value="auto">
+        Automatic: Claude when an API key is set, otherwise offline</label>
+      <label class="check"><input type="radio" name="llm" value="anthropic">
+        Claude (needs <code>ANTHROPIC_API_KEY</code>)</label>
+      <label class="check"><input type="radio" name="llm" value="heuristic" checked>
+        Offline rules (free; quotes commenters instead of summarizing)</label>
+      <p class="hint">Now using: <strong>offline rules</strong>.
+        API key: not set.</p>
+    </fieldset>
+    <p><label for="max-cost">Cost limit per digest (US$)</label><br>
+      <input id="max-cost" name="max_cost_usd" type="number" min="0" max="1000" step="0.5" value="5.0" style="width:7rem">
+      <span class="hint">A digest stops if it would cost more. 0 means no limit.</span></p>
+  </section>
+
+  <section class="panel" id="voices" aria-labelledby="voices-title">
+    <h2 id="voices-title">Voices</h2>
+    <fieldset>
+      <legend>Speech engine</legend>
+      <label class="check"><input type="radio" name="tts" value="auto" checked> Best available</label>
+      <label class="check"><input type="radio" name="tts" value="kokoro">
+        <span>Kokoro (natural, local)
+<span class="badge ok">in use</span><br><span class="hint">kokoro-v1.0.int8.onnx (92 MB) in ./data/models</span></span></label>
+      <label class="check"><input type="radio" name="tts" value="espeak" disabled>
+        <span>eSpeak NG (robotic, tiny)
+<br><span class="hint">espeak-ng not found on PATH (e.g. apt install espeak-ng)</span></span></label>
+      <label class="check"><input type="radio" name="tts" value="tone">
+        <span>Test tones (no speech)
+<br><span class="hint">test tones instead of speech (for tests and as a last resort)</span></span></label>
+    </fieldset>
+    <div class="row">
+      <p><label for="voice">Narrator / first host</label><br>
+        <select id="voice" name="voice">
+<option value="af_alloy">Alloy (American English, female)</option><option value="af_aoede">Aoede (American English, female)</option><option value="af_bella">Bella (American English, female)</option><option value="af_heart" selected>Heart (American English, female)</option><option value="af_jessica">Jessica (American English, female)</option><option value="af_kore">Kore (American English, female)</option><option value="af_nicole">Nicole (American English, female)</option><option value="af_nova">Nova (American English, female)</option><option value="af_river">River (American English, female)</option><option value="af_sarah">Sarah (American English, female)</option><option value="af_sky">Sky (American English, female)</option><option value="am_adam">Adam (American English, male)</option><option value="am_echo">Echo (American English, male)</option><option value="am_eric">Eric (American English, male)</option><option value="am_fenrir">Fenrir (American English, male)</option><option value="am_liam">Liam (American English, male)</option><option value="am_michael">Michael (American English, male)</option><option value="am_onyx">Onyx (American English, male)</option><option value="am_puck">Puck (American English, male)</option><option value="am_santa">Santa (American English, male)</option><option value="bf_alice">Alice (British English, female)</option><option value="bf_emma">Emma (British English, female)</option><option value="bf_isabella">Isabella (British English, female)</option><option value="bf_lily">Lily (British English, female)</option><option value="bm_daniel">Daniel (British English, male)</option><option value="bm_fable">Fable (British English, male)</option><option value="bm_george">George (British English, male)</option><option value="bm_lewis">Lewis (British English, male)</option><optgroup label="Other languages"><option value="ef_dora">Dora (Spanish, female)</option><option value="em_alex">Alex (Spanish, male)</option><option value="em_santa">Santa (Spanish, male)</option><option value="ff_siwis">Siwis (French, female)</option><option value="hf_alpha">Alpha (Hindi, female)</option><option value="hf_beta">Beta (Hindi, female)</option><option value="hm_omega">Omega (Hindi, male)</option><option value="hm_psi">Psi (Hindi, male)</option><option value="if_sara">Sara (Italian, female)</option><option value="im_nicola">Nicola (Italian, male)</option><option value="jf_alpha">Alpha (Japanese, female)</option><option value="jf_gongitsune">Gongitsune (Japanese, female)</option><option value="jf_nezumi">Nezumi (Japanese, female)</option><option value="jf_tebukuro">Tebukuro (Japanese, female)</option><option value="jm_kumo">Kumo (Japanese, male)</option><option value="pf_dora">Dora (Brazilian Portuguese, female)</option><option value="pm_alex">Alex (Brazilian Portuguese, male)</option><option value="pm_santa">Santa (Brazilian Portuguese, male)</option><option value="zf_xiaobei">Xiaobei (Mandarin Chinese, female)</option><option value="zf_xiaoni">Xiaoni (Mandarin Chinese, female)</option><option value="zf_xiaoxiao">Xiaoxiao (Mandarin Chinese, female)</option><option value="zf_xiaoyi">Xiaoyi (Mandarin Chinese, female)</option><option value="zm_yunjian">Yunjian (Mandarin Chinese, male)</option><option value="zm_yunxi">Yunxi (Mandarin Chinese, male)</option><option value="zm_yunxia">Yunxia (Mandarin Chinese, male)</option><option value="zm_yunyang">Yunyang (Mandarin Chinese, male)</option></optgroup>        </select>
+        <button type="button" class="small" data-preview="#voice">▶ Preview</button></p>
+      <p><label for="voice-b">Second host</label><br>
+        <select id="voice-b" name="voice_b">
+<option value="af_alloy">Alloy (American English, female)</option><option value="af_aoede">Aoede (American English, female)</option><option value="af_bella">Bella (American English, female)</option><option value="af_heart">Heart (American English, female)</option><option value="af_jessica">Jessica (American English, female)</option><option value="af_kore">Kore (American English, female)</option><option value="af_nicole">Nicole (American English, female)</option><option value="af_nova">Nova (American English, female)</option><option value="af_river">River (American English, female)</option><option value="af_sarah">Sarah (American English, female)</option><option value="af_sky">Sky (American English, female)</option><option value="am_adam">Adam (American English, male)</option><option value="am_echo">Echo (American English, male)</option><option value="am_eric">Eric (American English, male)</option><option value="am_fenrir">Fenrir (American English, male)</option><option value="am_liam">Liam (American English, male)</option><option value="am_michael" selected>Michael (American English, male)</option><option value="am_onyx">Onyx (American English, male)</option><option value="am_puck">Puck (American English, male)</option><option value="am_santa">Santa (American English, male)</option><option value="bf_alice">Alice (British English, female)</option><option value="bf_emma">Emma (British English, female)</option><option value="bf_isabella">Isabella (British English, female)</option><option value="bf_lily">Lily (British English, female)</option><option value="bm_daniel">Daniel (British English, male)</option><option value="bm_fable">Fable (British English, male)</option><option value="bm_george">George (British English, male)</option><option value="bm_lewis">Lewis (British English, male)</option><optgroup label="Other languages"><option value="ef_dora">Dora (Spanish, female)</option><option value="em_alex">Alex (Spanish, male)</option><option value="em_santa">Santa (Spanish, male)</option><option value="ff_siwis">Siwis (French, female)</option><option value="hf_alpha">Alpha (Hindi, female)</option><option value="hf_beta">Beta (Hindi, female)</option><option value="hm_omega">Omega (Hindi, male)</option><option value="hm_psi">Psi (Hindi, male)</option><option value="if_sara">Sara (Italian, female)</option><option value="im_nicola">Nicola (Italian, male)</option><option value="jf_alpha">Alpha (Japanese, female)</option><option value="jf_gongitsune">Gongitsune (Japanese, female)</option><option value="jf_nezumi">Nezumi (Japanese, female)</option><option value="jf_tebukuro">Tebukuro (Japanese, female)</option><option value="jm_kumo">Kumo (Japanese, male)</option><option value="pf_dora">Dora (Brazilian Portuguese, female)</option><option value="pm_alex">Alex (Brazilian Portuguese, male)</option><option value="pm_santa">Santa (Brazilian Portuguese, male)</option><option value="zf_xiaobei">Xiaobei (Mandarin Chinese, female)</option><option value="zf_xiaoni">Xiaoni (Mandarin Chinese, female)</option><option value="zf_xiaoxiao">Xiaoxiao (Mandarin Chinese, female)</option><option value="zf_xiaoyi">Xiaoyi (Mandarin Chinese, female)</option><option value="zm_yunjian">Yunjian (Mandarin Chinese, male)</option><option value="zm_yunxi">Yunxi (Mandarin Chinese, male)</option><option value="zm_yunxia">Yunxia (Mandarin Chinese, male)</option><option value="zm_yunyang">Yunyang (Mandarin Chinese, male)</option></optgroup>        </select>
+        <button type="button" class="small" data-preview="#voice-b">▶ Preview</button></p>
+    </div>
+    <p><label for="speed">Speaking speed</label><br>
+      <input id="speed" name="speed" type="number" min="0.5" max="2" step="0.05" value="1.0" style="width:6rem">
+      <span class="hint">1 is normal. You can also change the playback speed in the player.</span></p>
+    <audio id="preview-audio" hidden></audio>
+    <p class="hint" id="preview-status" aria-live="polite"></p>
+  </section>
+
+  <div class="actions"><button type="submit" class="primary">Save settings</button></div>
+</form>
+
+<section class="panel" id="model" aria-labelledby="model-title">
+  <h2 id="model-title">Kokoro voice model</h2>
+  <p>Installed: <strong>kokoro-v1.0.int8.onnx</strong> (small).</p>
+  <form method="post" action="#" data-demo-off="" class="actions">
+    <input type="hidden" name="csrf" value="7d8b6fa6ac09cac94076c58aa4fd3ddd813fa976">
+    <label for="quality">Quality</label>
+    <select id="quality" name="quality">
+<option value="small">Small (fastest, 92 MB)</option><option value="standard" selected>Standard (recommended, 177 MB)</option><option value="high">High (largest, 326 MB)</option>    </select>
+    <button type="submit">Download another model</button>
+  </form>
+  <p class="hint">Stored in <code>./data/models</code>. Python package: <code>pip install 'reddit-listener[kokoro]'</code>.</p>
+</section>
+
+<section class="panel" aria-labelledby="usage-title">
+  <h2 id="usage-title">Usage and storage</h2>
+  <dl class="facts">
+    <dt>API cost so far</dt><dd>$0.00 (16 calls)</dd>
+    <dt>Data folder</dt><dd><code>./data</code></dd>
+    <dt>Password</dt><dd>off: anyone who can reach this server can use it</dd>
+  </dl>
+</section>
+  </main>
+  <footer class="site-footer">
+    <p>Reddit Listener 0.1.0 · Digests are automatic summaries: check the original thread before relying on them.</p>
+  </footer>
+<script src="../static/settings.js" defer></script></body>
+</html>

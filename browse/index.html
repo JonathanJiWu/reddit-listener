@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browse Reddit · Reddit Listener</title>
+  <meta name="theme-color" content="#1f5f5b">
+  <meta name="csrf-token" content="7d8b6fa6ac09cac94076c58aa4fd3ddd813fa976">
+  <link rel="icon" href="../static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/style.css">
+  <link rel="stylesheet" href="../static/demo.css">
+  <script src="../static/demo.js"></script>
+  <script src="../static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="inner">
+      <a class="brand" href="../index.html"><img src="../static/icon.svg" alt="" width="28" height="28">Reddit Listener</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="index.html" aria-current="page">Browse</a></li>
+          <li><a href="../library/index.html">Library</a></li>
+          <li><a href="../jobs/index.html">Jobs</a></li>
+          <li><a href="../settings/index.html">Settings</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="">
+  <div class="notice demo-note" role="note">
+    <p><strong>This is a demo</strong> with made-up threads: read the digests and play the episodes. To capture
+      real threads and make your own, run Reddit Listener on your computer.
+      <a href="https://github.com/JonathanJiWu/reddit-listener#quick-start">How to run it</a> · <a href="https://github.com/JonathanJiWu/reddit-listener/releases/latest">Android app</a></p>
+  </div>
+<h1>Browse Reddit</h1>
+<p>Find a thread on Reddit, then press <strong>Digest this thread</strong> on its page. You don't need to copy any links.</p>
+
+<section class="panel" id="browse-extension" data-server="http://localhost:8000" aria-labelledby="browse-ext-title">
+  <h2 id="browse-ext-title" class="visually-hidden">Capture extension</h2>
+  <p id="browse-ext-status" aria-live="polite">Checking for the capture extension…</p>
+  <p class="hint">Reddit doesn't let other sites show its pages, so Reddit opens in a tab of its own. The capture
+    extension adds a <strong>Digest this thread</strong> button to every thread there. On Android, the app has a
+    Reddit browser built in.</p>
+</section>
+
+<form class="panel" action="#" data-demo-off="" method="get" target="_blank" aria-labelledby="go-title">
+  <h2 id="go-title"><label for="go">Go to</label></h2>
+  <div class="row">
+    <input id="go" name="q" type="search" placeholder="r/AskHistorians, a search, or a thread link" autocomplete="off"
+           enterkeyhint="go" style="flex:1; min-width:14rem">
+    <button type="submit" class="primary">Open</button>
+  </div>
+  <p class="hint">A thread link goes straight to capture; anything else opens on Reddit.</p>
+</form>
+
+<section class="panel" aria-labelledby="fav-title">
+  <h2 id="fav-title">Your subreddits</h2>
+  <p class="hint">Add the subreddits you read most. They show up in the Android app's browser too.</p>
+  <form method="post" action="#" data-demo-off="" class="row">
+    <input type="hidden" name="csrf" value="7d8b6fa6ac09cac94076c58aa4fd3ddd813fa976">
+    <label for="fav-name" class="visually-hidden">Subreddit to add</label>
+    <input id="fav-name" name="name" placeholder="r/name" required maxlength="24" autocomplete="off">
+    <button type="submit" name="action" value="add" class="small">Add</button>
+  </form>
+  <p class="hint">Ideas: <a href="https://www.reddit.com/r/AskHistorians/" target="_blank" rel="noreferrer">r/AskHistorians</a>, <a href="https://www.reddit.com/r/explainlikeimfive/" target="_blank" rel="noreferrer">r/explainlikeimfive</a>, <a href="https://www.reddit.com/r/personalfinance/" target="_blank" rel="noreferrer">r/personalfinance</a>, <a href="https://www.reddit.com/r/AskScience/" target="_blank" rel="noreferrer">r/AskScience</a>, <a href="https://www.reddit.com/r/books/" target="_blank" rel="noreferrer">r/books</a>, <a href="https://www.reddit.com/r/NoStupidQuestions/" target="_blank" rel="noreferrer">r/NoStupidQuestions</a></p>
+</section>
+
+<section class="panel" aria-labelledby="recent-title">
+  <h2 id="recent-title">Threads you've captured</h2>
+  <ul class="job-list">
+    <li class="job-row"><a href="../threads/amalightho/index.html">I spent 11 years as a keeper on a remote rock lighthouse before it was automated in 1998. AMA!</a>
+      <span class="meta">r/IAmA · <a href="#" data-demo-off="reddit" target="_blank" rel="noreferrer">Open on Reddit</a>
+        to capture its newest comments</span></li>
+    <li class="job-row"><a href="../threads/aitacar/index.html">AITA for refusing to lend my car to my sister for her festival road trip?</a>
+      <span class="meta">r/AmItheAsshole · <a href="#" data-demo-off="reddit" target="_blank" rel="noreferrer">Open on Reddit</a>
+        to capture its newest comments</span></li>
+    <li class="job-row"><a href="../threads/cmvremotew/index.html">CMV: Fully remote work is bad for early-career employees, and companies are right to require some office days</a>
+      <span class="meta">r/changemyview · <a href="#" data-demo-off="reddit" target="_blank" rel="noreferrer">Open on Reddit</a>
+        to capture its newest comments</span></li>
+    <li class="job-row"><a href="../threads/pfloanvsin/index.html">Got a $16k bonus. Pay off my 4.9% car loan or invest it?</a>
+      <span class="meta">r/personalfinance · <a href="#" data-demo-off="reddit" target="_blank" rel="noreferrer">Open on Reddit</a>
+        to capture its newest comments</span></li>
+  </ul>
+</section>
+  </main>
+  <footer class="site-footer">
+    <p>Reddit Listener 0.1.0 · Digests are automatic summaries: check the original thread before relying on them.</p>
+  </footer>
+<script src="../static/browse.js" defer></script></body>
+</html>

@@ -1,0 +1,3336 @@
+{
+  "format": "reddit-listener.digest.v1",
+  "snapshot_id": "sn_45f974d5a8d03661",
+  "thread": {
+    "post_id": "aitacar",
+    "title": "AITA for refusing to lend my car to my sister for her festival road trip?",
+    "subreddit": "AmItheAsshole",
+    "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/",
+    "author": "throwaway_hatchback27",
+    "created_utc": 1795183380.0,
+    "captured_at": "2026-12-01T12:00:00Z",
+    "num_comments": 65,
+    "flair": "Not the A-hole",
+    "is_self": true,
+    "link_domain": null,
+    "nsfw": false,
+    "locked": false,
+    "archived": false
+  },
+  "options": {
+    "length": "standard",
+    "style": "two_hosts",
+    "names": "main",
+    "coverage": "top",
+    "max_comments": 2000,
+    "focus": null,
+    "review_gate": "auto_hold",
+    "economy": false,
+    "make_audio": true
+  },
+  "engine": "heuristic",
+  "thread_type": "judgment",
+  "question": "AITA for refusing to lend my car to my sister for her festival road trip?",
+  "tldr": [
+    {
+      "id": "d1",
+      "text": "{{who:OP}} asks: “AITA for refusing to lend my car to my sister for her festival road trip?”",
+      "cites": [
+        "post.1"
+      ],
+      "signpost": false,
+      "generated": false,
+      "edited": false,
+      "flags": [],
+      "verdict": null
+    },
+    {
+      "id": "d2",
+      "text": "The view with the most support, from {{support:P1}}: “Also \"family shares\" is what people say right before they…”",
+      "cites": [
+        "c02.1",
+        "c13.1",
+        "c17.1",
+        "c31.1",
+        "c08.1",
+        "c57.1"
+      ],
+      "signpost": false,
+      "generated": false,
+      "edited": false,
+      "flags": [],
+      "verdict": null
+    },
+    {
+      "id": "d3",
+      "text": "Pushback came from {{count:P6}}: “This is…”",
+      "cites": [
+        "c03.1",
+        "c11.1"
+      ],
+      "signpost": false,
+      "generated": false,
+      "edited": false,
+      "flags": [],
+      "verdict": null
+    }
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "kind": "overview",
+      "title": "The story",
+      "intro": [],
+      "points": [
+        {
+          "id": "s1p1",
+          "kind": "question",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d4",
+              "text": "{{who:OP}} asks: “AITA for refusing to lend my car to my sister for her festival road trip?”",
+              "cites": [
+                "post.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        },
+        {
+          "id": "s1p2",
+          "kind": "summary",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d5",
+              "text": "{{who:OP}} explains: “I (27F) have a 2019 hatchback that I've been paying off since I was 22.”",
+              "cites": [
+                "post.2"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        },
+        {
+          "id": "s1p3",
+          "kind": "summary",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d6",
+              "text": "{{who:OP}} explains: “My sister \"Jess\" (24F) asked to borrow it for a long weekend at the end of the month so she and her friends can drive”",
+              "cites": [
+                "post.3"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        }
+      ],
+      "position_ids": [],
+      "stats_line": null,
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s2",
+      "kind": "verdicts",
+      "title": "The verdicts",
+      "intro": [
+        {
+          "id": "d19",
+          "text": "The verdict tally: {{tally}}.",
+          "cites": [
+            "c02.1",
+            "c13.1",
+            "c17.1",
+            "c21.1",
+            "c27.1",
+            "c31.1",
+            "c38.1",
+            "c39.1",
+            "c49.1",
+            "c52.1",
+            "c57.1",
+            "c59.1"
+          ],
+          "signpost": false,
+          "generated": false,
+          "edited": false,
+          "flags": [],
+          "verdict": null
+        }
+      ],
+      "points": [
+        {
+          "id": "s2p2",
+          "kind": "verdict",
+          "relation": "main",
+          "position_id": "P1",
+          "sentences": [
+            {
+              "id": "d7",
+              "text": "{{support:P1}} gave the verdict NTA, meaning not the A-hole.",
+              "cites": [
+                "c02.1",
+                "c13.1",
+                "c17.1",
+                "c31.1",
+                "c08.1",
+                "c57.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d8",
+              "text": "{{who:AFK5J}} explained: “Also \"family shares\" is what people say right before they ask for something they would never give you.”",
+              "cites": [
+                "c02.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s2p1",
+              "kind": "opinion",
+              "relation": "support",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d9",
+                  "text": "{{who:ANJKI}} added: “A rental with full coverage is the perfect answer here and she turned it down because her pride got hurt.”",
+                  "cites": [
+                    "c13.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        },
+        {
+          "id": "s2p4",
+          "kind": "verdict",
+          "relation": "main",
+          "position_id": "P2",
+          "sentences": [
+            {
+              "id": "d10",
+              "text": "{{support:P2}} gave the verdict ESH, meaning everyone sucks here.",
+              "cites": [
+                "c34.1",
+                "c35.1",
+                "c29.1",
+                "c37.1",
+                "c30.1",
+                "c36.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d11",
+              "text": "{{who:A2PZJ}} explained: “Your dad shouldn't have promised your car without asking you, your mom shouldn't be inventing a third accident, and you left out that your dad”",
+              "cites": [
+                "c34.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s2p3",
+              "kind": "experience",
+              "relation": "support",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d12",
+                  "text": "{{who:OP}} added: “I thought we took him off when I refinanced in 2023.”",
+                  "cites": [
+                    "c35.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        },
+        {
+          "id": "s2p6",
+          "kind": "verdict",
+          "relation": "main",
+          "position_id": "P5",
+          "sentences": [
+            {
+              "id": "d13",
+              "text": "{{support:P5}} gave the verdict NAH, meaning no A-holes here.",
+              "cites": [
+                "c38.1",
+                "c44.1",
+                "c45.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d14",
+              "text": "{{who:APZFJ}} explained: “Sounds like your dad made a promise without telling you, and you didn't know he was still on the title.”",
+              "cites": [
+                "c38.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s2p5",
+              "kind": "opinion",
+              "relation": "support",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d15",
+                  "text": "{{who:AQG3I}} added: “Sit down as a family: maybe Jess pays to be added to your insurance for the weekend and covers the deductible if anything happens, or”",
+                  "cites": [
+                    "c44.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        },
+        {
+          "id": "s2p8",
+          "kind": "verdict",
+          "relation": "main",
+          "position_id": "P3",
+          "sentences": [
+            {
+              "id": "d16",
+              "text": "{{support:P3}} gave the verdict YTA, meaning you're the A-hole.",
+              "cites": [
+                "c20.1",
+                "c21.1",
+                "c61.1",
+                "c53.1",
+                "c52.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d17",
+              "text": "{{who:APKBE}} explained: “YTA for making me read the whole first paragraph angry”",
+              "cites": [
+                "c20.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s2p7",
+              "kind": "opinion",
+              "relation": "support",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d18",
+                  "text": "{{who:AUMKW}} added: “Offering to pay \"half a rental\" is a power move and I think you know it.”",
+                  "cites": [
+                    "c21.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        }
+      ],
+      "position_ids": [
+        "P1",
+        "P2",
+        "P5",
+        "P3"
+      ],
+      "stats_line": "NTA 8 · YTA 4 · ESH 2 · NAH 2 · INFO 2",
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s3",
+      "kind": "theme",
+      "title": "“Family > deductible\" is going on a cross stitch above…”",
+      "intro": [],
+      "points": [
+        {
+          "id": "s3p2",
+          "kind": "opinion",
+          "relation": "main",
+          "position_id": "P21",
+          "sentences": [
+            {
+              "id": "d20",
+              "text": "{{support:P21}} took this view.",
+              "cites": [
+                "c24.1",
+                "c25.1",
+                "c26.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d21",
+              "text": "{{who:AZST2}} put it this way: “Family > deductible\" is going on a cross stitch above my fireplace”",
+              "cites": [
+                "c24.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s3p1",
+              "kind": "opinion",
+              "relation": "support",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d22",
+                  "text": "{{who:AANWQ}} added: “Family > deductible > dignity”",
+                  "cites": [
+                    "c25.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        }
+      ],
+      "position_ids": [
+        "P21"
+      ],
+      "stats_line": "three commenters",
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s4",
+      "kind": "theme",
+      "title": "“My dad is apparently still on the title and already…”",
+      "intro": [],
+      "points": [
+        {
+          "id": "s4p1",
+          "kind": "experience",
+          "relation": "main",
+          "position_id": "P12",
+          "sentences": [
+            {
+              "id": "d23",
+              "text": "{{support:P12}} took this view.",
+              "cites": [
+                "c63.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d24",
+              "text": "{{who:OP}} shared: “TL;DR: my dad is apparently still on the title and already told Jess yes, and the \"three accidents\" thing is my mom exaggerating.”",
+              "cites": [
+                "c63.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        }
+      ],
+      "position_ids": [
+        "P12"
+      ],
+      "stats_line": "one commenter",
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s5",
+      "kind": "facts",
+      "title": "Claims worth checking",
+      "intro": [],
+      "points": [
+        {
+          "id": "s5p2",
+          "kind": "fact_claim",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d25",
+              "text": "{{who:AKBK3}} claims: “And then OP's premium goes up for the next 3-5 years because Jess backs into a pole at a gas station.”",
+              "cites": [
+                "c22.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s5p1",
+              "kind": "opinion",
+              "relation": "dispute",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d26",
+                  "text": "{{who:AUMKW}} disputed this: “Fair, but you can't live your whole life worried about premiums.”",
+                  "cites": [
+                    "c23.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        },
+        {
+          "id": "s5p3",
+          "kind": "fact_claim",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d27",
+              "text": "{{who:ANJKI}} claims: “That still leaves one at-fault accident in a year, and she'd be driving 12 hours with a car full of festival friends.”",
+              "cites": [
+                "c15.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        },
+        {
+          "id": "s5p4",
+          "kind": "fact_claim",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d28",
+              "text": "{{who:AVGGW}} claims: “Gas money for 12 hours of driving isn't the same as covering a deductible.”",
+              "cites": [
+                "c51.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        },
+        {
+          "id": "s5p5",
+          "kind": "fact_claim",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d29",
+              "text": "{{who:AKPAA}} claims: “she's 24 with two accidents though”",
+              "cites": [
+                "c53.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        }
+      ],
+      "position_ids": [],
+      "stats_line": "4 claims · 1 disputed or corrected",
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s6",
+      "kind": "minority",
+      "title": "Other perspectives",
+      "intro": [],
+      "points": [
+        {
+          "id": "s6p2",
+          "kind": "opinion",
+          "relation": "main",
+          "position_id": "P4",
+          "sentences": [
+            {
+              "id": "d30",
+              "text": "A less common view came from {{count:P4}}.",
+              "cites": [
+                "c07.1",
+                "c14.1",
+                "c33.1",
+                "c42.1",
+                "c41.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d31",
+              "text": "{{who:AHA2T}} put it this way: “Per OP's update it's not just her car though.”",
+              "cites": [
+                "c07.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s6p1",
+              "kind": "opinion",
+              "relation": "support",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d32",
+                  "text": "{{who:AM34J}} added: “Per the update, in one of those \"accidents\" she got rear-ended at a red light.”",
+                  "cites": [
+                    "c14.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        },
+        {
+          "id": "s6p4",
+          "kind": "opinion",
+          "relation": "main",
+          "position_id": "P6",
+          "sentences": [
+            {
+              "id": "d33",
+              "text": "A less common view came from {{count:P6}}.",
+              "cites": [
+                "c03.1",
+                "c11.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d34",
+              "text": "{{who:AYSTI}} put it this way: “this is so real.”",
+              "cites": [
+                "c03.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s6p3",
+              "kind": "opinion",
+              "relation": "support",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d35",
+                  "text": "{{who:AE77Q}} added: “this thread became a legal advice sub real quick”",
+                  "cites": [
+                    "c11.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        },
+        {
+          "id": "s6p5",
+          "kind": "fact_claim",
+          "relation": "main",
+          "position_id": "P7",
+          "sentences": [
+            {
+              "id": "d36",
+              "text": "A less common view came from {{count:P7}}.",
+              "cites": [
+                "c22.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d37",
+              "text": "{{who:AKBK3}} said: “And then OP's premium goes up for the next 3-5 years because Jess backs into a pole at a gas station.”",
+              "cites": [
+                "c22.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        },
+        {
+          "id": "s6p6",
+          "kind": "opinion",
+          "relation": "main",
+          "position_id": "P8",
+          "sentences": [
+            {
+              "id": "d38",
+              "text": "A less common view came from {{count:P8}}.",
+              "cites": [
+                "c23.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d39",
+              "text": "{{who:AUMKW}} put it this way: “Fair, but you can't live your whole life worried about premiums.”",
+              "cites": [
+                "c23.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        }
+      ],
+      "position_ids": [
+        "P4",
+        "P6",
+        "P7",
+        "P8"
+      ],
+      "stats_line": "4 positions · 8 commenters",
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s7",
+      "kind": "op_updates",
+      "title": "Updates from the original poster",
+      "intro": [],
+      "points": [
+        {
+          "id": "s7p1",
+          "kind": "summary",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d40",
+              "text": "In an update, {{who:OP}} added: “ok wow, this blew up.”",
+              "cites": [
+                "post.4"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        },
+        {
+          "id": "s7p2",
+          "kind": "summary",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d41",
+              "text": "In an update, {{who:OP}} added: “TL;DR: my dad is apparently still on the title and already told Jess yes, and the \"three accidents\" thing is my mom exaggerating.”",
+              "cites": [
+                "c63.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        }
+      ],
+      "position_ids": [],
+      "stats_line": null,
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s8",
+      "kind": "wrap_up",
+      "title": "Where the thread landed",
+      "intro": [
+        {
+          "id": "d44",
+          "text": "This digest was put together offline, without an AI model, so it quotes commenters instead of summarizing them.",
+          "cites": [],
+          "signpost": true,
+          "generated": false,
+          "edited": false,
+          "flags": [],
+          "verdict": null
+        }
+      ],
+      "points": [
+        {
+          "id": "s8p1",
+          "kind": "summary",
+          "relation": "main",
+          "position_id": "P1",
+          "sentences": [
+            {
+              "id": "d42",
+              "text": "Overall, the view with the most support, from {{support:P1}}, was “Also \"family shares\" is what people say right before they…”",
+              "cites": [
+                "c02.1",
+                "c13.1",
+                "c17.1",
+                "c31.1",
+                "c08.1",
+                "c57.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        },
+        {
+          "id": "s8p2",
+          "kind": "summary",
+          "relation": "main",
+          "position_id": "P6",
+          "sentences": [
+            {
+              "id": "d43",
+              "text": "The main pushback, from {{count:P6}}, was “This is…”",
+              "cites": [
+                "c03.1",
+                "c11.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        }
+      ],
+      "position_ids": [
+        "P1",
+        "P2",
+        "P5"
+      ],
+      "stats_line": "3 positions · 19 commenters",
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    }
+  ],
+  "script": {
+    "style": "two_hosts",
+    "chapters": [
+      {
+        "id": "ch0",
+        "title": "Introduction",
+        "section_ids": [],
+        "segments": [
+          {
+            "id": "ch0g1",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v1",
+                "text": "This is an automatically generated digest of a Reddit discussion on r/AmItheAsshole, captured on December 1st.",
+                "cites": [],
+                "signpost": true,
+                "generated": true,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v2",
+                "text": "The post, titled “AITA for refusing to lend my car to my sister for her festival road trip,” went up on November 20th.",
+                "cites": [],
+                "signpost": true,
+                "generated": true,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v3",
+                "text": "It covers 65 comments.",
+                "cites": [],
+                "signpost": true,
+                "generated": true,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": true
+      },
+      {
+        "id": "ch1",
+        "title": "The story",
+        "section_ids": [
+          "s1"
+        ],
+        "segments": [
+          {
+            "id": "ch1g1",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v4",
+                "text": "Let's start with the situation.",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch1g2",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v5",
+                "text": "{{who:OP}} asks: “AITA for refusing to lend my car to my sister for her festival road trip?”",
+                "cites": [
+                  "post.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch1g3",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v6",
+                "text": "{{who:OP}} explains: “I (27F) have a 2019 hatchback that I've been paying off since I was 22.”",
+                "cites": [
+                  "post.2"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch1g4",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v7",
+                "text": "{{who:OP}} explains: “My sister \"Jess\" (24F) asked to borrow it for a long weekend at the end of the month so she and her friends can drive”",
+                "cites": [
+                  "post.3"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch2",
+        "title": "The verdicts",
+        "section_ids": [
+          "s2"
+        ],
+        "segments": [
+          {
+            "id": "ch2g1",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v8",
+                "text": "So what did people say about the verdicts?",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch2g2",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v9",
+                "text": "The verdict tally: {{tally}}.",
+                "cites": [
+                  "c02.1",
+                  "c13.1",
+                  "c17.1",
+                  "c21.1",
+                  "c27.1",
+                  "c31.1",
+                  "c38.1",
+                  "c39.1",
+                  "c49.1",
+                  "c52.1",
+                  "c57.1",
+                  "c59.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch2g3",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v10",
+                "text": "{{support:P1}} gave the verdict NTA, meaning not the A-hole.",
+                "cites": [
+                  "c02.1",
+                  "c13.1",
+                  "c17.1",
+                  "c31.1",
+                  "c08.1",
+                  "c57.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v11",
+                "text": "{{who:AFK5J}} explained: “Also \"family shares\" is what people say right before they ask for something they would never give you.”",
+                "cites": [
+                  "c02.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v12",
+                "text": "{{who:ANJKI}} added: “A rental with full coverage is the perfect answer here and she turned it down because her pride got hurt.”",
+                "cites": [
+                  "c13.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch2g4",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v13",
+                "text": "{{support:P2}} gave the verdict ESH, meaning everyone sucks here.",
+                "cites": [
+                  "c34.1",
+                  "c35.1",
+                  "c29.1",
+                  "c37.1",
+                  "c30.1",
+                  "c36.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v14",
+                "text": "{{who:A2PZJ}} explained: “Your dad shouldn't have promised your car without asking you, your mom shouldn't be inventing a third accident, and you left out that your dad”",
+                "cites": [
+                  "c34.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v15",
+                "text": "{{who:OP}} added: “I thought we took him off when I refinanced in 2023.”",
+                "cites": [
+                  "c35.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch2g5",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v16",
+                "text": "{{support:P5}} gave the verdict NAH, meaning no A-holes here.",
+                "cites": [
+                  "c38.1",
+                  "c44.1",
+                  "c45.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v17",
+                "text": "{{who:APZFJ}} explained: “Sounds like your dad made a promise without telling you, and you didn't know he was still on the title.”",
+                "cites": [
+                  "c38.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v18",
+                "text": "{{who:AQG3I}} added: “Sit down as a family: maybe Jess pays to be added to your insurance for the weekend and covers the deductible if anything happens, or”",
+                "cites": [
+                  "c44.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch2g6",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v19",
+                "text": "{{support:P3}} gave the verdict YTA, meaning you're the A-hole.",
+                "cites": [
+                  "c20.1",
+                  "c21.1",
+                  "c61.1",
+                  "c53.1",
+                  "c52.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v20",
+                "text": "{{who:APKBE}} explained: “YTA for making me read the whole first paragraph angry”",
+                "cites": [
+                  "c20.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v21",
+                "text": "{{who:AUMKW}} added: “Offering to pay \"half a rental\" is a power move and I think you know it.”",
+                "cites": [
+                  "c21.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch3",
+        "title": "“Family > deductible\" is going on a cross stitch above…”",
+        "section_ids": [
+          "s3"
+        ],
+        "segments": [
+          {
+            "id": "ch3g1",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v22",
+                "text": "So what did people say about “Family > deductible\" is going on a cross stitch above…”?",
+                "cites": [
+                  "c24.1",
+                  "c25.1",
+                  "c26.1"
+                ],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch3g2",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v23",
+                "text": "{{support:P21}} took this view.",
+                "cites": [
+                  "c24.1",
+                  "c25.1",
+                  "c26.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v24",
+                "text": "{{who:AZST2}} put it this way: “Family > deductible\" is going on a cross stitch above my fireplace”",
+                "cites": [
+                  "c24.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v25",
+                "text": "{{who:AANWQ}} added: “Family > deductible > dignity”",
+                "cites": [
+                  "c25.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch4",
+        "title": "“My dad is apparently still on the title and already…”",
+        "section_ids": [
+          "s4"
+        ],
+        "segments": [
+          {
+            "id": "ch4g1",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v26",
+                "text": "So what did people say about “My dad is apparently still on the title and already…”?",
+                "cites": [
+                  "c63.1"
+                ],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch4g2",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v27",
+                "text": "{{support:P12}} took this view.",
+                "cites": [
+                  "c63.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v28",
+                "text": "{{who:OP}} shared: “TL;DR: my dad is apparently still on the title and already told Jess yes, and the \"three accidents\" thing is my mom exaggerating.”",
+                "cites": [
+                  "c63.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch5",
+        "title": "Claims worth checking",
+        "section_ids": [
+          "s5"
+        ],
+        "segments": [
+          {
+            "id": "ch5g1",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v29",
+                "text": "So what did people say about claims worth checking?",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch5g2",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v30",
+                "text": "{{who:AKBK3}} claims: “And then OP's premium goes up for the next 3-5 years because Jess backs into a pole at a gas station.”",
+                "cites": [
+                  "c22.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v31",
+                "text": "{{who:AUMKW}} disputed this: “Fair, but you can't live your whole life worried about premiums.”",
+                "cites": [
+                  "c23.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch5g3",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v32",
+                "text": "{{who:ANJKI}} claims: “That still leaves one at-fault accident in a year, and she'd be driving 12 hours with a car full of festival friends.”",
+                "cites": [
+                  "c15.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch5g4",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v33",
+                "text": "{{who:AVGGW}} claims: “Gas money for 12 hours of driving isn't the same as covering a deductible.”",
+                "cites": [
+                  "c51.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch5g5",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v34",
+                "text": "{{who:AKPAA}} claims: “she's 24 with two accidents though”",
+                "cites": [
+                  "c53.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch6",
+        "title": "Other perspectives",
+        "section_ids": [
+          "s6"
+        ],
+        "segments": [
+          {
+            "id": "ch6g1",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v35",
+                "text": "So what did people say about other perspectives?",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch6g2",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v36",
+                "text": "A less common view came from {{count:P4}}.",
+                "cites": [
+                  "c07.1",
+                  "c14.1",
+                  "c33.1",
+                  "c42.1",
+                  "c41.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v37",
+                "text": "{{who:AHA2T}} put it this way: “Per OP's update it's not just her car though.”",
+                "cites": [
+                  "c07.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v38",
+                "text": "{{who:AM34J}} added: “Per the update, in one of those \"accidents\" she got rear-ended at a red light.”",
+                "cites": [
+                  "c14.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch6g3",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v39",
+                "text": "A less common view came from {{count:P6}}.",
+                "cites": [
+                  "c03.1",
+                  "c11.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v40",
+                "text": "{{who:AYSTI}} put it this way: “this is so real.”",
+                "cites": [
+                  "c03.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v41",
+                "text": "{{who:AE77Q}} added: “this thread became a legal advice sub real quick”",
+                "cites": [
+                  "c11.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch6g4",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v42",
+                "text": "A less common view came from {{count:P7}}.",
+                "cites": [
+                  "c22.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v43",
+                "text": "{{who:AKBK3}} said: “And then OP's premium goes up for the next 3-5 years because Jess backs into a pole at a gas station.”",
+                "cites": [
+                  "c22.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch6g5",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v44",
+                "text": "A less common view came from {{count:P8}}.",
+                "cites": [
+                  "c23.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v45",
+                "text": "{{who:AUMKW}} put it this way: “Fair, but you can't live your whole life worried about premiums.”",
+                "cites": [
+                  "c23.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch7",
+        "title": "Updates from the original poster",
+        "section_ids": [
+          "s7"
+        ],
+        "segments": [
+          {
+            "id": "ch7g1",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v46",
+                "text": "So what did people say about updates from the original poster?",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch7g2",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v47",
+                "text": "In an update, {{who:OP}} added: “ok wow, this blew up.”",
+                "cites": [
+                  "post.4"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch7g3",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v48",
+                "text": "In an update, {{who:OP}} added: “TL;DR: my dad is apparently still on the title and already told Jess yes, and the \"three accidents\" thing is my mom exaggerating.”",
+                "cites": [
+                  "c63.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch8",
+        "title": "Where the thread landed",
+        "section_ids": [
+          "s8"
+        ],
+        "segments": [
+          {
+            "id": "ch8g1",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v49",
+                "text": "Finally, where the thread landed.",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch8g2",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v50",
+                "text": "This digest was put together offline, without an AI model, so it quotes commenters instead of summarizing them.",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch8g3",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v51",
+                "text": "Overall, the view with the most support, from {{support:P1}}, was “Also \"family shares\" is what people say right before they…”",
+                "cites": [
+                  "c02.1",
+                  "c13.1",
+                  "c17.1",
+                  "c31.1",
+                  "c08.1",
+                  "c57.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch8g4",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v52",
+                "text": "The main pushback, from {{count:P6}}, was “This is…”",
+                "cites": [
+                  "c03.1",
+                  "c11.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch9",
+        "title": "Wrap-up",
+        "section_ids": [],
+        "segments": [
+          {
+            "id": "ch9g1",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v53",
+                "text": "That's the digest.",
+                "cites": [],
+                "signpost": true,
+                "generated": true,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v54",
+                "text": "Remember that it was put together automatically from a snapshot taken on December 1st, and that the most upvoted views are not necessarily correct.",
+                "cites": [],
+                "signpost": true,
+                "generated": true,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v55",
+                "text": "The full discussion, with every comment in context, is on Reddit.",
+                "cites": [],
+                "signpost": true,
+                "generated": true,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": true
+      }
+    ],
+    "stale": false,
+    "word_count": 869,
+    "target_words": 1200
+  },
+  "coverage_note": "Covers 65 comments, captured Dec 1, 2026. 1 was deleted or removed.",
+  "coverage": {
+    "captured": 65,
+    "reported": 65,
+    "with_content": 64,
+    "analyzed": 63,
+    "skipped_budget": 0,
+    "noise": 3,
+    "failed": 0,
+    "contributions": 66,
+    "deleted": 0,
+    "removed": 1,
+    "bots": 1,
+    "unexpanded_comments": 0,
+    "continue_threads": 0,
+    "partial": false,
+    "mode": "full",
+    "distinct_authors": 38,
+    "injections": 0
+  },
+  "sources": {
+    "post.1": {
+      "id": "post.1",
+      "comment_id": "post",
+      "author_key": "OP",
+      "kind": "question",
+      "summary": "Asks: “AITA for refusing to lend my car to my sister for her festival road trip?”",
+      "quote": "AITA for refusing to lend my car to my sister for her festival road trip?",
+      "excerpt": "Throwaway because my sister follows my main. I (27F) have a 2019 hatchback that I've been paying off since I was 22. It finally got paid off this spring and honestly it's the one adult thing in my life I have fully together lol. My sister \"Jess\" (24F) asked to borrow it for a long weekend at the end of the month so she and her friends can drive to a music festival. It's about 6 hours each way. Her own car has been \"in the shop\" since September. The problem: Jess has had two accidents in the last year. Nobody was hurt thank god, but both times it was a whole thing. So I said no. I did offer to pay for half of a rental so she could still go, because I'm not trying to ruin her weekend. She said a rental was \"insulting\" and that I obviously think she's a bad driver. I mean... yeah?? Now my…",
+      "score": 9412,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/",
+      "created_utc": 1795183380.0,
+      "is_op": true,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c02.1": {
+      "id": "c02.1",
+      "comment_id": "c02",
+      "author_key": "AFK5J",
+      "kind": "advice",
+      "summary": "Recommends: “Also \"family shares\" is what people say right before they ask for something they would never give you.”",
+      "quote": "Also \"family shares\" is what people say right before they ask for something they would never give you.",
+      "excerpt": "NTA. Your car, your insurance, your rules. She's had two accidents in a year and you STILL offered to pay for half a rental. That's honestly more generous than I'd be.\n\nAlso \"family shares\" is what people say right before they ask for something they would never give you.",
+      "score": 8214,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c02/",
+      "created_utc": 1795183920.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c13.1": {
+      "id": "c13.1",
+      "comment_id": "c13",
+      "author_key": "ANJKI",
+      "kind": "opinion",
+      "summary": "Argues: “A rental with full coverage is the perfect answer here and she turned it down because her pride got hurt.”",
+      "quote": "A rental with full coverage is the perfect answer here and she turned it down because her pride got hurt.",
+      "excerpt": "NTA. Two accidents in a year and she wants to take your car on a 12 hour round trip? Absolutely not. A rental with full coverage is the perfect answer here and she turned it down because her pride got hurt.",
+      "score": 3120,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c13/",
+      "created_utc": 1795184640.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c17.1": {
+      "id": "c17.1",
+      "comment_id": "c17",
+      "author_key": "AYV5W",
+      "kind": "opinion",
+      "summary": "Argues: “How DARE you not hand over your car to someone who's crashed twice in a year.”",
+      "quote": "How DARE you not hand over your car to someone who's crashed twice in a year.",
+      "excerpt": "YTA. How DARE you not hand over your car to someone who's crashed twice in a year. What's next, refusing to give her your house keys and your credit card too? Truly the villain of this story. /s\n\nSeriously though, offering to pay for half a rental is more than most siblings would do.",
+      "score": 2894,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c17/",
+      "created_utc": 1795184940.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c31.1": {
+      "id": "c31.1",
+      "comment_id": "c31",
+      "author_key": "AMABP",
+      "kind": "experience",
+      "summary": "Shares: “my brother totaled my car in 2019 and i'm STILL mad about it.”",
+      "quote": "my brother totaled my car in 2019 and i'm STILL mad about it.",
+      "excerpt": "nta. my brother totaled my car in 2019 and i'm STILL mad about it. my rule now: only lend money you can afford to loose, and never lend a car",
+      "score": 980,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c31/",
+      "created_utc": 1795186260.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c08.1": {
+      "id": "c08.1",
+      "comment_id": "c08",
+      "author_key": "AYXDH",
+      "kind": "claim",
+      "summary": "Says: “Dad co-signing five years ago doesn't mean he gets to hand out a car OP has made every single payment on.”",
+      "quote": "Dad co-signing five years ago doesn't mean he gets to hand out a car OP has made every single payment on.",
+      "excerpt": "Still NTA imo. Dad co-signing five years ago doesn't mean he gets to hand out a car OP has made every single payment on. And it's HER insurance that takes the hit if Jess wrecks it.",
+      "score": 760,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c08/",
+      "created_utc": 1795234080.0,
+      "is_op": false,
+      "depth": 2,
+      "expertise": null,
+      "evidence": null
+    },
+    "c57.1": {
+      "id": "c57.1",
+      "comment_id": "c57",
+      "author_key": "APBRV",
+      "kind": "opinion",
+      "summary": "Argues: “If she can afford a festival she can afford half a rental.”",
+      "quote": "If she can afford a festival she can afford half a rental.",
+      "excerpt": "NTA. Rental companies exist for exactly this reason. If she can afford a festival she can afford half a rental.",
+      "score": 640,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c57/",
+      "created_utc": 1795194180.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c03.1": {
+      "id": "c03.1",
+      "comment_id": "c03",
+      "author_key": "AYSTI",
+      "kind": "claim",
+      "summary": "Says: “this is so real.”",
+      "quote": "this is so real.",
+      "excerpt": "\"family shares\" is what people say right before they ask for something they would never give you\n\nthis is so real. notice mom isn't offering up HER car",
+      "score": 2207,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c03/",
+      "created_utc": 1795185780.0,
+      "is_op": false,
+      "depth": 1,
+      "expertise": null,
+      "evidence": null
+    },
+    "c11.1": {
+      "id": "c11.1",
+      "comment_id": "c11",
+      "author_key": "AE77Q",
+      "kind": "claim",
+      "summary": "Says: “this thread became a legal advice sub real quick”",
+      "quote": "this thread became a legal advice sub real quick",
+      "excerpt": "this thread became a legal advice sub real quick",
+      "score": 512,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c11/",
+      "created_utc": 1795234980.0,
+      "is_op": false,
+      "depth": 5,
+      "expertise": null,
+      "evidence": null
+    },
+    "post.2": {
+      "id": "post.2",
+      "comment_id": "post",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Explains: “I (27F) have a 2019 hatchback that I've been paying off since I was 22.”",
+      "quote": "I (27F) have a 2019 hatchback that I've been paying off since I was 22.",
+      "excerpt": "Throwaway because my sister follows my main. I (27F) have a 2019 hatchback that I've been paying off since I was 22. It finally got paid off this spring and honestly it's the one adult thing in my life I have fully together lol. My sister \"Jess\" (24F) asked to borrow it for a long weekend at the end of the month so she and her friends can drive to a music festival. It's about 6 hours each way. Her own car has been \"in the shop\" since September. The problem: Jess has had two accidents in the last year. Nobody was hurt thank god, but both times it was a whole thing. So I said no. I did offer to pay for half of a rental so she could still go, because I'm not trying to ruin her weekend. She said a rental was \"insulting\" and that I obviously think she's a bad driver. I mean... yeah?? Now my…",
+      "score": 9412,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/",
+      "created_utc": 1795183380.0,
+      "is_op": true,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "post.3": {
+      "id": "post.3",
+      "comment_id": "post",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Explains: “My sister \"Jess\" (24F) asked to borrow it for a long weekend at the end of the month so she and her friends can drive”",
+      "quote": "My sister \"Jess\" (24F) asked to borrow it for a long weekend at the end of the month so she and her friends can drive",
+      "excerpt": "Throwaway because my sister follows my main. I (27F) have a 2019 hatchback that I've been paying off since I was 22. It finally got paid off this spring and honestly it's the one adult thing in my life I have fully together lol. My sister \"Jess\" (24F) asked to borrow it for a long weekend at the end of the month so she and her friends can drive to a music festival. It's about 6 hours each way. Her own car has been \"in the shop\" since September. The problem: Jess has had two accidents in the last year. Nobody was hurt thank god, but both times it was a whole thing. So I said no. I did offer to pay for half of a rental so she could still go, because I'm not trying to ruin her weekend. She said a rental was \"insulting\" and that I obviously think she's a bad driver. I mean... yeah?? Now my…",
+      "score": 9412,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/",
+      "created_utc": 1795183380.0,
+      "is_op": true,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c21.1": {
+      "id": "c21.1",
+      "comment_id": "c21",
+      "author_key": "AUMKW",
+      "kind": "opinion",
+      "summary": "Argues: “Offering to pay \"half a rental\" is a power move and I think you know it.”",
+      "quote": "Offering to pay \"half a rental\" is a power move and I think you know it.",
+      "excerpt": "YTA, mildly. It's a car, she's your sister, and accidents happen, that's literally what insurance is for. Add her to your policy for the weekend and let her go. Offering to pay \"half a rental\" is a power move and I think you know it.",
+      "score": 412,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c21/",
+      "created_utc": 1795185360.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c27.1": {
+      "id": "c27.1",
+      "comment_id": "c27",
+      "author_key": "AOUPT",
+      "kind": "question",
+      "summary": "Asks: “INFO: Whose name is the car titled in, and whose name is on the insurance?”",
+      "quote": "INFO: Whose name is the car titled in, and whose name is on the insurance?",
+      "excerpt": "INFO: Whose name is the car titled in, and whose name is on the insurance? If your parents are on either one, this gets a lot more complicated.",
+      "score": 1544,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c27/",
+      "created_utc": 1795185840.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c38.1": {
+      "id": "c38.1",
+      "comment_id": "c38",
+      "author_key": "APZFJ",
+      "kind": "opinion",
+      "summary": "Argues: “Sounds like your dad made a promise without telling you, and you didn't know he was still on the title.”",
+      "quote": "Sounds like your dad made a promise without telling you, and you didn't know he was still on the title.",
+      "excerpt": "NTA. You offered a reasonable alternative and she turned it down. You don't owe anyone your car.\n\nEDIT: read the update. Changing to NAH honestly. Sounds like your dad made a promise without telling you, and you didn't know he was still on the title. That's a family miscommunication, not anyone being an AH. Talk to your dad.",
+      "score": 1610,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c38/",
+      "created_utc": 1795186500.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c39.1": {
+      "id": "c39.1",
+      "comment_id": "c39",
+      "author_key": "A3SHL",
+      "kind": "question",
+      "summary": "Asks: “Your car is going to sit in a parking lot all weekend and you're making your sister pay for a rental?”",
+      "quote": "Your car is going to sit in a parking lot all weekend and you're making your sister pay for a rental?",
+      "excerpt": "YTA. Your car is going to sit in a parking lot all weekend and you're making your sister pay for a rental? It's not like you need it.",
+      "score": 156,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c39/",
+      "created_utc": 1795186980.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c49.1": {
+      "id": "c49.1",
+      "comment_id": "c49",
+      "author_key": "AVGGW",
+      "kind": "question",
+      "summary": "Asks: “INFO: Has Jess offered to pay for anything?”",
+      "quote": "INFO: Has Jess offered to pay for anything?",
+      "excerpt": "INFO: Has Jess offered to pay for anything? Gas, insurance, the deductible if she wrecks it? Or is this a \"free car for the weekend\" situation?",
+      "score": 230,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c49/",
+      "created_utc": 1795187100.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c52.1": {
+      "id": "c52.1",
+      "comment_id": "c52",
+      "author_key": "AAJDF",
+      "kind": "advice",
+      "summary": "Recommends: “\"I don't want her driving it\" - she's 24, not 16.”",
+      "quote": "I don't want her driving it\" - she's 24, not 16.",
+      "excerpt": "YTA and kind of controlling. \"I don't want her driving it\" - she's 24, not 16. Your being dramatic. Let her live.",
+      "score": -12,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c52/",
+      "created_utc": 1795190580.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c59.1": {
+      "id": "c59.1",
+      "comment_id": "c59",
+      "author_key": "A2ASN",
+      "kind": "opinion",
+      "summary": "Argues: “And tell your mom she's welcome to lend Jess HER car.”",
+      "quote": "And tell your mom she's welcome to lend Jess HER car.",
+      "excerpt": "NTA. And tell your mom she's welcome to lend Jess HER car. Oh wait.",
+      "score": 410,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c59/",
+      "created_utc": 1795201380.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c34.1": {
+      "id": "c34.1",
+      "comment_id": "c34",
+      "author_key": "A2PZJ",
+      "kind": "opinion",
+      "summary": "Argues: “Your dad shouldn't have promised your car without asking you, your mom shouldn't be inventing a third accident, and you left out that your dad…”",
+      "quote": "Your dad shouldn't have promised your car without asking you, your mom shouldn't be inventing a third accident, and you left out that your dad",
+      "excerpt": "ESH after the update. Your dad shouldn't have promised your car without asking you, your mom shouldn't be inventing a third accident, and you left out that your dad is on the title, which is kind of a big detail. Honestly Jess is the least at fault here, she was told yes and then told no.",
+      "score": 2210,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c34/",
+      "created_utc": 1795230180.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c35.1": {
+      "id": "c35.1",
+      "comment_id": "c35",
+      "author_key": "OP",
+      "kind": "experience",
+      "summary": "Shares: “I thought we took him off when I refinanced in 2023.”",
+      "quote": "I thought we took him off when I refinanced in 2023.",
+      "excerpt": "I genuinely didn't know he was still on it, I swear. I thought we took him off when I refinanced in 2023.",
+      "score": 1180,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c35/",
+      "created_utc": 1795231080.0,
+      "is_op": true,
+      "depth": 1,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c29.1": {
+      "id": "c29.1",
+      "comment_id": "c29",
+      "author_key": "AOUPT",
+      "kind": "advice",
+      "summary": "Recommends: “Changing my vote to ESH: you should've checked before saying \"my name on everything,\" your dad shouldn't have promised your car without asking you, and…”",
+      "quote": "Changing my vote to ESH: you should've checked before saying \"my name on everything,\" your dad shouldn't have promised your car without asking you, and",
+      "excerpt": "Saw your update. Soooo it's not only your car lol. Changing my vote to ESH: you should've checked before saying \"my name on everything,\" your dad shouldn't have promised your car without asking you, and your mom shouldn't be inventing a third accident.",
+      "score": 980,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c29/",
+      "created_utc": 1795237380.0,
+      "is_op": false,
+      "depth": 2,
+      "expertise": null,
+      "evidence": null
+    },
+    "c37.1": {
+      "id": "c37.1",
+      "comment_id": "c37",
+      "author_key": "AGQWV",
+      "kind": "claim",
+      "summary": "Says: “Dad promised something that wasn't fully his to promise and now OP is the bad guy for not knowing about it.”",
+      "quote": "Dad promised something that wasn't fully his to promise and now OP is the bad guy for not knowing about it.",
+      "excerpt": "Yeah the update flips it for me too. Dad promised something that wasn't fully his to promise and now OP is the bad guy for not knowing about it.",
+      "score": 890,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c37/",
+      "created_utc": 1795231980.0,
+      "is_op": false,
+      "depth": 1,
+      "expertise": null,
+      "evidence": null
+    },
+    "c30.1": {
+      "id": "c30.1",
+      "comment_id": "c30",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Says: “In my defense I really did think he was off the title.”",
+      "quote": "In my defense I really did think he was off the title.",
+      "excerpt": "That's fair. In my defense I really did think he was off the title.",
+      "score": 744,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c30/",
+      "created_utc": 1795237680.0,
+      "is_op": true,
+      "depth": 3,
+      "expertise": null,
+      "evidence": null
+    },
+    "c36.1": {
+      "id": "c36.1",
+      "comment_id": "c36",
+      "author_key": "A2PZJ",
+      "kind": "opinion",
+      "summary": "Argues: “Still ESH for the rest of the family though, and I'd include dad in that.”",
+      "quote": "Still ESH for the rest of the family though, and I'd include dad in that.",
+      "excerpt": "Fair enough, honest mistake. Still ESH for the rest of the family though, and I'd include dad in that.",
+      "score": 640,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c36/",
+      "created_utc": 1795231380.0,
+      "is_op": false,
+      "depth": 2,
+      "expertise": null,
+      "evidence": null
+    },
+    "c44.1": {
+      "id": "c44.1",
+      "comment_id": "c44",
+      "author_key": "AQG3I",
+      "kind": "opinion",
+      "summary": "Argues: “Sit down as a family: maybe Jess pays to be added to your insurance for the weekend and covers the deductible if anything happens, or…”",
+      "quote": "Sit down as a family: maybe Jess pays to be added to your insurance for the weekend and covers the deductible if anything happens, or",
+      "excerpt": "NAH honestly. Your dad made a promise he shouldn't have, you didn't know about the title, and your sister just wants to go to her festival. Sit down as a family: maybe Jess pays to be added to your insurance for the weekend and covers the deductible if anything happens, or you all split a rental. Nobody needs to be the villain here.",
+      "score": 1320,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c44/",
+      "created_utc": 1795233780.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c45.1": {
+      "id": "c45.1",
+      "comment_id": "c45",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Says: “This is kind of where I'm landing too tbh.”",
+      "quote": "This is kind of where I'm landing too tbh.",
+      "excerpt": "This is kind of where I'm landing too tbh. Talking to my dad tonight.",
+      "score": 910,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c45/",
+      "created_utc": 1795234140.0,
+      "is_op": true,
+      "depth": 1,
+      "expertise": null,
+      "evidence": null
+    },
+    "c20.1": {
+      "id": "c20.1",
+      "comment_id": "c20",
+      "author_key": "APKBE",
+      "kind": "opinion",
+      "summary": "Argues: “YTA for making me read the whole first paragraph angry”",
+      "quote": "YTA for making me read the whole first paragraph angry",
+      "excerpt": "YTA for making me read the whole first paragraph angry",
+      "score": 421,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c20/",
+      "created_utc": 1795186980.0,
+      "is_op": false,
+      "depth": 1,
+      "expertise": null,
+      "evidence": null
+    },
+    "c61.1": {
+      "id": "c61.1",
+      "comment_id": "c61",
+      "author_key": "AV3IW",
+      "kind": "advice",
+      "summary": "Recommends: “You don't get to overrule him on a car he co-signed for just because you make the payments.”",
+      "quote": "You don't get to overrule him on a car he co-signed for just because you make the payments.",
+      "excerpt": "YTA after the update. Your dad is a co-owner and he already said yes. You don't get to overrule him on a car he co-signed for just because you make the payments.",
+      "score": 98,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c61/",
+      "created_utc": 1795237380.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c53.1": {
+      "id": "c53.1",
+      "comment_id": "c53",
+      "author_key": "AKPAA",
+      "kind": "fact_claim",
+      "summary": "Claims: “she's 24 with two accidents though”",
+      "quote": "she's 24 with two accidents though",
+      "excerpt": "she's 24 with two accidents though",
+      "score": 41,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c53/",
+      "created_utc": 1795190880.0,
+      "is_op": false,
+      "depth": 1,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c24.1": {
+      "id": "c24.1",
+      "comment_id": "c24",
+      "author_key": "AZST2",
+      "kind": "claim",
+      "summary": "Says: “\"Family > deductible\" is going on a cross stitch above my fireplace”",
+      "quote": "Family > deductible\" is going on a cross stitch above my fireplace",
+      "excerpt": "\"Family > deductible\" is going on a cross stitch above my fireplace",
+      "score": 1004,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c24/",
+      "created_utc": 1795188180.0,
+      "is_op": false,
+      "depth": 3,
+      "expertise": null,
+      "evidence": null
+    },
+    "c25.1": {
+      "id": "c25.1",
+      "comment_id": "c25",
+      "author_key": "AANWQ",
+      "kind": "claim",
+      "summary": "Says: “Family > deductible > dignity”",
+      "quote": "Family > deductible > dignity",
+      "excerpt": "Family > deductible > dignity",
+      "score": 822,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c25/",
+      "created_utc": 1795188480.0,
+      "is_op": false,
+      "depth": 4,
+      "expertise": null,
+      "evidence": null
+    },
+    "c26.1": {
+      "id": "c26.1",
+      "comment_id": "c26",
+      "author_key": "AP3O3",
+      "kind": "claim",
+      "summary": "Says: “please stop I'm at work”",
+      "quote": "please stop I'm at work",
+      "excerpt": "please stop I'm at work",
+      "score": 431,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c26/",
+      "created_utc": 1795188780.0,
+      "is_op": false,
+      "depth": 5,
+      "expertise": null,
+      "evidence": null
+    },
+    "c63.1": {
+      "id": "c63.1",
+      "comment_id": "c63",
+      "author_key": "OP",
+      "kind": "experience",
+      "summary": "Shares: “TL;DR: my dad is apparently still on the title and already told Jess yes, and the \"three accidents\" thing is my mom exaggerating.”",
+      "quote": "TL;DR: my dad is apparently still on the title and already told Jess yes, and the \"three accidents\" thing is my mom exaggerating.",
+      "excerpt": "Updated the post. TL;DR: my dad is apparently still on the title and already told Jess yes, and the \"three accidents\" thing is my mom exaggerating. Going to talk to him tonight. Thanks for all the replies, even the mean ones lol",
+      "score": 2380,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c63/",
+      "created_utc": 1795226580.0,
+      "is_op": true,
+      "depth": 0,
+      "expertise": null,
+      "evidence": "personal_experience"
+    },
+    "c22.1": {
+      "id": "c22.1",
+      "comment_id": "c22",
+      "author_key": "AKBK3",
+      "kind": "fact_claim",
+      "summary": "Claims: “And then OP's premium goes up for the next 3-5 years because Jess backs into a pole at a gas station.”",
+      "quote": "And then OP's premium goes up for the next 3-5 years because Jess backs into a pole at a gas station.",
+      "excerpt": "accidents happen, that's literally what insurance is for\n\nAnd then OP's premium goes up for the next 3-5 years because Jess backs into a pole at a gas station. Insurance isn't free money.",
+      "score": 690,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c22/",
+      "created_utc": 1795187580.0,
+      "is_op": false,
+      "depth": 1,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c23.1": {
+      "id": "c23.1",
+      "comment_id": "c23",
+      "author_key": "AUMKW",
+      "kind": "claim",
+      "summary": "Says: “Fair, but you can't live your whole life worried about premiums.”",
+      "quote": "Fair, but you can't live your whole life worried about premiums.",
+      "excerpt": "Fair, but you can't live your whole life worried about premiums. Family > deductible.",
+      "score": 205,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c23/",
+      "created_utc": 1795187880.0,
+      "is_op": false,
+      "depth": 2,
+      "expertise": null,
+      "evidence": null
+    },
+    "c15.1": {
+      "id": "c15.1",
+      "comment_id": "c15",
+      "author_key": "ANJKI",
+      "kind": "fact_claim",
+      "summary": "Claims: “That still leaves one at-fault accident in a year, and she'd be driving 12 hours with a car full of festival friends.”",
+      "quote": "That still leaves one at-fault accident in a year, and she'd be driving 12 hours with a car full of festival friends.",
+      "excerpt": "That still leaves one at-fault accident in a year, and she'd be driving 12 hours with a car full of festival friends. I wouldn't hand over my keys either. Rental is the answer.",
+      "score": 701,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c15/",
+      "created_utc": 1795237680.0,
+      "is_op": false,
+      "depth": 2,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c51.1": {
+      "id": "c51.1",
+      "comment_id": "c51",
+      "author_key": "AVGGW",
+      "kind": "fact_claim",
+      "summary": "Claims: “Gas money for 12 hours of driving isn't the same as covering a deductible.”",
+      "quote": "Gas money for 12 hours of driving isn't the same as covering a deductible.",
+      "excerpt": "Then NTA from me. Gas money for 12 hours of driving isn't the same as covering a deductible.",
+      "score": 302,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c51/",
+      "created_utc": 1795187700.0,
+      "is_op": false,
+      "depth": 2,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c07.1": {
+      "id": "c07.1",
+      "comment_id": "c07",
+      "author_key": "AHA2T",
+      "kind": "claim",
+      "summary": "Says: “Per OP's update it's not just her car though.”",
+      "quote": "Per OP's update it's not just her car though.",
+      "excerpt": "Your car, your insurance, your rules.\n\nPer OP's update it's not just her car though. Dad is on the title and he'd already said yes. That's a pretty big detail to leave out, even if it was by accident.",
+      "score": 1120,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c07/",
+      "created_utc": 1795233780.0,
+      "is_op": false,
+      "depth": 1,
+      "expertise": null,
+      "evidence": null
+    },
+    "c14.1": {
+      "id": "c14.1",
+      "comment_id": "c14",
+      "author_key": "AM34J",
+      "kind": "claim",
+      "summary": "Says: “Per the update, in one of those \"accidents\" she got rear-ended at a red light.”",
+      "quote": "Per the update, in one of those \"accidents\" she got rear-ended at a red light.",
+      "excerpt": "Per the update, in one of those \"accidents\" she got rear-ended at a red light. That's not her being a bad driver. I think people are being kinda harsh on Jess.",
+      "score": 640,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c14/",
+      "created_utc": 1795237380.0,
+      "is_op": false,
+      "depth": 1,
+      "expertise": null,
+      "evidence": null
+    },
+    "c33.1": {
+      "id": "c33.1",
+      "comment_id": "c33",
+      "author_key": "AHA2T",
+      "kind": "claim",
+      "summary": "Says: “funny you say that, read OP's update 👀”",
+      "quote": "funny you say that, read OP's update 👀",
+      "excerpt": "funny you say that, read OP's update 👀",
+      "score": 402,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c33/",
+      "created_utc": 1795240980.0,
+      "is_op": false,
+      "depth": 2,
+      "expertise": null,
+      "evidence": null
+    },
+    "c42.1": {
+      "id": "c42.1",
+      "comment_id": "c42",
+      "author_key": "AXGSK",
+      "kind": "claim",
+      "summary": "Says: “ok yeah that does change it.”",
+      "quote": "ok yeah that does change it.",
+      "excerpt": "ok yeah that does change it. I take it back partially, it's at least half dad's call",
+      "score": 211,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c42/",
+      "created_utc": 1795234380.0,
+      "is_op": false,
+      "depth": 3,
+      "expertise": null,
+      "evidence": null
+    },
+    "c41.1": {
+      "id": "c41.1",
+      "comment_id": "c41",
+      "author_key": "A3SHL",
+      "kind": "claim",
+      "summary": "Says: “Per the update it's literally also her dad's car, and he said yes.”",
+      "quote": "Per the update it's literally also her dad's car, and he said yes.",
+      "excerpt": "Per the update it's literally also her dad's car, and he said yes. So.",
+      "score": 198,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c41/",
+      "created_utc": 1795233780.0,
+      "is_op": false,
+      "depth": 2,
+      "expertise": null,
+      "evidence": null
+    },
+    "post.4": {
+      "id": "post.4",
+      "comment_id": "post",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Adds in an update: “ok wow, this blew up.”",
+      "quote": "ok wow, this blew up.",
+      "excerpt": "Throwaway because my sister follows my main. I (27F) have a 2019 hatchback that I've been paying off since I was 22. It finally got paid off this spring and honestly it's the one adult thing in my life I have fully together lol. My sister \"Jess\" (24F) asked to borrow it for a long weekend at the end of the month so she and her friends can drive to a music festival. It's about 6 hours each way. Her own car has been \"in the shop\" since September. The problem: Jess has had two accidents in the last year. Nobody was hurt thank god, but both times it was a whole thing. So I said no. I did offer to pay for half of a rental so she could still go, because I'm not trying to ruin her weekend. She said a rental was \"insulting\" and that I obviously think she's a bad driver. I mean... yeah?? Now my…",
+      "score": 9412,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/",
+      "created_utc": 1795183380.0,
+      "is_op": true,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c09.1": {
+      "id": "c09.1",
+      "comment_id": "c09",
+      "author_key": "A53LX",
+      "kind": "claim",
+      "summary": "Says: “Legally though a co-owner is a co-owner.”",
+      "quote": "Legally though a co-owner is a co-owner.",
+      "excerpt": "Legally though a co-owner is a co-owner. Morally I'm with you, but dad isn't wrong that he gets a say.",
+      "score": 433,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c09/",
+      "created_utc": 1795234380.0,
+      "is_op": false,
+      "depth": 3,
+      "expertise": null,
+      "evidence": null
+    },
+    "c10.1": {
+      "id": "c10.1",
+      "comment_id": "c10",
+      "author_key": "AOWJF",
+      "kind": "claim",
+      "summary": "Says: “In a lot of US states \"AND\" means both owners have to sign to sell it, but that's about selling, not about who's allowed to…”",
+      "quote": "In a lot of US states \"AND\" means both owners have to sign to sell it, but that's about selling, not about who's allowed to",
+      "excerpt": "Depends on whether the title says \"AND\" or \"OR\" between the names. In a lot of US states \"AND\" means both owners have to sign to sell it, but that's about selling, not about who's allowed to drive it. Not a lawyer, I just went through this exact thing with my ex's truck.",
+      "score": 389,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c10/",
+      "created_utc": 1795234740.0,
+      "is_op": false,
+      "depth": 4,
+      "expertise": null,
+      "evidence": null
+    },
+    "c32.1": {
+      "id": "c32.1",
+      "comment_id": "c32",
+      "author_key": "AQFFH",
+      "kind": "advice",
+      "summary": "Recommends: “same energy as \"never co-sign a loan\"”",
+      "quote": "same energy as \"never co-sign a loan",
+      "excerpt": "same energy as \"never co-sign a loan\"",
+      "score": 377,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c32/",
+      "created_utc": 1795186680.0,
+      "is_op": false,
+      "depth": 1,
+      "expertise": null,
+      "evidence": null
+    },
+    "c65.1": {
+      "id": "c65.1",
+      "comment_id": "c65",
+      "author_key": "APOB3",
+      "kind": "opinion",
+      "summary": "Argues: “Two accidents in a year = no car.”",
+      "quote": "Two accidents in a year = no car.",
+      "excerpt": "NTA. Two accidents in a year = no car. That's not punishment, that's just math.",
+      "score": 290,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c65/",
+      "created_utc": 1795204980.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c60.1": {
+      "id": "c60.1",
+      "comment_id": "c60",
+      "author_key": "AVHGY",
+      "kind": "opinion",
+      "summary": "Argues: “Dad promised the car without telling OP, mom is spreading a made-up third accident, and OP said \"my name on everything\" without checking.”",
+      "quote": "Dad promised the car without telling OP, mom is spreading a made-up third accident, and OP said \"my name on everything\" without checking.",
+      "excerpt": "ESH except Jess, honestly. Dad promised the car without telling OP, mom is spreading a made-up third accident, and OP said \"my name on everything\" without checking. Jess just did what her dad told her she could do.",
+      "score": 380,
+      "url": "https://www.reddit.com/r/AmItheAsshole/comments/aitacar/aita_for_refusing_to_lend_my_car_to/c60/",
+      "created_utc": 1795233780.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    }
+  },
+  "authors": {
+    "OP": {
+      "key": "OP",
+      "username": "throwaway_hatchback27",
+      "is_op": true,
+      "speakable": "throwaway hatchback 27",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/throwaway_hatchback27/"
+    },
+    "AYEO2": {
+      "key": "AYEO2",
+      "username": "AutoModerator",
+      "is_op": false,
+      "speakable": "Auto Moderator",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/AutoModerator/"
+    },
+    "AFK5J": {
+      "key": "AFK5J",
+      "username": "marigold_and_rust",
+      "is_op": false,
+      "speakable": "marigold and rust",
+      "descriptor": null,
+      "main": true,
+      "url": "https://www.reddit.com/user/marigold_and_rust/"
+    },
+    "AYSTI": {
+      "key": "AYSTI",
+      "username": "quietcartographer",
+      "is_op": false,
+      "speakable": "quietcartographer",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/quietcartographer/"
+    },
+    "AGJX7": {
+      "key": "AGJX7",
+      "username": "soupdumpling_supreme",
+      "is_op": false,
+      "speakable": "soupdumpling supreme",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/soupdumpling_supreme/"
+    },
+    "AHA2T": {
+      "key": "AHA2T",
+      "username": "pragmatic_pigeon",
+      "is_op": false,
+      "speakable": "pragmatic pigeon",
+      "descriptor": null,
+      "main": true,
+      "url": "https://www.reddit.com/user/pragmatic_pigeon/"
+    },
+    "AYXDH": {
+      "key": "AYXDH",
+      "username": "Kestrel_Ninefold",
+      "is_op": false,
+      "speakable": "Kestrel Ninefold",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/Kestrel_Ninefold/"
+    },
+    "A53LX": {
+      "key": "A53LX",
+      "username": "lemon_curd_enjoyer",
+      "is_op": false,
+      "speakable": "lemon curd enjoyer",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/lemon_curd_enjoyer/"
+    },
+    "AOWJF": {
+      "key": "AOWJF",
+      "username": "notalawyer_justdivorced",
+      "is_op": false,
+      "speakable": "notalawyer justdivorced",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/notalawyer_justdivorced/"
+    },
+    "AE77Q": {
+      "key": "AE77Q",
+      "username": "toastedwaffleiron",
+      "is_op": false,
+      "speakable": "toastedwaffleiron",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/toastedwaffleiron/"
+    },
+    "ACJO6": {
+      "key": "ACJO6",
+      "username": "Mx_Thistlewood",
+      "is_op": false,
+      "speakable": null,
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/Mx_Thistlewood/"
+    },
+    "ANJKI": {
+      "key": "ANJKI",
+      "username": "OrangeJuliusScissors",
+      "is_op": false,
+      "speakable": "Orange Julius Scissors",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/OrangeJuliusScissors/"
+    },
+    "AM34J": {
+      "key": "AM34J",
+      "username": "fennel_and_fog",
+      "is_op": false,
+      "speakable": "fennel and fog",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/fennel_and_fog/"
+    },
+    "AYV5W": {
+      "key": "AYV5W",
+      "username": "sardonic_sunflower",
+      "is_op": false,
+      "speakable": "sardonic sunflower",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/sardonic_sunflower/"
+    },
+    "AKPAA": {
+      "key": "AKPAA",
+      "username": "grumpy_gnocchi",
+      "is_op": false,
+      "speakable": "grumpy gnocchi",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/grumpy_gnocchi/"
+    },
+    "APKBE": {
+      "key": "APKBE",
+      "username": "basil_and_ham",
+      "is_op": false,
+      "speakable": "basil and ham",
+      "descriptor": null,
+      "main": true,
+      "url": "https://www.reddit.com/user/basil_and_ham/"
+    },
+    "AUMKW": {
+      "key": "AUMKW",
+      "username": "just_a_civil_engineer",
+      "is_op": false,
+      "speakable": "just a civil engineer",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/just_a_civil_engineer/"
+    },
+    "AKBK3": {
+      "key": "AKBK3",
+      "username": "hollyhock_hustle",
+      "is_op": false,
+      "speakable": "hollyhock hustle",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/hollyhock_hustle/"
+    },
+    "AZST2": {
+      "key": "AZST2",
+      "username": "tangerine_dreamboat",
+      "is_op": false,
+      "speakable": "tangerine dreamboat",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/tangerine_dreamboat/"
+    },
+    "AANWQ": {
+      "key": "AANWQ",
+      "username": "owl_in_a_raincoat",
+      "is_op": false,
+      "speakable": "owl in a raincoat",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/owl_in_a_raincoat/"
+    },
+    "AP3O3": {
+      "key": "AP3O3",
+      "username": "gremlin_accountant",
+      "is_op": false,
+      "speakable": "gremlin accountant",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/gremlin_accountant/"
+    },
+    "AOUPT": {
+      "key": "AOUPT",
+      "username": "nosy_neighbor_42",
+      "is_op": false,
+      "speakable": "nosy neighbor 42",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/nosy_neighbor_42/"
+    },
+    "AMABP": {
+      "key": "AMABP",
+      "username": "never_lend_a_car",
+      "is_op": false,
+      "speakable": "never lend a car",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/never_lend_a_car/"
+    },
+    "AQFFH": {
+      "key": "AQFFH",
+      "username": "pickled_tink",
+      "is_op": false,
+      "speakable": "pickled tink",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/pickled_tink/"
+    },
+    "A2PZJ": {
+      "key": "A2PZJ",
+      "username": "bramble_and_brine",
+      "is_op": false,
+      "speakable": "bramble and brine",
+      "descriptor": null,
+      "main": true,
+      "url": "https://www.reddit.com/user/bramble_and_brine/"
+    },
+    "AGQWV": {
+      "key": "AGQWV",
+      "username": "marzipan_mechanic",
+      "is_op": false,
+      "speakable": "marzipan mechanic",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/marzipan_mechanic/"
+    },
+    "APZFJ": {
+      "key": "APZFJ",
+      "username": "weatherbeaten_wren",
+      "is_op": false,
+      "speakable": "weatherbeaten wren",
+      "descriptor": null,
+      "main": true,
+      "url": "https://www.reddit.com/user/weatherbeaten_wren/"
+    },
+    "A3SHL": {
+      "key": "A3SHL",
+      "username": "mustard_seed_mike",
+      "is_op": false,
+      "speakable": "mustard seed mike",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/mustard_seed_mike/"
+    },
+    "AXGSK": {
+      "key": "AXGSK",
+      "username": "dovetail_joinery",
+      "is_op": false,
+      "speakable": "dovetail joinery",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/dovetail_joinery/"
+    },
+    "AQG3I": {
+      "key": "AQG3I",
+      "username": "coastal_cartwheel",
+      "is_op": false,
+      "speakable": "coastal cartwheel",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/coastal_cartwheel/"
+    },
+    "AFA7V": {
+      "key": "AFA7V",
+      "username": "kombucha_klaxon",
+      "is_op": false,
+      "speakable": "kombucha klaxon",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/kombucha_klaxon/"
+    },
+    "A4RGQ": {
+      "key": "A4RGQ",
+      "username": "ferret_logistics",
+      "is_op": false,
+      "speakable": "ferret logistics",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/ferret_logistics/"
+    },
+    "AUWZI": {
+      "key": "AUWZI",
+      "username": "starfruit_static",
+      "is_op": false,
+      "speakable": "starfruit static",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/starfruit_static/"
+    },
+    "AVGGW": {
+      "key": "AVGGW",
+      "username": "lantern_jaw_larry",
+      "is_op": false,
+      "speakable": "lantern jaw larry",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/lantern_jaw_larry/"
+    },
+    "AAJDF": {
+      "key": "AAJDF",
+      "username": "spicy_pretzel_queen",
+      "is_op": false,
+      "speakable": "spicy pretzel queen",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/spicy_pretzel_queen/"
+    },
+    "D4JTY": {
+      "key": "D4JTY",
+      "username": "[deleted]",
+      "is_op": false,
+      "speakable": null,
+      "descriptor": null,
+      "main": false,
+      "url": null
+    },
+    "APBRV": {
+      "key": "APBRV",
+      "username": "parsnip_parade",
+      "is_op": false,
+      "speakable": "parsnip parade",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/parsnip_parade/"
+    },
+    "A3XLD": {
+      "key": "A3XLD",
+      "username": "ok_but_why_tho",
+      "is_op": false,
+      "speakable": "ok but why tho",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/ok_but_why_tho/"
+    },
+    "A2ASN": {
+      "key": "A2ASN",
+      "username": "velvet_thunderclap",
+      "is_op": false,
+      "speakable": "velvet thunderclap",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/velvet_thunderclap/"
+    },
+    "AVHGY": {
+      "key": "AVHGY",
+      "username": "wintergreen_wombat",
+      "is_op": false,
+      "speakable": "wintergreen wombat",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/wintergreen_wombat/"
+    },
+    "AV3IW": {
+      "key": "AV3IW",
+      "username": "rhubarb_rumble",
+      "is_op": false,
+      "speakable": "rhubarb rumble",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/rhubarb_rumble/"
+    },
+    "AGG5B": {
+      "key": "AGG5B",
+      "username": "cinnamon_crossbow",
+      "is_op": false,
+      "speakable": "cinnamon crossbow",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/cinnamon_crossbow/"
+    },
+    "APOB3": {
+      "key": "APOB3",
+      "username": "drizzle_and_dash",
+      "is_op": false,
+      "speakable": "drizzle and dash",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/drizzle_and_dash/"
+    }
+  },
+  "positions": {
+    "P1": {
+      "id": "P1",
+      "label": "NTA — Also \"family shares\" is what people say right before they",
+      "statement": "NTA: Also \"family shares\" is what people say right before they ask for something they would never give you.",
+      "phrase": "a sizable minority",
+      "count_phrase": "about a dozen commenters",
+      "authors": 12,
+      "minority": false,
+      "theme_id": "T1"
+    },
+    "P2": {
+      "id": "P2",
+      "label": "ESH — Your dad shouldn't have promised your car without asking you",
+      "statement": "ESH: Your dad shouldn't have promised your car without asking you, your mom shouldn't be inventing a third accident, and you left out that your dad",
+      "phrase": "a handful of commenters",
+      "count_phrase": "five commenters",
+      "authors": 5,
+      "minority": true,
+      "theme_id": "T1"
+    },
+    "P3": {
+      "id": "P3",
+      "label": "YTA — YTA for making me read the whole first paragraph angry",
+      "statement": "YTA: YTA for making me read the whole first paragraph angry",
+      "phrase": "a handful of commenters",
+      "count_phrase": "five commenters",
+      "authors": 5,
+      "minority": true,
+      "theme_id": "T1"
+    },
+    "P4": {
+      "id": "P4",
+      "label": "Per OP's update it's not just her car though",
+      "statement": "Per OP's update it's not just her car though.",
+      "phrase": "a few commenters",
+      "count_phrase": "four commenters",
+      "authors": 4,
+      "minority": true,
+      "theme_id": "T1"
+    },
+    "P5": {
+      "id": "P5",
+      "label": "NAH — Sounds like your dad made a promise without telling you",
+      "statement": "NAH: Sounds like your dad made a promise without telling you, and you didn't know he was still on the title.",
+      "phrase": "a few commenters",
+      "count_phrase": "three commenters",
+      "authors": 3,
+      "minority": true,
+      "theme_id": "T1"
+    },
+    "P6": {
+      "id": "P6",
+      "label": "This is",
+      "statement": "this is so real.",
+      "phrase": "two commenters",
+      "count_phrase": "two commenters",
+      "authors": 2,
+      "minority": true,
+      "theme_id": "T1"
+    },
+    "P7": {
+      "id": "P7",
+      "label": "And then OP's premium goes up for the next 3-5",
+      "statement": "And then OP's premium goes up for the next 3-5 years because Jess backs into a pole at a gas station.",
+      "phrase": "one commenter",
+      "count_phrase": "one commenter",
+      "authors": 1,
+      "minority": true,
+      "theme_id": "T1"
+    },
+    "P8": {
+      "id": "P8",
+      "label": "But you can't live your whole life worried about premiums",
+      "statement": "Fair, but you can't live your whole life worried about premiums.",
+      "phrase": "one commenter",
+      "count_phrase": "one commenter",
+      "authors": 1,
+      "minority": true,
+      "theme_id": "T1"
+    },
+    "P12": {
+      "id": "P12",
+      "label": "My dad is apparently still on the title and already",
+      "statement": "TL;DR: my dad is apparently still on the title and already told Jess yes, and the \"three accidents\" thing is my mom exaggerating.",
+      "phrase": "one commenter",
+      "count_phrase": "one commenter",
+      "authors": 1,
+      "minority": false,
+      "theme_id": "T4"
+    },
+    "P21": {
+      "id": "P21",
+      "label": "Family > deductible\" is going on a cross stitch above",
+      "statement": "Family > deductible\" is going on a cross stitch above my fireplace",
+      "phrase": "a few commenters",
+      "count_phrase": "three commenters",
+      "authors": 3,
+      "minority": false,
+      "theme_id": "T13"
+    }
+  },
+  "verdict_tally": {
+    "NTA": 8,
+    "YTA": 4,
+    "ESH": 2,
+    "NAH": 2,
+    "INFO": 2
+  },
+  "content_notes": [],
+  "verification": {
+    "checked_at": "2026-12-04T09:22:59Z",
+    "judge": "skipped (offline mode)",
+    "sentences_checked": 99,
+    "errors": 0,
+    "warnings": 0,
+    "unsupported": 0,
+    "revised": 0,
+    "dropped": 0,
+    "whole_digest": [
+      {
+        "code": "length",
+        "severity": "info",
+        "message": "The script is 869 words, 28% off the target of 1200.",
+        "source": "check"
+      }
+    ],
+    "hold_audio": false,
+    "summary": "99 sentences checked; judge: skipped (offline mode); 0 errors, 0 warnings."
+  },
+  "cost": {
+    "usd": 0.0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "calls": 4,
+    "cached_calls": 0,
+    "by_stage": {
+      "extract": 0.0,
+      "consolidate": 0.0,
+      "write": 0.0,
+      "script": 0.0
+    }
+  },
+  "created_at": "2026-12-04T09:22:59Z",
+  "previous_snapshot_id": null,
+  "analysis_key": "304c7be5733df35bd77e1e7a03f9e09ca5ba5d0d856d6b60f1f18ea3f6b32d00",
+  "new_contribution_ids": []
+}

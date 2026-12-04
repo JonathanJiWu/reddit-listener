@@ -1,0 +1,9 @@
+/* The read-only demo: its note on each page, and the message for what needs the server. */
+.demo-note { border-color: var(--accent); background: var(--accent-weak); }
+.demo-toast {
+  position: fixed; left: 50%; bottom: 1.25rem; transform: translateX(-50%); z-index: 50;
+  width: max-content; max-width: calc(100vw - 2rem); padding: 0.7rem 1rem; border-radius: var(--radius);
+  background: var(--fg); color: var(--bg); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+.demo-toast a { color: inherit; font-weight: 600; }
+.demo-toast[hidden] { display: none; }
