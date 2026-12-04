@@ -6,6 +6,10 @@ You find a thread in the built-in browser, or paste or share a link. Reddit List
 
 It's a personal tool. It runs on your machine, keeps everything in a local folder, and never contacts Reddit itself. See [docs/PLAN.md](docs/PLAN.md) for the design and the reasoning behind it.
 
+**Try it:**
+- [The demo](https://jonathanjiwu.github.io/reddit-listener/) is a read-only copy of the web app with four made-up threads. You can read the digests and play the episodes. Capturing and making digests need your own copy (see the quick start).
+- [The Android app](https://github.com/JonathanJiWu/reddit-listener/releases/latest) is on the releases page.
+
 ## How it works
 
 1. **Capture.** The thread is fetched with your logged-in Reddit session and uploaded to the app: by a small extension in your desktop browser, or by the Android app's built-in browser, which runs the same capture code. A JSON file saved from reddit.com works too. Reddit no longer serves thread data to anonymous clients, so this is the reliable path.
@@ -71,7 +75,9 @@ The app does everything the web app does, against the same server:
 
 Digests, edits, favorite subreddits and listening positions are shared with the web app, so you can start on one and carry on with the other.
 
-**Get it.** Build it (below), or download the `reddit-listener-debug-apk` artifact from the latest CI run. Install it with `adb install app-debug.apk`, or open the file on the phone and allow the install. It needs Android 8.0 or newer.
+**Get it.** Download `reddit-listener-0.1.0.apk` from the [latest release](https://github.com/JonathanJiWu/reddit-listener/releases/latest) and open it on the phone. The first time, Android asks you to allow installs from your browser or file manager. It needs Android 8.0 or newer. The release notes give the file's SHA-256 checksum and the signing certificate's fingerprint, so you can check what you downloaded.
+
+There are two other ways to get it: build it yourself (below), or download the `reddit-listener-debug-apk` artifact from any CI run. The debug build installs as a separate app, next to the release.
 
 **Pair it with your server:**
 1. Start the server so the phone can reach it, on the same Wi-Fi or over Tailscale. Use your computer's address:
@@ -146,6 +152,7 @@ listener eval [NAME...] [--engine heuristic|claude] [--baseline summary.json]
 listener tts setup [--quality small|standard|high] | tts voices | tts test [--voice V] [--text T]
 listener doctor                                     check the setup
 listener token [--rotate device|feed]               the extension token and the feed URL
+listener demo-site FOLDER [--base-path PATH]        the read-only demo, as static files
 ```
 
 Settings come from environment variables or a `.env` file. [.env.example](.env.example) lists them all.
@@ -186,6 +193,14 @@ node --test android/app/src/test/js/android-runner.test.cjs   # the Android app'
 ```
 
 To look at the Android screens without a phone, `LISTENER_SCREENS=/tmp/screens ./gradlew testDebugUnitTest --tests '*ScreenTourTest*'` (in `android/`) renders the main ones to PNG files: a phone in light and dark, and a tablet.
+
+The demo is made by `listener demo-site`, which needs the `dev` extra. It digests four golden threads with the offline engine, voices them with Kokoro when it's set up, and saves every page the web app shows for them. Links are relative, and whatever needs the server shows a note instead. The demo is served from the `gh-pages` branch. To update it:
+
+```sh
+git worktree add ../gh-pages gh-pages
+listener demo-site ../gh-pages --base-path /reddit-listener/
+cd ../gh-pages && git add -A && git commit -m "Update the demo" && git push
+```
 
 The API is described by example: the server's tests compare its responses with `contracts/api/*.json`, and the Android tests decode the same files. After a deliberate API change, rewrite them with `UPDATE_CONTRACT=1 pytest tests/test_api.py`, then run the Android tests.
 

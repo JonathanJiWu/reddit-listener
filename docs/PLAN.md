@@ -954,7 +954,7 @@ These figures are only rough. Phase 0 replaces them with measured numbers from t
 
 ## Implementation status
 
-*Updated 3 December 2026.* The decisions in §13 were made as follows:
+*Updated 4 December 2026.* The decisions in §13 were made as follows:
 
 - A personal tool.
 - No Data API app: capture runs in the browser (the extension, and the Android app's built-in browser), with file import as a fallback.
@@ -968,7 +968,7 @@ These figures are only rough. Phase 0 replaces them with measured numbers from t
 | 1. Personal MVP | Done: the capture extension and file import, the API and background worker, the web flow (paste → capture → preflight → progress → digest with sources → player → download), SQLite and local files, and verification (programmatic checks, plus judge flags with Claude) |
 | 2. Trust and editing | Done: sentence sources in the reading view and the synced transcript, inline editing with re-checks and versions, section regeneration, segment-level audio caching, length, focus, naming and coverage options, preflight estimates, coverage notes and incremental refresh ("what's new") |
 | 3. Podcast polish | Mostly done: the private RSS feed with chapters and transcripts, two-host mode (content lines must cite sources, banter is limited by the prompt), voice choice, a pronunciation lexicon, the intro and outro, and a PWA share target. Not done: playlists, and Safari packaging of the extension. |
-| 3b. Two platforms | Done: API v1 with phone pairing and per-device tokens; listening positions synced through the server; the web Browse page and the extension's "Digest this thread" button; the Android app with the built-in browser and capture, every screen of the web flow (home, browse, link check, preflight, progress, digest review and editing, library, player, settings), background playback with a sleep timer, downloads, job notifications and layouts for wide screens. Not done: a capture test on a real phone in CI (the flow tests run on the JVM), and iOS. |
+| 3b. Two platforms | Done: API v1 with phone pairing and per-device tokens; listening positions synced through the server; the web Browse page and the extension's "Digest this thread" button; the Android app with the built-in browser and capture, every screen of the web flow (home, browse, link check, preflight, progress, digest review and editing, library, player, settings), background playback with a sleep timer, downloads, job notifications and layouts for wide screens. Release 0.1.0 has a signed APK. Not done: a test on a physical phone (the flow tests run on the JVM), and iOS. |
 | 4. Public | Not started; it needs Reddit's permission (§2) |
 
 Changes from the plan that came out of building it:
@@ -984,4 +984,5 @@ Changes from the plan that came out of building it:
 
   They now run in CI with the rest of the tests.
 - The **screen renders** showed the Android app still using Material's default purple tones for selected tabs, chips and switches, and gray boxes where the web app has bordered panels. The theme now maps every color role to the web app's CSS tokens, and a shared `Panel` matches the web's `.panel`.
+- A **read-only demo** shows the web app without a server, and without real Reddit content. `listener demo-site` digests four golden threads with the offline engine, voices them with Kokoro, and saves the pages as static files for GitHub Pages. Forms and the other server calls show a note instead.
 

@@ -7,6 +7,7 @@
     listener tts setup|voices|test        download the Kokoro voice model, list voices, try one
     listener doctor                       check ffmpeg, voices, the analysis engine and the data folder
     listener token [--rotate device|feed] show the extension token and the private feed URL
+    listener demo-site FOLDER             build the read-only demo: static files, for GitHub Pages
 
 Configuration comes from environment variables (see .env.example).
 """
@@ -389,6 +390,26 @@ def cmd_token(args: argparse.Namespace, settings: Settings) -> int:
     return 0
 
 
+# -------------------------------------------------------------------- demo
+def cmd_demo_site(args: argparse.Namespace, settings: Settings) -> int:
+    from listener.demo_site import DemoSiteError, build_demo_site
+
+    models = Path(args.voice_models).expanduser() if args.voice_models else settings.models_dir
+    try:
+        site = build_demo_site(Path(args.out), golden_dir=Path(args.golden) if args.golden else None,
+                               models_dir=models, tts=args.tts, base_path=args.base_path,
+                               log=(lambda _msg: None) if args.quiet else print)
+    except DemoSiteError as exc:
+        _err(str(exc))
+        return 1
+    for problem in site.missing:
+        _err(f"A link didn't load: {problem}")
+    voices = ", ".join(site.voices) or "no voice"
+    print(f"Wrote {_plural(site.pages, 'page')} and {_plural(site.files, 'file')} ({site.size / 1e6:.1f} MB) "
+          f"to {site.out_dir}: {_plural(len(site.digests), 'digest')}, spoken with {voices}.")
+    return 1 if site.missing else 0
+
+
 # ------------------------------------------------------------------ parser
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="listener", description="Reddit threads as digests and podcast episodes.")
@@ -456,6 +477,15 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("token", help="show the extension token and the private feed URL")
     p.add_argument("--rotate", choices=["device", "feed"], help="replace a token (the old one stops working)")
     p.set_defaults(func=cmd_token)
+
+    p = sub.add_parser("demo-site", help="build the read-only demo: static files, for GitHub Pages")
+    p.add_argument("out", metavar="FOLDER", help="where to write it: a new folder, or one an earlier build wrote")
+    p.add_argument("--base-path", default="/", help="where it's served from, e.g. /reddit-listener/ (default /)")
+    p.add_argument("--tts", default="auto", choices=["auto", "kokoro", "espeak", "tone"])
+    p.add_argument("--voice-models", help="folder with the Kokoro files (default: the data folder's models)")
+    p.add_argument("--golden", help="folder with the golden threads (default evals/golden)")
+    p.add_argument("--quiet", action="store_true")
+    p.set_defaults(func=cmd_demo_site)
     return parser
 
 
