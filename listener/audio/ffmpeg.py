@@ -10,10 +10,14 @@ Both passes run on audio upsampled to 96 kHz: loudnorm reports the sample peak o
 it is given, and a limiter at 24 kHz leaves inter-sample peaks up to 2 dB above its
 ceiling. The encoded MP3 is measured, and encoded again with more headroom if the
 codec pushed its true peak over the ceiling.
+
+Resampling uses libsoxr when ffmpeg has it. Some builds leave it out (Homebrew's, for
+one), and those use ffmpeg's own resampler.
 """
 
 from __future__ import annotations
 
+import functools
 import json
 import math
 import re
@@ -108,8 +112,24 @@ def measure_loudness(path: Path) -> Loudness:
     )
 
 
+@functools.lru_cache(maxsize=None)
+def _has_soxr(binary: str) -> bool:
+    """Whether this ffmpeg can resample with libsoxr: try it on a moment of silence."""
+    cmd = [binary, "-hide_banner", "-nostdin", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", "0.05",
+           "-af", "aresample=48000:resampler=soxr", "-f", "null", "-"]
+    try:
+        return subprocess.run(cmd, capture_output=True, timeout=60, check=False).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+
+
+def _resample(rate: int) -> str:
+    """The aresample filter for `rate`, with libsoxr when this ffmpeg has it."""
+    return f"aresample={rate}" + (":resampler=soxr" if _has_soxr(ffmpeg_binary()) else "")
+
+
 def _upsample() -> str:
-    return f"aresample={OVERSAMPLE_RATE}:resampler=soxr,"
+    return _resample(OVERSAMPLE_RATE) + ","
 
 
 def _limiter(ceiling_db: float) -> str:
@@ -166,7 +186,7 @@ def normalize_and_encode(wav: Path, mp3: Path, *, bitrate: str = "96k", sample_r
 
     def encode(chain: str) -> str:
         report["encodes"] += 1
-        return run_ffmpeg(["-y", "-i", str(wav), "-af", f"{chain},aresample={sample_rate}:resampler=soxr",
+        return run_ffmpeg(["-y", "-i", str(wav), "-af", f"{chain},{_resample(sample_rate)}",
                            "-ac", "1", "-ar", str(sample_rate), "-c:a", "libmp3lame", "-b:a", bitrate,
                            "-map_metadata", "-1", "-id3v2_version", "0", "-write_xing", "1",
                            "-f", "mp3", str(mp3)])

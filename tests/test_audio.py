@@ -335,6 +335,28 @@ def test_speed_no_chime_lexicon_basename_and_bitrate(tmp_path):
     assert abs(result.loudness_lufs + 16) <= 1.0
 
 
+def test_the_soxr_check_agrees_with_how_ffmpeg_was_built():
+    from listener.audio import ffmpeg
+
+    binary = ffmpeg.ffmpeg_binary()
+    version = subprocess.run([binary, "-hide_banner", "-version"], capture_output=True, text=True, check=True).stdout
+    assert ffmpeg._has_soxr(binary) == ("--enable-libsoxr" in version)
+
+
+def test_rendering_works_with_an_ffmpeg_without_libsoxr(tmp_path, monkeypatch):
+    from listener.audio import ffmpeg
+
+    monkeypatch.setattr(ffmpeg, "_has_soxr", lambda binary: False)  # like Homebrew's build
+    commands: list[list[str]] = []
+    run = ffmpeg.run_ffmpeg
+    monkeypatch.setattr(ffmpeg, "run_ffmpeg", lambda args, **kw: commands.append(args) or run(args, **kw))
+    result = render_episode(_short_spec(), tmp_path, engine=ToneEngine(), cache_dir=tmp_path / "cache")
+    filters = [args[args.index("-af") + 1] for args in commands if "-af" in args]
+    assert any("aresample=96000" in f for f in filters) and not any("soxr" in f for f in filters)
+    assert abs(result.loudness_lufs + 16) <= 1.0
+    assert result.true_peak_db <= -1.0
+
+
 def test_unknown_voice_fails_before_synthesis(tmp_path):
     with pytest.raises(TTSError, match="Unknown tone voice"):
         render_episode(_short_spec(voices={"host_b": "af_heart"}), tmp_path / "out", engine=ToneEngine(),
