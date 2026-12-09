@@ -168,6 +168,11 @@ test("visible mode: comment permalink pages set focus_comment_id; the page's ?so
 
 test("visible mode: a page without a thread is an error", () => {
   assert.throws(() => capture("<html><body><p>Nothing here</p></body></html>"), (err) => err instanceof Core.CaptureError && /Couldn't find a Reddit thread/.test(err.message));
+  // Reddit's block pages say why there's no thread.
+  for (const page of ["<html><body><h1>Prove your humanity</h1><p>Complete the challenge below.</p></body></html>",
+    "<html><body><p>You've been blocked by network security.</p></body></html>"]) {
+    assert.throws(() => capture(page), (err) => err.code === "visible_failed" && err.message === Core.BLOCKED_MESSAGE);
+  }
   assert.throws(() => Core.captureVisible({ pageUrl: PAGE_URL }), Core.CaptureError);
 });
 

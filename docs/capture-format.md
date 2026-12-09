@@ -95,15 +95,17 @@ The extension injects `bridge.js` into the Listener app's pages. By default the 
 // page → extension
 window.postMessage({ source: "reddit-listener-app", type: "ping", requestId }, location.origin)
 window.postMessage({ source: "reddit-listener-app", type: "capture", requestId, url,
-                     options: { maxComments: 2000, mode: "full" } }, location.origin)
+                     options: { maxComments: 2000 } }, location.origin)   // mode: "full" | "visible" is optional
 
 // extension → page
 { source: "reddit-listener-extension", type: "pong", requestId, version, configured, backendMatches }
 { source: "reddit-listener-extension", type: "capture-progress", requestId,
   phase: "opening" | "fetching" | "expanding" | "uploading", comments, requests, message }
 { source: "reddit-listener-extension", type: "capture-result", requestId,
-  ok: true, snapshotId, preflightUrl }        // or { ok: false, error }
+  ok: true, snapshotId, preflightUrl }        // or { ok: false, error, code? }
 ```
+
+Without `options.mode`, the extension's own Mode setting applies. The app asks for `"visible"` only when the user picks that fallback after a refusal. A failed result carries the capture's error `code` when there is one: `"refused"` means Reddit refused the requests (not logged in, or blocked), so the comments the page shows may still be readable.
 
 Rules:
 

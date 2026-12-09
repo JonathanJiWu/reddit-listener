@@ -320,7 +320,9 @@ async function runJob(job) {
     finishJob(job, Object.assign({ ok: true }, saved));
     if (job.openWhenDone) await openPreflight(job, saved.preflightUrl);
   } catch (err) {
-    finishJob(job, { ok: false, error: job.cancelled ? TEXT.cancelled : errorText(err) });
+    const failure = { ok: false, error: job.cancelled ? TEXT.cancelled : errorText(err) };
+    if (!job.cancelled && err && typeof err.code === "string") failure.code = err.code;
+    finishJob(job, failure);
   } finally {
     await closeOpenedTab(job);
     if (activeJob === job) activeJob = null;
@@ -574,9 +576,12 @@ function handlePagePort(port) {
         page.resolve(blob);
         break;
       }
-      case "error":
-        page.reject(new UserError(msg.code === "cancelled" ? TEXT.cancelled : String(msg.error || "The capture failed.")));
+      case "error": {
+        const err = new UserError(msg.code === "cancelled" ? TEXT.cancelled : String(msg.error || "The capture failed."));
+        if (typeof msg.code === "string") err.code = msg.code; // "refused" lets the app offer a visible capture
+        page.reject(err);
         break;
+      }
       default:
         break; // heartbeat
     }

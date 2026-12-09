@@ -38,6 +38,25 @@ def _store(app) -> Store:
     return app.state.ctx.store
 
 
+def test_static_links_change_whenever_a_static_file_does(client, tmp_path):
+    from listener.web.app import asset_version
+
+    page = client.get("/").text
+    assert f"/static/style.css?v={asset_version()}" in page and f"/static/app.js?v={asset_version()}" in page
+    (tmp_path / "app.js").write_text("one")
+    first = asset_version(tmp_path)
+    assert asset_version(tmp_path) == first
+    (tmp_path / "app.js").write_text("two")
+    assert asset_version(tmp_path) != first
+
+
+def test_the_stylesheet_keeps_hidden_buttons_hidden(client):
+    # `button { display: inline-flex }` beats the browser's own [hidden] rule, so without this
+    # the job page's "Continue" link and the capture page's fallback button always showed.
+    css = client.get("/static/style.css").text
+    assert re.search(r"\[hidden\]\s*\{\s*display:\s*none\s*!important;?\s*\}", css)
+
+
 def _csrf(client) -> str:
     html = client.get("/").text
     return re.search(r'name="csrf-token" content="([^"]+)"', html).group(1)

@@ -46,6 +46,11 @@
   const DEFAULT_SORT = "confidence";
   const CANONICAL_ORIGIN = "https://www.reddit.com";
   const REFUSED_MESSAGE = "Reddit refused the request — are you logged in?";
+  const BLOCKED_MESSAGE = "Reddit is blocking this browser: it showed its “blocked by network security” or " +
+    "“prove your humanity” page instead of the thread. Open reddit.com in this browser, log in and complete any " +
+    "check it shows, then try again. Reddit often blocks VPNs.";
+  // Phrases on the pages Reddit shows instead of a thread when it blocks a browser or a network.
+  const BLOCK_PAGE_RE = /blocked by network security|blocked due to a network policy|prove your humanity/i;
   const CANCELLED_MESSAGE = "Capture cancelled.";
 
   const REDDIT_HOST_RE = /^(?:(?:www|old|new|np|m|i|amp|sh)\.)?reddit\.com$/;
@@ -310,6 +315,19 @@
     }
   }
 
+  /** Whether a refused response is Reddit's block page (HTML), rather than a plain refusal. */
+  async function looksLikeBlockPage(res) {
+    if (!/html|text\/plain/i.test(headerValue(res.headers, "content-type") || "")) {
+      discardBody(res);
+      return false;
+    }
+    try {
+      return BLOCK_PAGE_RE.test(String(await res.text()).slice(0, 500000));
+    } catch (_) {
+      return false;
+    }
+  }
+
   function discardBody(res) {
     try {
       if (res && res.body && typeof res.body.cancel === "function") res.body.cancel().catch(() => {});
@@ -521,8 +539,9 @@
           continue;
         }
         if (status === 401 || status === 403 || looksLikeLoginPage(res)) {
-          discardBody(res);
-          throw new CaptureError(REFUSED_MESSAGE, "refused", { status });
+          const blocked = await looksLikeBlockPage(res);
+          lastRequestEnd = now();
+          throw new CaptureError(blocked ? BLOCKED_MESSAGE : REFUSED_MESSAGE, "refused", { status });
         }
         if (!(status >= 200 && status < 300)) {
           discardBody(res);
@@ -1265,6 +1284,9 @@
     const target = parseThreadUrl(pageUrl || "");
     if (doc.querySelector("shreddit-post, shreddit-comment")) return scrapeNewReddit(doc, pageUrl, target);
     if (doc.querySelector(".thing.link, .thing.comment")) return scrapeOldReddit(doc, pageUrl, target);
+    if (doc.body && BLOCK_PAGE_RE.test(String(doc.body.textContent || ""))) {
+      throw new CaptureError(BLOCKED_MESSAGE, "visible_failed");
+    }
     throw new CaptureError("Couldn't find a Reddit thread on this page.", "visible_failed");
   }
 
@@ -1303,6 +1325,7 @@
     MAX_RETRIES,
     SORTS,
     REFUSED_MESSAGE,
+    BLOCKED_MESSAGE,
     CANCELLED_MESSAGE,
     CaptureError,
     parseThreadUrl,

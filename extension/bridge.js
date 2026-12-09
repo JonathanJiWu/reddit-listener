@@ -9,7 +9,10 @@
  *   bridge -> page   { source: "reddit-listener-extension", type: "pong", requestId, version, configured, backendMatches }
  *                    { source: "reddit-listener-extension", type: "capture-progress", requestId, phase, comments, requests, message }
  *                    { source: "reddit-listener-extension", type: "capture-result", requestId, ok: true, snapshotId, preflightUrl }
- *                    { source: "reddit-listener-extension", type: "capture-result", requestId, ok: false, error }
+ *                    { source: "reddit-listener-extension", type: "capture-result", requestId, ok: false, error, code? }
+ *
+ * `code` is the capture's error code when it has one: "refused" means Reddit refused the
+ * requests (not logged in, or blocked), so a visible-mode capture may still work.
  *
  * Only messages from this window, from this page's own origin, with the app's source tag are
  * read. Captures are forwarded only when this page's origin is the backend configured in the
@@ -156,7 +159,8 @@
 
     function handleCapture(msg) {
       const requestId = msg.requestId;
-      const fail = (error) => post({ type: "capture-result", requestId, ok: false, error });
+      const fail = (error, code) =>
+        post(Object.assign({ type: "capture-result", requestId, ok: false, error }, typeof code === "string" && code ? { code } : {}));
       if (msg.error) {
         fail(msg.error);
         return;
@@ -201,7 +205,7 @@
               settled = true;
               done();
               if (m.ok) post({ type: "capture-result", requestId, ok: true, snapshotId: m.snapshotId, preflightUrl: m.preflightUrl });
-              else fail(typeof m.error === "string" && m.error ? m.error : "The capture failed.");
+              else fail(typeof m.error === "string" && m.error ? m.error : "The capture failed.", m.code);
               try {
                 port.disconnect();
               } catch (_) {

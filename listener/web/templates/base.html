@@ -8,8 +8,8 @@
   <meta name="csrf-token" content="{{ csrf }}">
   <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
   <link rel="manifest" href="/manifest.webmanifest">
-  <link rel="stylesheet" href="/static/style.css?v={{ version }}">
-  <script src="/static/app.js?v={{ version }}" defer></script>
+  <link rel="stylesheet" href="/static/style.css?v={{ asset_version }}">
+  <script src="/static/app.js?v={{ asset_version }}" defer></script>
   {% block head %}{% endblock %}
 </head>
 <body>

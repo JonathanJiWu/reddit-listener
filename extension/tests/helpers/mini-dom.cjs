@@ -148,6 +148,10 @@ class Document extends Node {
     return this.children[0] || null;
   }
 
+  get body() {
+    return this.querySelector("body");
+  }
+
   getElementById(id) {
     return this.querySelectorAll("*").find((el) => el.getAttribute("id") === id) || null;
   }

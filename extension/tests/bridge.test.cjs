@@ -246,6 +246,16 @@ test("a failed capture is relayed as ok: false with the background's message", a
   ]);
 });
 
+test("a failure's code is relayed, so the app can offer a visible-mode capture after a refusal", async () => {
+  const s = setup();
+  s.send(app({ type: "capture", requestId: "c1", url: "https://www.reddit.com/comments/abc123" }));
+  await tick();
+  s.runtime.ports[0].emit({ type: "result", ok: false, error: "Reddit refused the request — are you logged in?", code: "refused" });
+  assert.deepEqual(s.replies(), [
+    { source: "reddit-listener-extension", type: "capture-result", requestId: "c1", ok: false, error: "Reddit refused the request — are you logged in?", code: "refused" },
+  ]);
+});
+
 test("if the extension goes away mid-capture the page gets an error instead of waiting forever", async () => {
   const s = setup();
   s.send(app({ type: "capture", requestId: "c1", url: "https://www.reddit.com/comments/abc123" }));

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Reddit Listener Capture",
   "short_name": "Listener Capture",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Captures a Reddit thread in your logged-in browser and sends it to your own Reddit Listener app.",
   "minimum_chrome_version": "116",
   "icons": {

@@ -31,6 +31,7 @@
       <option value="20000">20,000 comments</option>
     </select>
     <button type="button" id="ext-start" class="primary" disabled>Capture with the extension</button>
+    <button type="button" id="ext-visible" hidden>Capture only the comments on the page</button>
   </div>
   <p class="hint">The extension opens the thread in your browser, expands the “more replies” links and sends
     the result here. It never sends your Reddit login.</p>
@@ -55,4 +56,4 @@
   {% endif %}
 </section>
 {% endblock %}
-{% block scripts %}<script src="/static/capture.js?v={{ version }}" defer></script>{% endblock %}
+{% block scripts %}<script src="/static/capture.js?v={{ asset_version }}" defer></script>{% endblock %}

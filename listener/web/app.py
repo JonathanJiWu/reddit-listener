@@ -9,6 +9,7 @@ own logged-in browser (`POST /api/captures`) or as an uploaded file.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import re
@@ -55,6 +56,14 @@ from listener.web.security import PasswordMiddleware, csrf_token, same_origin, t
 log = logging.getLogger("listener.web")
 HERE = Path(__file__).parent
 router = APIRouter()
+
+
+def asset_version(directory: Path = HERE / "static") -> str:
+    """A short hash of the static files, for their `?v=` (so an update never runs cached scripts)."""
+    digest = hashlib.sha256()
+    for path in sorted(p for p in directory.rglob("*") if p.is_file()):
+        digest.update(path.relative_to(directory).as_posix().encode() + b"\0" + path.read_bytes() + b"\0")
+    return digest.hexdigest()[:12]
 
 
 # ===================================================================== app
@@ -107,6 +116,7 @@ def create_app(settings: Settings | None = None, *, store: Store | None = None, 
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(HERE / "templates"),
                              autoescape=jinja2.select_autoescape(["html", "xml"]), trim_blocks=True,
                              lstrip_blocks=True)
+    env.globals["asset_version"] = asset_version()
     templates = Jinja2Templates(env=env)
     _register_filters(env)
     app.state.ctx = Context(base, store, worker, templates)

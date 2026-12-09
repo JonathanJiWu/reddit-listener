@@ -267,6 +267,20 @@ test("HTTP 403 or 401 stops the capture: 'Reddit refused the request — are you
   assert.equal(fake.calls.length, 3);
 });
 
+test("Reddit's block page (HTTP 403 with its HTML) says so, instead of asking about the login", async () => {
+  const page = "<html><body><h1>Whoa there!</h1><p>You've been blocked by network security.</p></body></html>";
+  const blocked = F.createFakeReddit(() => F.respond(page, { status: 403, headers: { "Content-Type": "text/html; charset=utf-8" } }));
+  await assert.rejects(capture(blocked), (err) => err.code === "refused" && err.message === Core.BLOCKED_MESSAGE);
+  assert.match(Core.BLOCKED_MESSAGE, /log in and complete any check/);
+  const captcha = F.createFakeReddit(() => F.respond("<p>Prove your humanity</p>", { status: 403, headers: { "content-type": "text/html" } }));
+  await assert.rejects(capture(captcha), (err) => err.message === Core.BLOCKED_MESSAGE);
+  // A refusal in JSON, or an HTML page without those words, stays a plain refusal.
+  const json = F.createFakeReddit(() => F.respond({ message: "Forbidden", error: 403 }, { status: 403, headers: { "content-type": "application/json" } }));
+  await assert.rejects(capture(json), (err) => err.code === "refused" && err.message === Core.REFUSED_MESSAGE);
+  const other = F.createFakeReddit(() => F.respond("<p>Forbidden</p>", { status: 403, headers: { "content-type": "text/html" } }));
+  await assert.rejects(capture(other), (err) => err.message === Core.REFUSED_MESSAGE);
+});
+
 test("a redirect to the login page counts as refused; other failures of the first fetch explain themselves", async () => {
   const login = F.createFakeReddit(() => ({ status: 200, body: "<html>log in</html>", redirected: true, url: "https://www.reddit.com/login/?dest=x" }));
   await assert.rejects(capture(login), (err) => err.message === Core.REFUSED_MESSAGE);

@@ -57,7 +57,7 @@ listener import evals/golden/aita_car.thread
 
 Then open the link it prints and press **Make the digest**.
 
-To update, run `git pull`, then the same `pip install -e '.[kokoro]'`. The next start upgrades the database in place, after saving a copy next to it (`data/listener.sqlite3.v<old version>.bak`). [CHANGELOG.md](CHANGELOG.md) says what changed.
+To update, run `git pull`, then the same `pip install -e '.[kokoro]'`. The next start upgrades the database in place, after saving a copy next to it (`data/listener.sqlite3.v<old version>.bak`). If you use the capture extension, also click the reload icon on its card in `chrome://extensions`: the browser can keep running the old version, even after a restart, until you do. [CHANGELOG.md](CHANGELOG.md) says what changed.
 
 ### Capture extension
 

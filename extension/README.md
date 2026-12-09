@@ -13,7 +13,7 @@ Plain JavaScript, no build step, no dependencies. Chrome and Edge 116 or later; 
 3. Click **Load unpacked** and choose this `extension/` folder.
 4. Pin **Reddit Listener** to the toolbar if you want the button visible.
 
-After changing any file here, click the reload icon on the extension's card.
+After changing or updating any file here (a `git pull` counts), click the reload icon on the extension's card. Until you do, the browser can keep running the old background script, even after a restart.
 
 ## Set up
 

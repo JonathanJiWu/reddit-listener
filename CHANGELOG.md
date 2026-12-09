@@ -7,6 +7,7 @@ The first release: the web app, the capture extension and the Android app.
 ### The web app
 
 - Capture a thread with the extension, which uses your logged-in browser, or import a JSON file saved from reddit.com. Thread, comment, `/s/` share and `redd.it` links all work.
+- If Reddit refuses the extension's requests, the capture page offers to capture just the comments the page shows. Reddit's “blocked by network security” and “prove your humanity” pages get a message of their own.
 - Browse your subreddits, suggestions and recently captured threads.
 - Preflight shows the coverage, a time and cost estimate, and the options: length, narrator or two hosts, who gets named, an optional focus and the comment budget.
 - Jobs run in the background with live progress, cancel and retry, and resume after a restart.
@@ -30,7 +31,7 @@ The first release: the web app, the capture extension and the Android app.
 
 ### Known limits
 
-- Capture is tested against a simulated Reddit, not yet against reddit.com itself.
+- Capture is tested against a simulated Reddit. On reddit.com itself it has only been tried from a cloud server, which Reddit blocks; the extension recognises the block page and says so. A logged-in capture from a home connection hasn't been tried yet.
 - The Claude engine's requests follow the current API documentation, but no full digest has been run against the live API yet. The cost estimates come from published prices.
 - The Android app's tests run on a computer (Robolectric). It hasn't been run on a physical phone yet.
 - The extension isn't in the browser stores yet, so you load it unpacked.
