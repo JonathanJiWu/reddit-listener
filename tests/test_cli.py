@@ -91,6 +91,21 @@ def test_tokens(cli, capsys):
     assert first.splitlines()[-1] == second.splitlines()[-1]  # the feed URL didn't change
 
 
+def test_a_database_from_a_newer_version_is_refused(cli, capsys):
+    import sqlite3
+
+    from listener.store import SCHEMA_VERSION
+
+    assert main(["token"]) == 0
+    conn = sqlite3.connect(cli.db_path)
+    conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION + 1}")
+    conn.close()
+    capsys.readouterr()
+    assert main(["token"]) == 1
+    captured = capsys.readouterr()
+    assert "newer version of Reddit Listener" in captured.err and "Extension token" not in captured.out
+
+
 def test_tts_commands(cli, capsys, tmp_path):
     assert main(["tts", "voices", "--engine", "tone"]) == 0
     assert "tone-mid" in capsys.readouterr().out

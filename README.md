@@ -57,6 +57,8 @@ listener import evals/golden/aita_car.thread
 
 Then open the link it prints and press **Make the digest**.
 
+To update, run `git pull`, then the same `pip install -e '.[kokoro]'`. The next start upgrades the database in place, after saving a copy next to it (`data/listener.sqlite3.v<old version>.bak`). [CHANGELOG.md](CHANGELOG.md) says what changed.
+
 ### Capture extension
 
 Load `extension/` as an unpacked extension in Chrome or Edge (`chrome://extensions` → Developer mode → Load unpacked). Paste the device token from the app's **Settings** page into the extension. [extension/README.md](extension/README.md) has the details, plus Firefox notes.

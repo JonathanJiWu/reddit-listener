@@ -68,7 +68,7 @@ def available_engines(models_dir: str | os.PathLike[str] | None = None) -> list[
     model = find_model(models_dir)
     kokoro_ok = KokoroEngine.available(models_dir)
     if not kokoro_installed():
-        detail = "kokoro-onnx is not installed: pip install 'reddit-listener[kokoro]'"
+        detail = "kokoro-onnx is not installed: in the project folder, run pip install -e '.[kokoro]'"
     elif kokoro_ok and model is not None:
         size_mb = model.stat().st_size / 1_000_000
         detail = f"{model.name} ({size_mb:.0f} MB) in {models_dir}"

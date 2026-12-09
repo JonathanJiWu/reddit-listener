@@ -10,11 +10,20 @@ import json
 import shutil
 import sqlite3
 import threading
+from collections.abc import Callable
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterator
 
 from listener.util import iso, new_id, new_token
+
+# The schema's version, kept in the database file (PRAGMA user_version). To change the schema:
+# edit SCHEMA (what a new database gets), add MIGRATIONS[n] that brings a version n - 1
+# database up to date, and raise SCHEMA_VERSION to n. Opening an older database copies it to
+# `<name>.v<old>.bak`, then, in one transaction with foreign keys off, runs the missing steps in
+# order and adds the tables and indexes of SCHEMA that it lacks. So a step only changes what
+# exists (columns, data); use add_column(), which skips a table that isn't there yet.
+SCHEMA_VERSION = 1
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS threads (
@@ -151,8 +160,37 @@ CREATE TABLE IF NOT EXISTS playback (
 );
 """
 
+Migration = Callable[[sqlite3.Connection], None]
+# MIGRATIONS[n] upgrades a version n - 1 database to version n. Version 0 is a database from
+# before versions were recorded (0.1.0 and earlier): it has version 1's tables, or most of them.
+MIGRATIONS: dict[int, Migration] = {}
+
 ACTIVE_JOB_STATES = ("queued", "running", "cancelling")
 FINISHED_JOB_STATES = ("done", "failed", "cancelled")
+
+
+class SchemaError(Exception):
+    """The database file can't be used by this version of the app."""
+
+
+def add_column(conn: sqlite3.Connection, table: str, column: str, definition: str) -> None:
+    """ALTER TABLE … ADD COLUMN, for a migration step: skipped if the table doesn't exist yet
+    (SCHEMA creates it with the column) or already has the column."""
+    columns = {row[1] for row in conn.execute(f"PRAGMA table_info({table})")}
+    if columns and column not in columns:
+        conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
+
+
+def _statements(script: str) -> list[str]:
+    """The statements of an SQL script, one by one (executescript would end the transaction)."""
+    out, pending = [], ""
+    for piece in script.split(";"):
+        pending += piece + ";"
+        if sqlite3.complete_statement(pending):
+            if pending.strip(" \t\n;"):
+                out.append(pending.strip())
+            pending = ""
+    return out
 
 
 def _row(row: sqlite3.Row | None) -> dict[str, Any] | None:
@@ -176,9 +214,73 @@ class Store:
         self._lock = threading.RLock()
         self._conn = sqlite3.connect(self.db_path, check_same_thread=False, isolation_level=None, timeout=30)
         self._conn.row_factory = sqlite3.Row
-        self._conn.execute("PRAGMA foreign_keys = ON")
-        self._conn.execute("PRAGMA journal_mode = WAL")
-        self._conn.executescript(SCHEMA)
+        try:
+            self._conn.execute("PRAGMA foreign_keys = ON")
+            self._conn.execute("PRAGMA journal_mode = WAL")
+            self._upgrade()
+        except BaseException:
+            self._conn.close()
+            raise
+
+    def _upgrade(self) -> None:
+        """Create a new database's tables, or bring an older database up to SCHEMA_VERSION.
+
+        One transaction does it all, so an upgrade that fails leaves the file as it was."""
+        conn = self._conn
+        version = self._version()
+        if version == SCHEMA_VERSION:
+            return
+        has_tables = conn.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' LIMIT 1").fetchone()
+        steps = [n for n in range(version + 1, SCHEMA_VERSION + 1) if n in MIGRATIONS] if has_tables else []
+        if steps:
+            self.backup(self.db_path.with_name(f"{self.db_path.name}.v{version}.bak"))
+            # Off so that a step can rebuild a table without ON DELETE CASCADE emptying its children;
+            # foreign_key_check below makes sure the references still hold.
+            conn.execute("PRAGMA foreign_keys = OFF")
+        try:
+            conn.execute("BEGIN IMMEDIATE")
+            try:
+                version = self._version()  # another process may have upgraded it meanwhile
+                if version > SCHEMA_VERSION:
+                    raise SchemaError(
+                        f"{self.db_path} was last used by a newer version of Reddit Listener (database "
+                        f"version {version}; this version reads up to {SCHEMA_VERSION}). Update Reddit "
+                        "Listener, or set LISTENER_DATA_DIR to a different folder.")
+                for n in steps:
+                    if n > version:
+                        MIGRATIONS[n](conn)
+                for statement in _statements(SCHEMA):  # the tables and indexes still missing
+                    conn.execute(statement)
+                broken = conn.execute("PRAGMA foreign_key_check").fetchone() if steps else None
+                if broken:
+                    raise SchemaError(f"Upgrading {self.db_path} would break a reference in the table "
+                                      f"{broken[0]}; nothing was changed.")
+                conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+            except BaseException:
+                conn.execute("ROLLBACK")
+                raise
+            conn.execute("COMMIT")
+        finally:
+            conn.execute("PRAGMA foreign_keys = ON")
+
+    def _version(self) -> int:
+        return self._conn.execute("PRAGMA user_version").fetchone()[0]
+
+    @property
+    def schema_version(self) -> int:
+        with self._lock:
+            return self._version()
+
+    def backup(self, path: Path) -> Path:
+        """A consistent copy of the database at `path` (replaced if it exists)."""
+        path.unlink(missing_ok=True)
+        with self._lock:
+            target = sqlite3.connect(path)
+            try:
+                self._conn.backup(target)
+            finally:
+                target.close()
+        return path
 
     def close(self) -> None:
         with self._lock:

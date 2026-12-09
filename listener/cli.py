@@ -27,6 +27,7 @@ from typing import Any
 
 from listener import __version__
 from listener.config import Settings, get_settings, load_dotenv
+from listener.store import SchemaError
 
 LOCAL_HOSTS = ("127.0.0.1", "localhost", "::1")
 
@@ -362,7 +363,8 @@ def cmd_doctor(args: argparse.Namespace, settings: Settings) -> int:
             jobs = len(store.list_jobs(active_only=True))
             threads, digests = len(store.list_threads()), len(store.list_digests(limit=100_000))
             row(True, "library", f"{_plural(threads, 'thread')}, {_plural(digests, 'digest')}, "
-                                 f"{_plural(jobs, 'job')} waiting or running")
+                                 f"{_plural(jobs, 'job')} waiting or running (database version "
+                                 f"{store.schema_version})")
         finally:
             store.close()
     except Exception as exc:  # noqa: BLE001 - report anything that stops the database from opening
@@ -499,5 +501,8 @@ def main(argv: list[str] | None = None) -> int:
     settings = get_settings()
     try:
         return int(args.func(args, settings) or 0)
+    except SchemaError as exc:  # the data folder is from a newer version, or couldn't be upgraded
+        _err(str(exc))
+        return 1
     except KeyboardInterrupt:
         return 130

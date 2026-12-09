@@ -1,11 +1,13 @@
 """Download the Kokoro model files (`listener tts setup`) and report what is installed.
 
 Files are streamed to `<name>.part` and renamed when complete, an interrupted download
-resumes where it stopped, and files that are already complete are skipped.
+resumes where it stopped, and files that are already complete are skipped. Each file's
+SHA-256 is checked before it's put in place or reused, so a damaged download is caught.
 """
 
 from __future__ import annotations
 
+import hashlib
 import http.client
 import os
 import urllib.error
@@ -14,7 +16,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from listener.tts.base import TTSError
-from listener.tts.kokoro import KNOWN_SIZES, MODEL_FILES, VOICES_FILE, file_is_complete, find_model
+from listener.tts.kokoro import KNOWN_SHA256, KNOWN_SIZES, MODEL_FILES, VOICES_FILE, file_is_complete, find_model
 
 BASE_URL = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 QUALITIES = {
@@ -31,11 +33,13 @@ Progress = Callable[[int, int, str], None]  # (bytes done, bytes total or 0, fil
 
 def download_models(models_dir: str | os.PathLike[str], quality: str = "standard",
                     progress: Progress | None = None, *, base_url: str = BASE_URL,
-                    timeout: float = 60.0) -> list[Path]:
+                    timeout: float = 60.0, checksums: dict[str, str] | None = None) -> list[Path]:
     """Download the model for `quality` ("small", "standard" or "high") plus the voice pack.
 
     Returns the paths of both files. Raises TTSError if a download fails; run it again to
     resume. `progress(done_bytes, total_bytes, file_name)` is called as data arrives.
+    `checksums` maps file names to SHA-256 (default: the published files' when `base_url`
+    is the official one). A file that doesn't match is deleted, so the next run starts over.
     """
     if quality not in QUALITIES:
         raise TTSError(f"Unknown quality {quality!r}; choose one of {', '.join(QUALITIES)}")
@@ -43,12 +47,33 @@ def download_models(models_dir: str | os.PathLike[str], quality: str = "standard
     models_dir.mkdir(parents=True, exist_ok=True)
     if not base_url.endswith("/"):
         base_url += "/"
-    known_sizes = KNOWN_SIZES if base_url == BASE_URL else {}
+    official = base_url == BASE_URL
+    known_sizes = KNOWN_SIZES if official else {}
+    if checksums is None:
+        checksums = KNOWN_SHA256 if official else {}
     paths = []
     for name in (QUALITIES[quality], VOICES_FILE):
         paths.append(_download(base_url + name, models_dir / name, known_sizes.get(name),
-                               progress, timeout))
+                               checksums.get(name), progress, timeout))
     return paths
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for block in iter(lambda: fh.read(_CHUNK), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _finish(part: Path, dest: Path, sha256: str | None) -> Path:
+    """Put a complete download in place, once its checksum matches (when it's known)."""
+    if sha256 is not None and _sha256(part) != sha256:
+        part.unlink()
+        raise TTSError(f"The download of {dest.name} is damaged: it doesn't match the published file. "
+                       "It was deleted, so run setup again to download it afresh.")
+    os.replace(part, dest)
+    return dest
 
 
 def _request(url: str, *, method: str = "GET", start: int = 0) -> urllib.request.Request:
@@ -67,16 +92,18 @@ def _remote_size(url: str, timeout: float) -> int | None:
         return None
 
 
-def _download(url: str, dest: Path, expected: int | None, progress: Progress | None,
-              timeout: float) -> Path:
+def _download(url: str, dest: Path, expected: int | None, sha256: str | None,
+              progress: Progress | None, timeout: float) -> Path:
     name = dest.name
     if expected is None and dest.is_file():
         expected = _remote_size(url, timeout)
     if dest.is_file() and (dest.stat().st_size == expected if expected is not None
                            else dest.stat().st_size > 0):
-        if progress:
-            progress(dest.stat().st_size, dest.stat().st_size, name)
-        return dest
+        if sha256 is None or _sha256(dest) == sha256:
+            if progress:
+                progress(dest.stat().st_size, dest.stat().st_size, name)
+            return dest
+        dest.unlink()  # the right size but damaged: download it again
 
     part = dest.with_name(dest.name + ".part")
     have = part.stat().st_size if part.is_file() else 0
@@ -84,15 +111,14 @@ def _download(url: str, dest: Path, expected: int | None, progress: Progress | N
         part.unlink()
         have = 0
     if expected is not None and have == expected:
-        os.replace(part, dest)  # finished earlier but was never renamed
-        return dest
+        return _finish(part, dest, sha256)  # finished earlier but was never renamed
 
     try:
         resp = urllib.request.urlopen(_request(url, start=have), timeout=timeout)
     except urllib.error.HTTPError as exc:
         if exc.code == 416 and have:  # the range starts past the end: start over
             part.unlink()
-            return _download(url, dest, expected, progress, timeout)
+            return _download(url, dest, expected, sha256, progress, timeout)
         raise TTSError(f"Downloading {name} failed: HTTP {exc.code} {exc.reason} ({url})") from exc
     except (urllib.error.URLError, OSError, http.client.HTTPException) as exc:
         reason = getattr(exc, "reason", exc)
@@ -126,8 +152,7 @@ def _download(url: str, dest: Path, expected: int | None, progress: Progress | N
     if (total and have != total) or (expected is not None and have != expected):
         raise TTSError(f"Downloading {name} stopped after {have} of {total or expected} bytes. "
                        "Run setup again to resume.")
-    os.replace(part, dest)
-    return dest
+    return _finish(part, dest, sha256)
 
 
 def model_status(models_dir: str | os.PathLike[str]) -> dict:

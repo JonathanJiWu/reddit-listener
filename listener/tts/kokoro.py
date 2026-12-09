@@ -26,6 +26,13 @@ KNOWN_SIZES = {
     "kokoro-v1.0.int8.onnx": 92_361_271,
     "voices-v1.0.bin": 28_214_398,
 }
+# Their SHA-256, which `listener tts setup` checks after a download and before reusing a file.
+KNOWN_SHA256 = {
+    "kokoro-v1.0.onnx": "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5",
+    "kokoro-v1.0.fp16.onnx": "c1610a859f3bdea01107e73e50100685af38fff88f5cd8e5c56df109ec880204",
+    "kokoro-v1.0.int8.onnx": "6e742170d309016e5891a994e1ce1559c702a2ccd0075e67ef7157974f6406cb",
+    "voices-v1.0.bin": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+}
 SAMPLE_RATE = 24000
 SETUP_HINT = "Run `listener tts setup` to download them."
 
@@ -110,8 +117,8 @@ class KokoroEngine(TTSEngine):
             if model is None or not file_is_complete(self.voices_path):
                 raise TTSError(self._missing_files_message())
             if not kokoro_installed():
-                raise TTSError("kokoro-onnx is not installed. Install it with "
-                               "`pip install 'reddit-listener[kokoro]'` (or `pip install kokoro-onnx`).")
+                raise TTSError("kokoro-onnx is not installed. In the project folder, run "
+                               "`pip install -e '.[kokoro]'` (or `pip install kokoro-onnx`).")
             try:
                 from kokoro_onnx import Kokoro
 

@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
 import http.server
 import os
+import re
 import stat
 import struct
 import sys
@@ -522,6 +524,38 @@ def test_download_replaces_a_file_of_the_wrong_size(file_server, tmp_path):
     (models / "voices-v1.0.bin").write_bytes(b"short")
     download_models(models, "standard", base_url=file_server.url)
     assert (models / "voices-v1.0.bin").read_bytes() == file_server.files["voices-v1.0.bin"]
+
+
+def _checksums(files: dict[str, bytes]) -> dict[str, str]:
+    return {name: hashlib.sha256(data).hexdigest() for name, data in files.items()}
+
+
+def test_download_checks_checksums(file_server, tmp_path):
+    good = _checksums(file_server.files)
+    models = tmp_path / "models"
+    download_models(models, "small", base_url=file_server.url, checksums=good)
+    assert (models / "kokoro-v1.0.int8.onnx").read_bytes() == file_server.files["kokoro-v1.0.int8.onnx"]
+
+    # A download that doesn't match is deleted, and the message says to run setup again.
+    other = tmp_path / "other"
+    with pytest.raises(TTSError, match="damaged.*run setup again"):
+        download_models(other, "small", base_url=file_server.url,
+                        checksums={**good, "kokoro-v1.0.int8.onnx": "0" * 64})
+    assert not list(other.glob("kokoro-v1.0.int8.onnx*"))
+
+
+def test_download_replaces_a_damaged_file_of_the_right_size(file_server, tmp_path):
+    models = tmp_path / "models"
+    models.mkdir()
+    data = file_server.files["voices-v1.0.bin"]
+    (models / "voices-v1.0.bin").write_bytes(bytes(len(data)))  # the right size, but zeros
+    download_models(models, "small", base_url=file_server.url, checksums=_checksums(file_server.files))
+    assert (models / "voices-v1.0.bin").read_bytes() == data
+
+
+def test_every_published_file_has_a_checksum():
+    assert set(kokoro_module.KNOWN_SHA256) == set(kokoro_module.KNOWN_SIZES)
+    assert all(re.fullmatch(r"[0-9a-f]{64}", value) for value in kokoro_module.KNOWN_SHA256.values())
 
 
 def test_model_status(tmp_path, monkeypatch):

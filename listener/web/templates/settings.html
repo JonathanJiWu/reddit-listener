@@ -157,7 +157,7 @@
     <button type="submit">{{ "Download another model" if model.ready else "Download Kokoro" }}</button>
   </form>
   {% endif %}
-  <p class="hint">Stored in <code>{{ model.models_dir }}</code>. Python package: <code>pip install 'reddit-listener[kokoro]'</code>.</p>
+  <p class="hint">Stored in <code>{{ model.models_dir }}</code>. Kokoro also needs its Python package: in the project folder, run <code>pip install -e '.[kokoro]'</code>.</p>
 </section>
 
 <section class="panel" aria-labelledby="usage-title">
