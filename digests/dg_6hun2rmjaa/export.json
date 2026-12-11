@@ -1,0 +1,3012 @@
+{
+  "format": "forum-listener.digest.v1",
+  "snapshot_id": "sn_62eed4e6adf7a8e3",
+  "thread": {
+    "post_id": "pfloanvsin",
+    "title": "Got a $16k bonus. Pay off my 4.9% car loan or invest it?",
+    "subreddit": "personalfinance",
+    "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/",
+    "author": "ledger_lemur_29",
+    "created_utc": 1795018800.0,
+    "captured_at": "2026-12-01T12:00:00Z",
+    "num_comments": 48,
+    "flair": "Debt",
+    "is_self": true,
+    "link_domain": null,
+    "nsfw": false,
+    "locked": false,
+    "archived": false
+  },
+  "options": {
+    "length": "standard",
+    "style": "two_hosts",
+    "names": "main",
+    "coverage": "top",
+    "max_comments": 2000,
+    "focus": null,
+    "review_gate": "auto_hold",
+    "economy": false,
+    "make_audio": true
+  },
+  "engine": "heuristic",
+  "thread_type": "advice",
+  "question": "Got a $16k bonus. Pay off my 4.9% car loan or invest it?",
+  "tldr": [
+    {
+      "id": "d1",
+      "text": "{{who:OP}} asks: “Got a $16k bonus. Pay off my 4.9% car loan or invest it?”",
+      "cites": [
+        "post.1"
+      ],
+      "signpost": false,
+      "generated": false,
+      "edited": false,
+      "flags": [],
+      "verdict": null
+    },
+    {
+      "id": "d2",
+      "text": "No single view dominated; replies ranged from “Investing = a higher expected return…” to “Honestly I'd bump the emergency fund up to 6 months…”",
+      "cites": [
+        "c09.1",
+        "c09.2",
+        "c12.1",
+        "c19.1",
+        "c20.1"
+      ],
+      "signpost": false,
+      "generated": false,
+      "edited": false,
+      "flags": [],
+      "verdict": null
+    }
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "kind": "overview",
+      "title": "The situation",
+      "intro": [],
+      "points": [
+        {
+          "id": "s1p1",
+          "kind": "question",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d3",
+              "text": "{{who:OP}} asks: “Got a $16k bonus. Pay off my 4.9% car loan or invest it?”",
+              "cites": [
+                "post.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        },
+        {
+          "id": "s1p2",
+          "kind": "summary",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d4",
+              "text": "{{who:OP}} explains: “Just got a $16,000 bonus, which turned into about $11,500 after withholding (ugh).”",
+              "cites": [
+                "post.2"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        },
+        {
+          "id": "s1p3",
+          "kind": "summary",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d5",
+              "text": "{{who:OP}} explains: “Car loan: $11,200 left at 4.9% APR, 31 payments to go, $385/mo”",
+              "cites": [
+                "post.3"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        }
+      ],
+      "position_ids": [],
+      "stats_line": null,
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s2",
+      "kind": "theme",
+      "title": "The main answers",
+      "intro": [
+        {
+          "id": "d24",
+          "text": "Opinions were divided here.",
+          "cites": [],
+          "signpost": true,
+          "generated": false,
+          "edited": false,
+          "flags": [],
+          "verdict": null
+        }
+      ],
+      "points": [
+        {
+          "id": "s2p2",
+          "kind": "fact_claim",
+          "relation": "main",
+          "position_id": "P5",
+          "sentences": [
+            {
+              "id": "d6",
+              "text": "{{support:P5}} took this view.",
+              "cites": [
+                "c09.1",
+                "c09.2",
+                "c12.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d7",
+              "text": "{{who:A6CBG}} said: “Investing = a higher expected return, but over a 2-3 year window the range of outcomes is wide.”",
+              "cites": [
+                "c09.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s2p1",
+              "kind": "opinion",
+              "relation": "support",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d8",
+                  "text": "{{who:OP}} added: “The use-it-or-lose-it point on the Roth is something I hadn't thought about at all.”",
+                  "cites": [
+                    "c12.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        },
+        {
+          "id": "s2p4",
+          "kind": "fact_claim",
+          "relation": "main",
+          "position_id": "P6",
+          "sentences": [
+            {
+              "id": "d9",
+              "text": "Another view came from {{support:P6}}.",
+              "cites": [
+                "c19.1",
+                "c20.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d10",
+              "text": "{{who:ABMO2}} said: “Honestly I'd bump the emergency fund up to 6 months first.”",
+              "cites": [
+                "c19.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s2p3",
+              "kind": "opinion",
+              "relation": "support",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d11",
+                  "text": "{{who:OP}} added: “Hmm, that's fair.”",
+                  "cites": [
+                    "c20.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        },
+        {
+          "id": "s2p6",
+          "kind": "fact_claim",
+          "relation": "main",
+          "position_id": "P9",
+          "sentences": [
+            {
+              "id": "d12",
+              "text": "Another view came from {{support:P9}}.",
+              "cites": [
+                "c24.1",
+                "c29.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d13",
+              "text": "{{who:AU5JQ}} said: “$385 back every month and nobody has a lien on my car.”",
+              "cites": [
+                "c24.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s2p5",
+              "kind": "experience",
+              "relation": "support",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d14",
+                  "text": "{{who:OP}} added: “Honestly the peace of mind thing is what my dad is getting at I think.”",
+                  "cites": [
+                    "c29.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        },
+        {
+          "id": "s2p8",
+          "kind": "opinion",
+          "relation": "main",
+          "position_id": "P10",
+          "sentences": [
+            {
+              "id": "d15",
+              "text": "Another view came from {{support:P10}}.",
+              "cites": [
+                "c42.1",
+                "c41.1",
+                "c43.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d16",
+              "text": "{{who:OP}} put it this way: “dad is that you”",
+              "cites": [
+                "c42.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s2p7",
+              "kind": "experience",
+              "relation": "support",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d17",
+                  "text": "{{who:A3OPX}} added: “When I was your age we paid cash for cars and nobody had a \"HYSA.”",
+                  "cites": [
+                    "c41.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        },
+        {
+          "id": "s2p10",
+          "kind": "fact_claim",
+          "relation": "main",
+          "position_id": "P7",
+          "sentences": [
+            {
+              "id": "d18",
+              "text": "Another view came from {{support:P7}}.",
+              "cites": [
+                "c30.1",
+                "c31.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d19",
+              "text": "{{who:AD5FD}} said: “Investing your $11.5k for the same 31 months at an assumed 7% would expect roughly $2,200 in gains, but that's an expected number with real”",
+              "cites": [
+                "c30.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s2p9",
+              "kind": "opinion",
+              "relation": "support",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d20",
+                  "text": "{{who:A3LRE}} added: “this is the comment.”",
+                  "cites": [
+                    "c31.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        },
+        {
+          "id": "s2p12",
+          "kind": "opinion",
+          "relation": "main",
+          "position_id": "P4",
+          "sentences": [
+            {
+              "id": "d21",
+              "text": "Another view came from {{support:P4}}.",
+              "cites": [
+                "c26.1",
+                "c27.1",
+                "c28.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d22",
+              "text": "{{who:AU5JQ}} put it this way: “I just think peace of mind is worth something and this sub pretends it isn't.”",
+              "cites": [
+                "c26.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s2p11",
+              "kind": "experience",
+              "relation": "support",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d23",
+                  "text": "{{who:A2ZFA}} added: “Paid off a 3.9% loan early and everyone here said I was dumb.”",
+                  "cites": [
+                    "c27.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        }
+      ],
+      "position_ids": [
+        "P5",
+        "P6",
+        "P9",
+        "P10",
+        "P7",
+        "P4"
+      ],
+      "stats_line": "6 positions · 8 commenters",
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s3",
+      "kind": "theme",
+      "title": "“Update for anyone who finds this later…”",
+      "intro": [],
+      "points": [
+        {
+          "id": "s3p1",
+          "kind": "fact_claim",
+          "relation": "main",
+          "position_id": "P20",
+          "sentences": [
+            {
+              "id": "d25",
+              "text": "{{support:P20}} took this view.",
+              "cites": [
+                "c46.1",
+                "c48.a"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d26",
+              "text": "{{who:OP}} said: “Update for anyone who finds this later: I'm going to (1) top up the emergency fund to 6 months since my contract renews next fall”",
+              "cites": [
+                "c46.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        }
+      ],
+      "position_ids": [
+        "P20"
+      ],
+      "stats_line": "two commenters",
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s4",
+      "kind": "theme",
+      "title": "“If you do throw extra money at the loan…”",
+      "intro": [],
+      "points": [
+        {
+          "id": "s4p2",
+          "kind": "advice",
+          "relation": "main",
+          "position_id": "P13",
+          "sentences": [
+            {
+              "id": "d27",
+              "text": "{{support:P13}} took this view.",
+              "cites": [
+                "c33.1",
+                "c34.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d28",
+              "text": "{{who:AR4ZP}} recommended: “If you do throw extra money at the loan, call the lender and make sure it goes to PRINCIPAL.”",
+              "cites": [
+                "c33.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s4p1",
+              "kind": "opinion",
+              "relation": "support",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d29",
+                  "text": "{{who:OP}} added: “Good call, I'll ask them about that.”",
+                  "cites": [
+                    "c34.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        }
+      ],
+      "position_ids": [
+        "P13"
+      ],
+      "stats_line": "two commenters",
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s5",
+      "kind": "facts",
+      "title": "Claims worth checking",
+      "intro": [],
+      "points": [
+        {
+          "id": "s5p2",
+          "kind": "fact_claim",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d30",
+              "text": "{{who:A3FBP}} claims (citing example.com): “The S&P 500 has averaged around 10% a year since 1957 (source [link: example.com]).”",
+              "cites": [
+                "c13.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s5p1",
+              "kind": "opinion",
+              "relation": "dispute",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d31",
+                  "text": "{{who:AZLV7}} disputed this: “I'm saying the edge is smaller and lumpier than \"10% vs 4.9%\" makes it look, which is why splitting it is totally reasonable.”",
+                  "cites": [
+                    "c14.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        },
+        {
+          "id": "s5p4",
+          "kind": "fact_claim",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d32",
+              "text": "{{who:A7HAU}} claims: “Over long periods stocks have beaten 4.9% by a lot.”",
+              "cites": [
+                "c04.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s5p3",
+              "kind": "opinion",
+              "relation": "dispute",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d33",
+                  "text": "{{who:AARIJ}} disputed this: “OP's loan has 31 months left.”",
+                  "cites": [
+                    "c05.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        },
+        {
+          "id": "s5p6",
+          "kind": "fact_claim",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d34",
+              "text": "{{who:AARIJ}} claims: “OP's loan has 31 months left.”",
+              "cites": [
+                "c05.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d35",
+              "text": "Treat that as a claim from the thread, not checked advice.",
+              "cites": [],
+              "signpost": true,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s5p5",
+              "kind": "opinion",
+              "relation": "dispute",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d36",
+                  "text": "{{who:A7HAU}} disputed this: “Sure, but the money doesn't vanish at month 31.”",
+                  "cites": [
+                    "c06.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        },
+        {
+          "id": "s5p8",
+          "kind": "fact_claim",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d37",
+              "text": "{{who:AU5JQ}} claims: “$385 back every month and nobody has a lien on my car.”",
+              "cites": [
+                "c24.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s5p7",
+              "kind": "opinion",
+              "relation": "dispute",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d38",
+                  "text": "{{who:A7HAU}} disputed this: “Totally valid if it helps you sleep, but OP should know that's the emotional answer, not the math answer.”",
+                  "cites": [
+                    "c25.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        },
+        {
+          "id": "s5p9",
+          "kind": "fact_claim",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d39",
+              "text": "{{who:A6CBG}} claims: “One more thing people forget: if you pay off the car, the $385/mo you free up only helps you if you actually invest it instead”",
+              "cites": [
+                "c09.2"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d40",
+              "text": "Treat that as a claim from the thread, not checked advice.",
+              "cites": [],
+              "signpost": true,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        }
+      ],
+      "position_ids": [],
+      "stats_line": "6 claims · 4 disputed or corrected",
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s6",
+      "kind": "minority",
+      "title": "Other perspectives",
+      "intro": [],
+      "points": [
+        {
+          "id": "s6p1",
+          "kind": "opinion",
+          "relation": "main",
+          "position_id": "P11",
+          "sentences": [
+            {
+              "id": "d41",
+              "text": "A less common view came from {{count:P11}}.",
+              "cites": [
+                "c25.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d42",
+              "text": "{{who:A7HAU}} put it this way: “Totally valid if it helps you sleep, but OP should know that's the emotional answer, not the math answer.”",
+              "cites": [
+                "c25.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        },
+        {
+          "id": "s6p2",
+          "kind": "fact_claim",
+          "relation": "main",
+          "position_id": "P12",
+          "sentences": [
+            {
+              "id": "d43",
+              "text": "A less common view came from {{count:P12}}.",
+              "cites": [
+                "c32.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d44",
+              "text": "{{who:AD5FD}} said: “(and yes, I know the $385 you free up could be invested too.”",
+              "cites": [
+                "c32.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        }
+      ],
+      "position_ids": [
+        "P11",
+        "P12"
+      ],
+      "stats_line": "2 positions · 2 commenters",
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s7",
+      "kind": "op_updates",
+      "title": "Updates from the original poster",
+      "intro": [],
+      "points": [
+        {
+          "id": "s7p1",
+          "kind": "summary",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d45",
+              "text": "In an update, {{who:OP}} added: “To answer the common questions: no prepayment penalty on the loan (I called them), I've been at my job 4 years (government contractor), and yes”",
+              "cites": [
+                "post.4"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        },
+        {
+          "id": "s7p2",
+          "kind": "summary",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d46",
+              "text": "In an update, {{who:OP}} added: “Update for anyone who finds this later: I'm going to (1) top up the emergency fund to 6 months since my contract renews next fall”",
+              "cites": [
+                "c46.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        }
+      ],
+      "position_ids": [],
+      "stats_line": null,
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s8",
+      "kind": "wrap_up",
+      "title": "Where the thread landed",
+      "intro": [
+        {
+          "id": "d48",
+          "text": "This digest was put together offline, without an AI model, so it quotes commenters instead of summarizing them.",
+          "cites": [],
+          "signpost": true,
+          "generated": false,
+          "edited": false,
+          "flags": [],
+          "verdict": null
+        }
+      ],
+      "points": [
+        {
+          "id": "s8p1",
+          "kind": "summary",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d47",
+              "text": "No single view clearly won out; the leading positions had about the same number of supporters.",
+              "cites": [
+                "c09.1",
+                "c09.2",
+                "c19.1",
+                "c20.1",
+                "c46.1",
+                "c48.a"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        }
+      ],
+      "position_ids": [
+        "P5",
+        "P6",
+        "P20"
+      ],
+      "stats_line": "3 positions · 4 commenters",
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    }
+  ],
+  "script": {
+    "style": "two_hosts",
+    "chapters": [
+      {
+        "id": "ch0",
+        "title": "Introduction",
+        "section_ids": [],
+        "segments": [
+          {
+            "id": "ch0g1",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v1",
+                "text": "This is an automatically generated digest of a Reddit discussion on r/personalfinance, captured on December 1st.",
+                "cites": [],
+                "signpost": true,
+                "generated": true,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v2",
+                "text": "The post, titled “Got a $16k bonus. Pay off my 4.9% car loan or invest it,” went up on November 18th.",
+                "cites": [],
+                "signpost": true,
+                "generated": true,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v3",
+                "text": "It covers 48 comments.",
+                "cites": [],
+                "signpost": true,
+                "generated": true,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": true
+      },
+      {
+        "id": "ch1",
+        "title": "The situation",
+        "section_ids": [
+          "s1"
+        ],
+        "segments": [
+          {
+            "id": "ch1g1",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v4",
+                "text": "Let's start with the situation.",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch1g2",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v5",
+                "text": "{{who:OP}} asks: “Got a $16k bonus. Pay off my 4.9% car loan or invest it?”",
+                "cites": [
+                  "post.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch1g3",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v6",
+                "text": "{{who:OP}} explains: “Just got a $16,000 bonus, which turned into about $11,500 after withholding (ugh).”",
+                "cites": [
+                  "post.2"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch1g4",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v7",
+                "text": "{{who:OP}} explains: “Car loan: $11,200 left at 4.9% APR, 31 payments to go, $385/mo”",
+                "cites": [
+                  "post.3"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch2",
+        "title": "The main answers",
+        "section_ids": [
+          "s2"
+        ],
+        "segments": [
+          {
+            "id": "ch2g1",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v8",
+                "text": "So what did people say about the main answers?",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch2g2",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v9",
+                "text": "Opinions were divided here.",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch2g3",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v10",
+                "text": "{{support:P5}} took this view.",
+                "cites": [
+                  "c09.1",
+                  "c09.2",
+                  "c12.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v11",
+                "text": "{{who:A6CBG}} said: “Investing = a higher expected return, but over a 2-3 year window the range of outcomes is wide.”",
+                "cites": [
+                  "c09.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v12",
+                "text": "{{who:OP}} added: “The use-it-or-lose-it point on the Roth is something I hadn't thought about at all.”",
+                "cites": [
+                  "c12.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch2g4",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v13",
+                "text": "Another view came from {{support:P6}}.",
+                "cites": [
+                  "c19.1",
+                  "c20.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v14",
+                "text": "{{who:ABMO2}} said: “Honestly I'd bump the emergency fund up to 6 months first.”",
+                "cites": [
+                  "c19.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v15",
+                "text": "{{who:OP}} added: “Hmm, that's fair.”",
+                "cites": [
+                  "c20.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch2g5",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v16",
+                "text": "Another view came from {{support:P9}}.",
+                "cites": [
+                  "c24.1",
+                  "c29.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v17",
+                "text": "{{who:AU5JQ}} said: “$385 back every month and nobody has a lien on my car.”",
+                "cites": [
+                  "c24.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v18",
+                "text": "{{who:OP}} added: “Honestly the peace of mind thing is what my dad is getting at I think.”",
+                "cites": [
+                  "c29.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch2g6",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v19",
+                "text": "Another view came from {{support:P10}}.",
+                "cites": [
+                  "c42.1",
+                  "c41.1",
+                  "c43.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v20",
+                "text": "{{who:OP}} put it this way: “dad is that you”",
+                "cites": [
+                  "c42.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v21",
+                "text": "{{who:A3OPX}} added: “When I was your age we paid cash for cars and nobody had a \"HYSA.”",
+                "cites": [
+                  "c41.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch2g7",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v22",
+                "text": "Another view came from {{support:P7}}.",
+                "cites": [
+                  "c30.1",
+                  "c31.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v23",
+                "text": "{{who:AD5FD}} said: “Investing your $11.5k for the same 31 months at an assumed 7% would expect roughly $2,200 in gains, but that's an expected number with real”",
+                "cites": [
+                  "c30.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v24",
+                "text": "{{who:A3LRE}} added: “this is the comment.”",
+                "cites": [
+                  "c31.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch2g8",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v25",
+                "text": "Another view came from {{support:P4}}.",
+                "cites": [
+                  "c26.1",
+                  "c27.1",
+                  "c28.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v26",
+                "text": "{{who:AU5JQ}} put it this way: “I just think peace of mind is worth something and this sub pretends it isn't.”",
+                "cites": [
+                  "c26.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v27",
+                "text": "{{who:A2ZFA}} added: “Paid off a 3.9% loan early and everyone here said I was dumb.”",
+                "cites": [
+                  "c27.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch3",
+        "title": "“Update for anyone who finds this later…”",
+        "section_ids": [
+          "s3"
+        ],
+        "segments": [
+          {
+            "id": "ch3g1",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v28",
+                "text": "So what did people say about “Update for anyone who finds this later…”?",
+                "cites": [
+                  "c46.1",
+                  "c48.a"
+                ],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch3g2",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v29",
+                "text": "{{support:P20}} took this view.",
+                "cites": [
+                  "c46.1",
+                  "c48.a"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v30",
+                "text": "{{who:OP}} said: “Update for anyone who finds this later: I'm going to (1) top up the emergency fund to 6 months since my contract renews next fall”",
+                "cites": [
+                  "c46.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch4",
+        "title": "“If you do throw extra money at the loan…”",
+        "section_ids": [
+          "s4"
+        ],
+        "segments": [
+          {
+            "id": "ch4g1",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v31",
+                "text": "So what did people say about “If you do throw extra money at the loan…”?",
+                "cites": [
+                  "c33.1",
+                  "c34.1"
+                ],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch4g2",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v32",
+                "text": "{{support:P13}} took this view.",
+                "cites": [
+                  "c33.1",
+                  "c34.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v33",
+                "text": "{{who:AR4ZP}} recommended: “If you do throw extra money at the loan, call the lender and make sure it goes to PRINCIPAL.”",
+                "cites": [
+                  "c33.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v34",
+                "text": "{{who:OP}} added: “Good call, I'll ask them about that.”",
+                "cites": [
+                  "c34.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch5",
+        "title": "Claims worth checking",
+        "section_ids": [
+          "s5"
+        ],
+        "segments": [
+          {
+            "id": "ch5g1",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v35",
+                "text": "So what did people say about claims worth checking?",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch5g2",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v36",
+                "text": "{{who:A3FBP}} claims (citing example.com): “The S&P 500 has averaged around 10% a year since 1957 (source [link: example.com]).”",
+                "cites": [
+                  "c13.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v37",
+                "text": "{{who:AZLV7}} disputed this: “I'm saying the edge is smaller and lumpier than \"10% vs 4.9%\" makes it look, which is why splitting it is totally reasonable.”",
+                "cites": [
+                  "c14.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch5g3",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v38",
+                "text": "{{who:A7HAU}} claims: “Over long periods stocks have beaten 4.9% by a lot.”",
+                "cites": [
+                  "c04.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v39",
+                "text": "{{who:AARIJ}} disputed this: “OP's loan has 31 months left.”",
+                "cites": [
+                  "c05.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch5g4",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v40",
+                "text": "{{who:AARIJ}} claims: “OP's loan has 31 months left.”",
+                "cites": [
+                  "c05.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v41",
+                "text": "Treat that as a claim from the thread, not checked advice.",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v42",
+                "text": "{{who:A7HAU}} disputed this: “Sure, but the money doesn't vanish at month 31.”",
+                "cites": [
+                  "c06.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch5g5",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v43",
+                "text": "{{who:AU5JQ}} claims: “$385 back every month and nobody has a lien on my car.”",
+                "cites": [
+                  "c24.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v44",
+                "text": "{{who:A7HAU}} disputed this: “Totally valid if it helps you sleep, but OP should know that's the emotional answer, not the math answer.”",
+                "cites": [
+                  "c25.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch5g6",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v45",
+                "text": "{{who:A6CBG}} claims: “One more thing people forget: if you pay off the car, the $385/mo you free up only helps you if you actually invest it instead”",
+                "cites": [
+                  "c09.2"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v46",
+                "text": "Treat that as a claim from the thread, not checked advice.",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch6",
+        "title": "Other perspectives",
+        "section_ids": [
+          "s6"
+        ],
+        "segments": [
+          {
+            "id": "ch6g1",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v47",
+                "text": "So what did people say about other perspectives?",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch6g2",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v48",
+                "text": "A less common view came from {{count:P11}}.",
+                "cites": [
+                  "c25.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v49",
+                "text": "{{who:A7HAU}} put it this way: “Totally valid if it helps you sleep, but OP should know that's the emotional answer, not the math answer.”",
+                "cites": [
+                  "c25.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch6g3",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v50",
+                "text": "A less common view came from {{count:P12}}.",
+                "cites": [
+                  "c32.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v51",
+                "text": "{{who:AD5FD}} said: “(and yes, I know the $385 you free up could be invested too.”",
+                "cites": [
+                  "c32.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch7",
+        "title": "Updates from the original poster",
+        "section_ids": [
+          "s7"
+        ],
+        "segments": [
+          {
+            "id": "ch7g1",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v52",
+                "text": "So what did people say about updates from the original poster?",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch7g2",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v53",
+                "text": "In an update, {{who:OP}} added: “To answer the common questions: no prepayment penalty on the loan (I called them), I've been at my job 4 years (government contractor), and yes”",
+                "cites": [
+                  "post.4"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch7g3",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v54",
+                "text": "In an update, {{who:OP}} added: “Update for anyone who finds this later: I'm going to (1) top up the emergency fund to 6 months since my contract renews next fall”",
+                "cites": [
+                  "c46.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch8",
+        "title": "Where the thread landed",
+        "section_ids": [
+          "s8"
+        ],
+        "segments": [
+          {
+            "id": "ch8g1",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v55",
+                "text": "Finally, where the thread landed.",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch8g2",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v56",
+                "text": "This digest was put together offline, without an AI model, so it quotes commenters instead of summarizing them.",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch8g3",
+            "speaker": "host_b",
+            "sentences": [
+              {
+                "id": "v57",
+                "text": "No single view clearly won out; the leading positions had about the same number of supporters.",
+                "cites": [
+                  "c09.1",
+                  "c09.2",
+                  "c19.1",
+                  "c20.1",
+                  "c46.1",
+                  "c48.a"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch9",
+        "title": "Wrap-up",
+        "section_ids": [],
+        "segments": [
+          {
+            "id": "ch9g1",
+            "speaker": "host_a",
+            "sentences": [
+              {
+                "id": "v58",
+                "text": "That's the digest.",
+                "cites": [],
+                "signpost": true,
+                "generated": true,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v59",
+                "text": "Remember that it was put together automatically from a snapshot taken on December 1st, and that the most upvoted views are not necessarily correct.",
+                "cites": [],
+                "signpost": true,
+                "generated": true,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v60",
+                "text": "The full discussion, with every comment in context, is on Reddit.",
+                "cites": [],
+                "signpost": true,
+                "generated": true,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": true
+      }
+    ],
+    "stale": false,
+    "word_count": 889,
+    "target_words": 1200
+  },
+  "coverage_note": "Covers 48 comments, captured Dec 1, 2026.",
+  "coverage": {
+    "captured": 48,
+    "reported": 48,
+    "with_content": 48,
+    "analyzed": 46,
+    "skipped_budget": 0,
+    "noise": 2,
+    "failed": 0,
+    "contributions": 52,
+    "deleted": 0,
+    "removed": 0,
+    "bots": 1,
+    "unexpanded_comments": 0,
+    "continue_threads": 0,
+    "partial": false,
+    "mode": "full",
+    "distinct_authors": 20,
+    "injections": 0
+  },
+  "sources": {
+    "post.1": {
+      "id": "post.1",
+      "comment_id": "post",
+      "author_key": "OP",
+      "kind": "question",
+      "summary": "Asks: “Got a $16k bonus. Pay off my 4.9% car loan or invest it?”",
+      "quote": "Got a $16k bonus. Pay off my 4.9% car loan or invest it?",
+      "excerpt": "29M, single, make about $68k. Just got a $16,000 bonus, which turned into about $11,500 after withholding (ugh).\n\nCurrent situation:\n\n- Car loan: $11,200 left at 4.9% APR, 31 payments to go, $385/mo\n- Emergency fund: ~$9,000 in a HYSA (about 4 months of expenses)\n- 401k: contributing 6%, employer matches 6%\n- No Roth IRA yet\n- No other debt, rent is $1,450\n\nMy dad says pay off the car immediately (\"debt is debt\"). My coworker says I'm leaving money on the table if I don't invest it. Reddit, settle this for me. Pay it off, invest it, or split it?\n\nEDIT: To answer the common questions: no prepayment penalty on the loan (I called them), I've been at my job 4 years (government contractor), and yes I get the full 6% match.",
+      "score": 1876,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/",
+      "created_utc": 1795018800.0,
+      "is_op": true,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c09.1": {
+      "id": "c09.1",
+      "comment_id": "c09",
+      "author_key": "A6CBG",
+      "kind": "fact_claim",
+      "summary": "Claims: “Investing = a higher expected return, but over a 2-3 year window the range of outcomes is wide.”",
+      "quote": "Investing = a higher expected return, but over a 2-3 year window the range of outcomes is wide.",
+      "excerpt": "CFP here (not your CFP, and this isn't individualized advice). Here's how I'd think about it:\n\n1. Paying off the loan = a guaranteed, risk-free 4.9% return. That's not nothing.\n2. Investing = a higher expected return, but over a 2-3 year window the range of outcomes is wide.\n3. Roth IRA space is use-it-or-lose-it. You can't go back and contribute for a year you skipped. The car loan will still be there.\n\nSo in your shoes I'd fund a Roth IRA first, keep your emergency fund where it is (or a bit higher), and put whatever is left toward the loan. That's a split, and honestly for most people the \"right\" answer here is closer than this sub makes it sound.\n\nOne more thing people forget: if you pay off the car, the $385/mo you free up only helps you if you actually invest it instead of letting it disappear into DoorDash.",
+      "score": 1960,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c09/",
+      "created_utc": 1795019880.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": "says they're a CFP",
+      "evidence": "data"
+    },
+    "c09.2": {
+      "id": "c09.2",
+      "comment_id": "c09",
+      "author_key": "A6CBG",
+      "kind": "fact_claim",
+      "summary": "Claims: “One more thing people forget: if you pay off the car, the $385/mo you free up only helps you if you actually invest it instead…”",
+      "quote": "One more thing people forget: if you pay off the car, the $385/mo you free up only helps you if you actually invest it instead",
+      "excerpt": "CFP here (not your CFP, and this isn't individualized advice). Here's how I'd think about it:\n\n1. Paying off the loan = a guaranteed, risk-free 4.9% return. That's not nothing.\n2. Investing = a higher expected return, but over a 2-3 year window the range of outcomes is wide.\n3. Roth IRA space is use-it-or-lose-it. You can't go back and contribute for a year you skipped. The car loan will still be there.\n\nSo in your shoes I'd fund a Roth IRA first, keep your emergency fund where it is (or a bit higher), and put whatever is left toward the loan. That's a split, and honestly for most people the \"right\" answer here is closer than this sub makes it sound.\n\nOne more thing people forget: if you pay off the car, the $385/mo you free up only helps you if you actually invest it instead of letting it disappear into DoorDash.",
+      "score": 1960,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c09/",
+      "created_utc": 1795019880.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c12.1": {
+      "id": "c12.1",
+      "comment_id": "c12",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Says: “The use-it-or-lose-it point on the Roth is something I hadn't thought about at all.”",
+      "quote": "The use-it-or-lose-it point on the Roth is something I hadn't thought about at all.",
+      "excerpt": "This is really helpful. The use-it-or-lose-it point on the Roth is something I hadn't thought about at all.",
+      "score": 410,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c12/",
+      "created_utc": 1795021080.0,
+      "is_op": true,
+      "depth": 1,
+      "expertise": null,
+      "evidence": null
+    },
+    "c19.1": {
+      "id": "c19.1",
+      "comment_id": "c19",
+      "author_key": "ABMO2",
+      "kind": "fact_claim",
+      "summary": "Claims: “Honestly I'd bump the emergency fund up to 6 months first.”",
+      "quote": "Honestly I'd bump the emergency fund up to 6 months first.",
+      "excerpt": "Honestly I'd bump the emergency fund up to 6 months first. \"Government contractor\" is not the same thing as government employee, contracts get cancelled. Ask me how I know.\n\nGet to 6 months, then open the Roth, then think about the car. The car loan is the least urgent thing on your list.",
+      "score": 1380,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c19/",
+      "created_utc": 1795020120.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c20.1": {
+      "id": "c20.1",
+      "comment_id": "c20",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Says: “Hmm, that's fair.”",
+      "quote": "Hmm, that's fair.",
+      "excerpt": "Hmm, that's fair. My contract actually comes up for renewal next fall.",
+      "score": 870,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c20/",
+      "created_utc": 1795020660.0,
+      "is_op": true,
+      "depth": 1,
+      "expertise": null,
+      "evidence": null
+    },
+    "post.2": {
+      "id": "post.2",
+      "comment_id": "post",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Explains: “Just got a $16,000 bonus, which turned into about $11,500 after withholding (ugh).”",
+      "quote": "Just got a $16,000 bonus, which turned into about $11,500 after withholding (ugh).",
+      "excerpt": "29M, single, make about $68k. Just got a $16,000 bonus, which turned into about $11,500 after withholding (ugh).\n\nCurrent situation:\n\n- Car loan: $11,200 left at 4.9% APR, 31 payments to go, $385/mo\n- Emergency fund: ~$9,000 in a HYSA (about 4 months of expenses)\n- 401k: contributing 6%, employer matches 6%\n- No Roth IRA yet\n- No other debt, rent is $1,450\n\nMy dad says pay off the car immediately (\"debt is debt\"). My coworker says I'm leaving money on the table if I don't invest it. Reddit, settle this for me. Pay it off, invest it, or split it?\n\nEDIT: To answer the common questions: no prepayment penalty on the loan (I called them), I've been at my job 4 years (government contractor), and yes I get the full 6% match.",
+      "score": 1876,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/",
+      "created_utc": 1795018800.0,
+      "is_op": true,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "post.3": {
+      "id": "post.3",
+      "comment_id": "post",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Explains: “Car loan: $11,200 left at 4.9% APR, 31 payments to go, $385/mo”",
+      "quote": "Car loan: $11,200 left at 4.9% APR, 31 payments to go, $385/mo",
+      "excerpt": "29M, single, make about $68k. Just got a $16,000 bonus, which turned into about $11,500 after withholding (ugh).\n\nCurrent situation:\n\n- Car loan: $11,200 left at 4.9% APR, 31 payments to go, $385/mo\n- Emergency fund: ~$9,000 in a HYSA (about 4 months of expenses)\n- 401k: contributing 6%, employer matches 6%\n- No Roth IRA yet\n- No other debt, rent is $1,450\n\nMy dad says pay off the car immediately (\"debt is debt\"). My coworker says I'm leaving money on the table if I don't invest it. Reddit, settle this for me. Pay it off, invest it, or split it?\n\nEDIT: To answer the common questions: no prepayment penalty on the loan (I called them), I've been at my job 4 years (government contractor), and yes I get the full 6% match.",
+      "score": 1876,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/",
+      "created_utc": 1795018800.0,
+      "is_op": true,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c24.1": {
+      "id": "c24.1",
+      "comment_id": "c24",
+      "author_key": "AU5JQ",
+      "kind": "fact_claim",
+      "summary": "Claims: “$385 back every month and nobody has a lien on my car.”",
+      "quote": "$385 back every month and nobody has a lien on my car.",
+      "excerpt": "I'm going to be the unpopular answer: pay it off.\n\nYes, the math says invest. But I paid off my car two years ago and I can't describe how good it felt. $385 back every month and nobody has a lien on my car. Not everything has to be a spreadsheet.",
+      "score": 610,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c24/",
+      "created_utc": 1795020300.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c29.1": {
+      "id": "c29.1",
+      "comment_id": "c29",
+      "author_key": "OP",
+      "kind": "experience",
+      "summary": "Shares: “Honestly the peace of mind thing is what my dad is getting at I think.”",
+      "quote": "Honestly the peace of mind thing is what my dad is getting at I think.",
+      "excerpt": "Honestly the peace of mind thing is what my dad is getting at I think.",
+      "score": 260,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c29/",
+      "created_utc": 1795021200.0,
+      "is_op": true,
+      "depth": 1,
+      "expertise": null,
+      "evidence": "personal_experience"
+    },
+    "c42.1": {
+      "id": "c42.1",
+      "comment_id": "c42",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Says: “dad is that you”",
+      "quote": "dad is that you",
+      "excerpt": "dad is that you",
+      "score": 330,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c42/",
+      "created_utc": 1795023000.0,
+      "is_op": true,
+      "depth": 1,
+      "expertise": null,
+      "evidence": null
+    },
+    "c41.1": {
+      "id": "c41.1",
+      "comment_id": "c41",
+      "author_key": "A3OPX",
+      "kind": "experience",
+      "summary": "Shares: “When I was your age we paid cash for cars and nobody had a \"HYSA.\"”",
+      "quote": "When I was your age we paid cash for cars and nobody had a \"HYSA.",
+      "excerpt": "When I was your age we paid cash for cars and nobody had a \"HYSA.\" Pay off the car. Debt is debt.",
+      "score": 210,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c41/",
+      "created_utc": 1795022400.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": "personal_experience"
+    },
+    "c43.1": {
+      "id": "c43.1",
+      "comment_id": "c43",
+      "author_key": "A3OPX",
+      "kind": "claim",
+      "summary": "Says: “Eat your vegetables”",
+      "quote": "Eat your vegetables",
+      "excerpt": "Eat your vegetables",
+      "score": 180,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c43/",
+      "created_utc": 1795023300.0,
+      "is_op": false,
+      "depth": 2,
+      "expertise": null,
+      "evidence": null
+    },
+    "c30.1": {
+      "id": "c30.1",
+      "comment_id": "c30",
+      "author_key": "AD5FD",
+      "kind": "fact_claim",
+      "summary": "Claims: “Investing your $11.5k for the same 31 months at an assumed 7% would expect roughly $2,200 in gains, but that's an expected number with real…”",
+      "quote": "Investing your $11.5k for the same 31 months at an assumed 7% would expect roughly $2,200 in gains, but that's an expected number with real",
+      "excerpt": "Did the math so nobody has to argue about it. With $11,200 left at 4.9% and 31 payments of ~$385, paying it off today saves you about $750 in interest.\n\nInvesting your $11.5k for the same 31 months at an assumed 7% would expect roughly $2,200 in gains, but that's an expected number with real risk attached, not a guarantee.\n\nSo the expected difference is maybe a grand or so. Not life-changing either way.",
+      "score": 840,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c30/",
+      "created_utc": 1795020480.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c31.1": {
+      "id": "c31.1",
+      "comment_id": "c31",
+      "author_key": "A3LRE",
+      "kind": "claim",
+      "summary": "Says: “this is the comment.”",
+      "quote": "this is the comment.",
+      "excerpt": "this is the comment. numbers, no vibes",
+      "score": 412,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c31/",
+      "created_utc": 1795020840.0,
+      "is_op": false,
+      "depth": 1,
+      "expertise": null,
+      "evidence": null
+    },
+    "c26.1": {
+      "id": "c26.1",
+      "comment_id": "c26",
+      "author_key": "AU5JQ",
+      "kind": "claim",
+      "summary": "Says: “I just think peace of mind is worth something and this sub pretends it isn't.”",
+      "quote": "I just think peace of mind is worth something and this sub pretends it isn't.",
+      "excerpt": "Sure. I just think peace of mind is worth something and this sub pretends it isn't.",
+      "score": 401,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c26/",
+      "created_utc": 1795021140.0,
+      "is_op": false,
+      "depth": 2,
+      "expertise": null,
+      "evidence": null
+    },
+    "c27.1": {
+      "id": "c27.1",
+      "comment_id": "c27",
+      "author_key": "A2ZFA",
+      "kind": "experience",
+      "summary": "Shares: “Paid off a 3.9% loan early and everyone here said I was dumb.”",
+      "quote": "Paid off a 3.9% loan early and everyone here said I was dumb.",
+      "excerpt": "Same. Paid off a 3.9% loan early and everyone here said I was dumb. Zero regrets, I sleep great.",
+      "score": 288,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c27/",
+      "created_utc": 1795021500.0,
+      "is_op": false,
+      "depth": 3,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c28.1": {
+      "id": "c28.1",
+      "comment_id": "c28",
+      "author_key": "A3LRE",
+      "kind": "opinion",
+      "summary": "Argues: “sleeping great is an underrated asset class”",
+      "quote": "sleeping great is an underrated asset class",
+      "excerpt": "sleeping great is an underrated asset class",
+      "score": 97,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c28/",
+      "created_utc": 1795021860.0,
+      "is_op": false,
+      "depth": 4,
+      "expertise": null,
+      "evidence": null
+    },
+    "c46.1": {
+      "id": "c46.1",
+      "comment_id": "c46",
+      "author_key": "OP",
+      "kind": "fact_claim",
+      "summary": "Claims: “Update for anyone who finds this later: I'm going to (1) top up the emergency fund to 6 months since my contract renews next fall…”",
+      "quote": "Update for anyone who finds this later: I'm going to (1) top up the emergency fund to 6 months since my contract renews next fall",
+      "excerpt": "Update for anyone who finds this later: I'm going to (1) top up the emergency fund to 6 months since my contract renews next fall, (2) open and fund a Roth IRA, and (3) put whatever's left toward the loan, principal-only. Thanks everyone, especially the CFP and the people who argued about inflation for 40 comments.",
+      "score": 1150,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c46/",
+      "created_utc": 1795090800.0,
+      "is_op": true,
+      "depth": 0,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c48.a": {
+      "id": "c48.a",
+      "comment_id": "c48",
+      "author_key": "AARIJ",
+      "kind": "agreement",
+      "summary": "Agrees with the comment they reply to.",
+      "quote": null,
+      "excerpt": "This is the way.",
+      "score": 160,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c48/",
+      "created_utc": 1795091400.0,
+      "is_op": false,
+      "depth": 1,
+      "expertise": null,
+      "evidence": null
+    },
+    "c33.1": {
+      "id": "c33.1",
+      "comment_id": "c33",
+      "author_key": "AR4ZP",
+      "kind": "advice",
+      "summary": "Recommends: “If you do throw extra money at the loan, call the lender and make sure it goes to PRINCIPAL.”",
+      "quote": "If you do throw extra money at the loan, call the lender and make sure it goes to PRINCIPAL.",
+      "excerpt": "If you do throw extra money at the loan, call the lender and make sure it goes to PRINCIPAL. Some lenders apply extra money as \"paid ahead\" future installments by default, which doesn't cut your interest at all.",
+      "score": 520,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c33/",
+      "created_utc": 1795020900.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c34.1": {
+      "id": "c34.1",
+      "comment_id": "c34",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Says: “Good call, I'll ask them about that.”",
+      "quote": "Good call, I'll ask them about that.",
+      "excerpt": "Good call, I'll ask them about that.",
+      "score": 210,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c34/",
+      "created_utc": 1795021320.0,
+      "is_op": true,
+      "depth": 1,
+      "expertise": null,
+      "evidence": null
+    },
+    "c13.1": {
+      "id": "c13.1",
+      "comment_id": "c13",
+      "author_key": "A3FBP",
+      "kind": "fact_claim",
+      "summary": "Claims: “The S&P 500 has averaged around 10% a year since 1957 (source [link: example.com]).”",
+      "quote": "The S&P 500 has averaged around 10% a year since 1957 (source [link: example.com]).",
+      "excerpt": "The S&P 500 has averaged around 10% a year since 1957 (source [link: example.com]). Paying off a 4.9% loan means leaving roughly 5% a year on the table. Invest it.",
+      "score": 1420,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c13/",
+      "created_utc": 1795019700.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": "link: example.com"
+    },
+    "c14.1": {
+      "id": "c14.1",
+      "comment_id": "c14",
+      "author_key": "AZLV7",
+      "kind": "fact_claim",
+      "summary": "Claims: “I'm saying the edge is smaller and lumpier than \"10% vs 4.9%\" makes it look, which is why splitting it is totally reasonable.”",
+      "quote": "I'm saying the edge is smaller and lumpier than \"10% vs 4.9%\" makes it look, which is why splitting it is totally reasonable.",
+      "excerpt": "The S&P 500 has averaged around 10% a year since 1957\n\nThat's nominal, with dividends reinvested, averaged over ~70 years. After inflation it's more like 6-7%. And it's not a promise over 31 months: from 2000 through 2002 the market was down three years in a row.\n\nI'm not saying don't invest. I'm saying the edge is smaller and lumpier than \"10% vs 4.9%\" makes it look, which is why splitting it is totally reasonable.",
+      "score": 1105,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c14/",
+      "created_utc": 1795020540.0,
+      "is_op": false,
+      "depth": 1,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c04.1": {
+      "id": "c04.1",
+      "comment_id": "c04",
+      "author_key": "A7HAU",
+      "kind": "fact_claim",
+      "summary": "Claims: “Over long periods stocks have beaten 4.9% by a lot.”",
+      "quote": "Over long periods stocks have beaten 4.9% by a lot.",
+      "excerpt": "It IS guaranteed, it's just a low guaranteed return. Over long periods stocks have beaten 4.9% by a lot.",
+      "score": 1210,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c04/",
+      "created_utc": 1795020360.0,
+      "is_op": false,
+      "depth": 2,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c05.1": {
+      "id": "c05.1",
+      "comment_id": "c05",
+      "author_key": "AARIJ",
+      "kind": "fact_claim",
+      "summary": "Claims: “OP's loan has 31 months left.”",
+      "quote": "OP's loan has 31 months left.",
+      "excerpt": "Over long periods stocks have beaten 4.9% by a lot.\n\nOP's loan has 31 months left. That's not a long period, that's the part people in these threads always skip. Which is why I'd split it.",
+      "score": 806,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c05/",
+      "created_utc": 1795020840.0,
+      "is_op": false,
+      "depth": 3,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c06.1": {
+      "id": "c06.1",
+      "comment_id": "c06",
+      "author_key": "A7HAU",
+      "kind": "fact_claim",
+      "summary": "Claims: “Sure, but the money doesn't vanish at month 31.”",
+      "quote": "Sure, but the money doesn't vanish at month 31.",
+      "excerpt": "Sure, but the money doesn't vanish at month 31. He's not cashing out stocks to make car payments, the payments come out of his paycheck either way.",
+      "score": 650,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c06/",
+      "created_utc": 1795021260.0,
+      "is_op": false,
+      "depth": 4,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c25.1": {
+      "id": "c25.1",
+      "comment_id": "c25",
+      "author_key": "A7HAU",
+      "kind": "opinion",
+      "summary": "Argues: “Totally valid if it helps you sleep, but OP should know that's the emotional answer, not the math answer.”",
+      "quote": "Totally valid if it helps you sleep, but OP should know that's the emotional answer, not the math answer.",
+      "excerpt": "Totally valid if it helps you sleep, but OP should know that's the emotional answer, not the math answer.",
+      "score": 330,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c25/",
+      "created_utc": 1795020780.0,
+      "is_op": false,
+      "depth": 1,
+      "expertise": null,
+      "evidence": null
+    },
+    "c32.1": {
+      "id": "c32.1",
+      "comment_id": "c32",
+      "author_key": "AD5FD",
+      "kind": "fact_claim",
+      "summary": "Claims: “(and yes, I know the $385 you free up could be invested too.”",
+      "quote": "(and yes, I know the $385 you free up could be invested too.",
+      "excerpt": "(and yes, I know the $385 you free up could be invested too. it narrows the gap, it doesn't flip it)",
+      "score": 120,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c32/",
+      "created_utc": 1795021680.0,
+      "is_op": false,
+      "depth": 1,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "post.4": {
+      "id": "post.4",
+      "comment_id": "post",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Adds in an update: “To answer the common questions: no prepayment penalty on the loan (I called them), I've been at my job 4 years (government contractor), and yes”",
+      "quote": "To answer the common questions: no prepayment penalty on the loan (I called them), I've been at my job 4 years (government contractor), and yes",
+      "excerpt": "29M, single, make about $68k. Just got a $16,000 bonus, which turned into about $11,500 after withholding (ugh).\n\nCurrent situation:\n\n- Car loan: $11,200 left at 4.9% APR, 31 payments to go, $385/mo\n- Emergency fund: ~$9,000 in a HYSA (about 4 months of expenses)\n- 401k: contributing 6%, employer matches 6%\n- No Roth IRA yet\n- No other debt, rent is $1,450\n\nMy dad says pay off the car immediately (\"debt is debt\"). My coworker says I'm leaving money on the table if I don't invest it. Reddit, settle this for me. Pay it off, invest it, or split it?\n\nEDIT: To answer the common questions: no prepayment penalty on the loan (I called them), I've been at my job 4 years (government contractor), and yes I get the full 6% match.",
+      "score": 1876,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/",
+      "created_utc": 1795018800.0,
+      "is_op": true,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c15.1": {
+      "id": "c15.1",
+      "comment_id": "c15",
+      "author_key": "A3FBP",
+      "kind": "fact_claim",
+      "summary": "Claims: “The 4.9% is a nominal rate, so compare nominal to nominal and the gap is still there.”",
+      "quote": "The 4.9% is a nominal rate, so compare nominal to nominal and the gap is still there.",
+      "excerpt": "Inflation eats the loan too though. The 4.9% is a nominal rate, so compare nominal to nominal and the gap is still there.",
+      "score": 690,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c15/",
+      "created_utc": 1795020900.0,
+      "is_op": false,
+      "depth": 2,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c21.1": {
+      "id": "c21.1",
+      "comment_id": "c21",
+      "author_key": "ABMO2",
+      "kind": "fact_claim",
+      "summary": "Claims: “I would not want to be sitting on a paid-off car with $300 in checking if that renewal goes sideways.”",
+      "quote": "I would not want to be sitting on a paid-off car with $300 in checking if that renewal goes sideways.",
+      "excerpt": "Then yeah. I would not want to be sitting on a paid-off car with $300 in checking if that renewal goes sideways.",
+      "score": 640,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c21/",
+      "created_utc": 1795021020.0,
+      "is_op": false,
+      "depth": 2,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c36.1": {
+      "id": "c36.1",
+      "comment_id": "c36",
+      "author_key": "AZSDV",
+      "kind": "fact_claim",
+      "summary": "Claims: “About $7k into a Roth for this tax year, ~$3k on the loan to knock a chunk off, and the rest into the EF.”",
+      "quote": "About $7k into a Roth for this tax year, ~$3k on the loan to knock a chunk off, and the rest into the EF.",
+      "excerpt": "Split it. About $7k into a Roth for this tax year, ~$3k on the loan to knock a chunk off, and the rest into the EF. You get a little bit of everything.",
+      "score": 450,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c36/",
+      "created_utc": 1795021080.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c22.1": {
+      "id": "c22.1",
+      "comment_id": "c22",
+      "author_key": "A7HAU",
+      "kind": "fact_claim",
+      "summary": "Claims: “EF to 6 months, Roth with the rest.”",
+      "quote": "EF to 6 months, Roth with the rest.",
+      "excerpt": "Agree with this tbh. EF to 6 months, Roth with the rest. I'd still leave the car alone.",
+      "score": 420,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c22/",
+      "created_utc": 1795021380.0,
+      "is_op": false,
+      "depth": 1,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c23.1": {
+      "id": "c23.1",
+      "comment_id": "c23",
+      "author_key": "AIGHR",
+      "kind": "fact_claim",
+      "summary": "Claims: “Gov contractor here, 3 different contracts in 8 years.”",
+      "quote": "Gov contractor here, 3 different contracts in 8 years.",
+      "excerpt": "Gov contractor here, 3 different contracts in 8 years. Rosa is right. You can go from \"super stable\" to a stop-work order in about a week.",
+      "score": 380,
+      "url": "https://www.reddit.com/r/personalfinance/comments/pfloanvsin/got_a_16k_bonus_pay_off_my_4/c23/",
+      "created_utc": 1795021800.0,
+      "is_op": false,
+      "depth": 1,
+      "expertise": "says they're a gov contractor",
+      "evidence": "data"
+    }
+  },
+  "authors": {
+    "OP": {
+      "key": "OP",
+      "username": "ledger_lemur_29",
+      "is_op": true,
+      "speakable": "ledger lemur 29",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/ledger_lemur_29/"
+    },
+    "AYEO2": {
+      "key": "AYEO2",
+      "username": "AutoModerator",
+      "is_op": false,
+      "speakable": "Auto Moderator",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/AutoModerator/"
+    },
+    "A7HAU": {
+      "key": "A7HAU",
+      "username": "index_fund_ivy",
+      "is_op": false,
+      "speakable": "index fund ivy",
+      "descriptor": null,
+      "main": true,
+      "url": "https://www.reddit.com/user/index_fund_ivy/"
+    },
+    "AARIJ": {
+      "key": "AARIJ",
+      "username": "sunk_cost_sally",
+      "is_op": false,
+      "speakable": "sunk cost sally",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/sunk_cost_sally/"
+    },
+    "A3LRE": {
+      "key": "A3LRE",
+      "username": "wallet_wizard_9",
+      "is_op": false,
+      "speakable": "wallet wizard 9",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/wallet_wizard_9/"
+    },
+    "A6CBG": {
+      "key": "A6CBG",
+      "username": "fee_only_frances",
+      "is_op": false,
+      "speakable": "fee only frances",
+      "descriptor": "a commenter who says they're a CFP",
+      "main": true,
+      "url": "https://www.reddit.com/user/fee_only_frances/"
+    },
+    "AAXTK": {
+      "key": "AAXTK",
+      "username": "skeptical_sparrow",
+      "is_op": false,
+      "speakable": "skeptical sparrow",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/skeptical_sparrow/"
+    },
+    "A3FBP": {
+      "key": "A3FBP",
+      "username": "three_fund_theo",
+      "is_op": false,
+      "speakable": "three fund theo",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/three_fund_theo/"
+    },
+    "AZLV7": {
+      "key": "AZLV7",
+      "username": "real_returns_rhea",
+      "is_op": false,
+      "speakable": "real returns rhea",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/real_returns_rhea/"
+    },
+    "APOTJ": {
+      "key": "APOTJ",
+      "username": "link_skeptic_lou",
+      "is_op": false,
+      "speakable": "link skeptic lou",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/link_skeptic_lou/"
+    },
+    "ABMO2": {
+      "key": "ABMO2",
+      "username": "rainy_day_rosa",
+      "is_op": false,
+      "speakable": "rainy day rosa",
+      "descriptor": null,
+      "main": true,
+      "url": "https://www.reddit.com/user/rainy_day_rosa/"
+    },
+    "AIGHR": {
+      "key": "AIGHR",
+      "username": "contract_life_carl",
+      "is_op": false,
+      "speakable": "contract life carl",
+      "descriptor": "a commenter who says they're a gov contractor",
+      "main": false,
+      "url": "https://www.reddit.com/user/contract_life_carl/"
+    },
+    "AU5JQ": {
+      "key": "AU5JQ",
+      "username": "debt_free_dana",
+      "is_op": false,
+      "speakable": "debt free dana",
+      "descriptor": null,
+      "main": true,
+      "url": "https://www.reddit.com/user/debt_free_dana/"
+    },
+    "A2ZFA": {
+      "key": "A2ZFA",
+      "username": "quiet_quokka_finance",
+      "is_op": false,
+      "speakable": "quiet quokka finance",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/quiet_quokka_finance/"
+    },
+    "AD5FD": {
+      "key": "AD5FD",
+      "username": "amortization_andy",
+      "is_op": false,
+      "speakable": "amortization andy",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/amortization_andy/"
+    },
+    "AR4ZP": {
+      "key": "AR4ZP",
+      "username": "principal_paula",
+      "is_op": false,
+      "speakable": "principal paula",
+      "descriptor": null,
+      "main": true,
+      "url": "https://www.reddit.com/user/principal_paula/"
+    },
+    "AUK36": {
+      "key": "AUK36",
+      "username": "another_tuesday_acct",
+      "is_op": false,
+      "speakable": "another tuesday acct",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/another_tuesday_acct/"
+    },
+    "AZSDV": {
+      "key": "AZSDV",
+      "username": "split_the_difference_sid",
+      "is_op": false,
+      "speakable": "split the difference sid",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/split_the_difference_sid/"
+    },
+    "AMYSG": {
+      "key": "AMYSG",
+      "username": "hodl_hector",
+      "is_op": false,
+      "speakable": "hodl hector",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/hodl_hector/"
+    },
+    "A7RWC": {
+      "key": "A7RWC",
+      "username": "roth_ira_rae",
+      "is_op": false,
+      "speakable": "roth ira rae",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/roth_ira_rae/"
+    },
+    "A3OPX": {
+      "key": "A3OPX",
+      "username": "grandpa_greenback",
+      "is_op": false,
+      "speakable": "grandpa greenback",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/grandpa_greenback/"
+    },
+    "ATGKM": {
+      "key": "ATGKM",
+      "username": "lurking_larch",
+      "is_op": false,
+      "speakable": "lurking larch",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/lurking_larch/"
+    }
+  },
+  "positions": {
+    "P4": {
+      "id": "P4",
+      "label": "I just think peace of mind is worth something and",
+      "statement": "I just think peace of mind is worth something and this sub pretends it isn't.",
+      "phrase": "a few commenters",
+      "count_phrase": "three commenters",
+      "authors": 3,
+      "minority": false,
+      "theme_id": "T3"
+    },
+    "P5": {
+      "id": "P5",
+      "label": "Investing = a higher expected return",
+      "statement": "Investing = a higher expected return, but over a 2-3 year window the range of outcomes is wide.",
+      "phrase": "two commenters",
+      "count_phrase": "two commenters",
+      "authors": 2,
+      "minority": false,
+      "theme_id": "T3"
+    },
+    "P6": {
+      "id": "P6",
+      "label": "Honestly I'd bump the emergency fund up to 6 months",
+      "statement": "Honestly I'd bump the emergency fund up to 6 months first.",
+      "phrase": "two commenters",
+      "count_phrase": "two commenters",
+      "authors": 2,
+      "minority": false,
+      "theme_id": "T3"
+    },
+    "P7": {
+      "id": "P7",
+      "label": "Investing your $11.5k for the same 31 months at an",
+      "statement": "Investing your $11.5k for the same 31 months at an assumed 7% would expect roughly $2,200 in gains, but that's an expected number with real",
+      "phrase": "two commenters",
+      "count_phrase": "two commenters",
+      "authors": 2,
+      "minority": false,
+      "theme_id": "T3"
+    },
+    "P9": {
+      "id": "P9",
+      "label": "$385 back every month and nobody has a lien on",
+      "statement": "$385 back every month and nobody has a lien on my car.",
+      "phrase": "two commenters",
+      "count_phrase": "two commenters",
+      "authors": 2,
+      "minority": false,
+      "theme_id": "T3"
+    },
+    "P10": {
+      "id": "P10",
+      "label": "Dad is that you",
+      "statement": "dad is that you",
+      "phrase": "two commenters",
+      "count_phrase": "two commenters",
+      "authors": 2,
+      "minority": false,
+      "theme_id": "T3"
+    },
+    "P11": {
+      "id": "P11",
+      "label": "Totally valid if it helps you sleep",
+      "statement": "Totally valid if it helps you sleep, but OP should know that's the emotional answer, not the math answer.",
+      "phrase": "one commenter",
+      "count_phrase": "one commenter",
+      "authors": 1,
+      "minority": true,
+      "theme_id": "T3"
+    },
+    "P12": {
+      "id": "P12",
+      "label": "I know the $385 you free up could be invested",
+      "statement": "(and yes, I know the $385 you free up could be invested too.",
+      "phrase": "one commenter",
+      "count_phrase": "one commenter",
+      "authors": 1,
+      "minority": true,
+      "theme_id": "T3"
+    },
+    "P13": {
+      "id": "P13",
+      "label": "If you do throw extra money at the loan",
+      "statement": "If you do throw extra money at the loan, call the lender and make sure it goes to PRINCIPAL.",
+      "phrase": "two commenters",
+      "count_phrase": "two commenters",
+      "authors": 2,
+      "minority": false,
+      "theme_id": "T4"
+    },
+    "P20": {
+      "id": "P20",
+      "label": "Update for anyone who finds this later",
+      "statement": "Update for anyone who finds this later: I'm going to (1) top up the emergency fund to 6 months since my contract renews next fall",
+      "phrase": "two commenters",
+      "count_phrase": "two commenters",
+      "authors": 2,
+      "minority": false,
+      "theme_id": "T8"
+    }
+  },
+  "verdict_tally": null,
+  "content_notes": [],
+  "verification": {
+    "checked_at": "2026-12-11T13:36:50Z",
+    "judge": "skipped (offline mode)",
+    "sentences_checked": 108,
+    "errors": 0,
+    "warnings": 0,
+    "unsupported": 0,
+    "revised": 0,
+    "dropped": 0,
+    "whole_digest": [
+      {
+        "code": "length",
+        "severity": "info",
+        "message": "The script is 889 words, 26% off the target of 1200.",
+        "source": "check"
+      }
+    ],
+    "hold_audio": false,
+    "summary": "108 sentences checked; judge: skipped (offline mode); 0 errors, 0 warnings."
+  },
+  "cost": {
+    "usd": 0.0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "calls": 4,
+    "cached_calls": 0,
+    "by_stage": {
+      "extract": 0.0,
+      "consolidate": 0.0,
+      "write": 0.0,
+      "script": 0.0
+    }
+  },
+  "created_at": "2026-12-11T13:36:50Z",
+  "previous_snapshot_id": null,
+  "analysis_key": "3f6bb8d78e55477c5c03aa1a20157f13d0ffa8e905914291ccad59820dbeeaed",
+  "new_contribution_ids": []
+}

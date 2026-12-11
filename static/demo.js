@@ -4,7 +4,7 @@
 (() => {
   const HOW = "https://github.com/JonathanJiWu/reddit-listener#quick-start";
   const MESSAGES = {
-    "": "This is a read-only demo, so this needs your own copy of Reddit Listener.",
+    "": "This is a read-only demo, so this needs your own copy of Forum Listener.",
     reddit: "The threads in this demo are made up, so there's no Reddit page to open.",
   };
   let toast = null;

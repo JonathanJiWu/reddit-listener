@@ -1,0 +1,2570 @@
+{
+  "format": "forum-listener.digest.v1",
+  "snapshot_id": "sn_6e7ad7a7e4f7f832",
+  "thread": {
+    "post_id": "amalightho",
+    "title": "I spent 11 years as a keeper on a remote rock lighthouse before it was automated in 1998. AMA!",
+    "subreddit": "IAmA",
+    "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/",
+    "author": "keeper_of_hollin_skerry",
+    "created_utc": 1794679200.0,
+    "captured_at": "2026-12-01T12:00:00Z",
+    "num_comments": 49,
+    "flair": "Unique Experience",
+    "is_self": true,
+    "link_domain": null,
+    "nsfw": false,
+    "locked": false,
+    "archived": false
+  },
+  "options": {
+    "length": "standard",
+    "style": "narrator",
+    "names": "main",
+    "coverage": "top",
+    "max_comments": 2000,
+    "focus": null,
+    "review_gate": "auto_hold",
+    "economy": false,
+    "make_audio": true
+  },
+  "engine": "heuristic",
+  "thread_type": "ama",
+  "question": "I spent 11 years as a keeper on a remote rock lighthouse before it was automated in 1998. AMA!",
+  "tldr": [
+    {
+      "id": "d1",
+      "text": "No single view dominated; replies ranged from “The big winter storm of 1990” to “Cleaning the lantern glass and the lens every morning…”",
+      "cites": [
+        "c15.1",
+        "c14.1",
+        "c20.1",
+        "c03.1",
+        "c02.1",
+        "c05.1"
+      ],
+      "signpost": false,
+      "generated": false,
+      "edited": false,
+      "flags": [],
+      "verdict": null
+    }
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "kind": "overview",
+      "title": "Who's answering",
+      "intro": [],
+      "points": [
+        {
+          "id": "s1p1",
+          "kind": "summary",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d2",
+              "text": "{{who:OP}} explains: “From 1987 to 1998 I was one of the keepers at Hollin Skerry Light, a lighthouse on a bare rock about 14 miles offshore.”",
+              "cites": [
+                "post.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        },
+        {
+          "id": "s1p2",
+          "kind": "summary",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d3",
+              "text": "{{who:OP}} explains: “In 1998 the light was automated, and we were the last crew.”",
+              "cites": [
+                "post.2"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        }
+      ],
+      "position_ids": [],
+      "stats_line": null,
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s2",
+      "kind": "theme",
+      "title": "The main replies",
+      "intro": [
+        {
+          "id": "d22",
+          "text": "Opinions were divided here.",
+          "cites": [],
+          "signpost": true,
+          "generated": false,
+          "edited": false,
+          "flags": [],
+          "verdict": null
+        }
+      ],
+      "points": [
+        {
+          "id": "s2p2",
+          "kind": "fact_claim",
+          "relation": "main",
+          "position_id": "P1",
+          "sentences": [
+            {
+              "id": "d4",
+              "text": "{{support:P1}} took this view.",
+              "cites": [
+                "c15.1",
+                "c14.1",
+                "c20.1",
+                "c22.1",
+                "c17.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d5",
+              "text": "{{who:OP}} said: “The big winter storm of 1990.”",
+              "cites": [
+                "c15.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s2p1",
+              "kind": "question",
+              "relation": "support",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d6",
+                  "text": "{{who:AKSOE}} added: “What was the worst storm you went through?”",
+                  "cites": [
+                    "c14.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        },
+        {
+          "id": "s2p4",
+          "kind": "opinion",
+          "relation": "main",
+          "position_id": "P2",
+          "sentences": [
+            {
+              "id": "d7",
+              "text": "Another view came from {{support:P2}}.",
+              "cites": [
+                "c03.1",
+                "c02.1",
+                "c05.1",
+                "c07.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d8",
+              "text": "{{who:OP}} put it this way: “Cleaning the lantern glass and the lens every morning, because the salt crust builds up fast.”",
+              "cites": [
+                "c03.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s2p3",
+              "kind": "question",
+              "relation": "support",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d9",
+                  "text": "{{who:AZ5AQ}} added: “What did an ordinary day actually look like?”",
+                  "cites": [
+                    "c02.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        },
+        {
+          "id": "s2p6",
+          "kind": "opinion",
+          "relation": "main",
+          "position_id": "P3",
+          "sentences": [
+            {
+              "id": "d10",
+              "text": "Another view came from {{support:P3}}.",
+              "cites": [
+                "c10.1",
+                "c09.1",
+                "c13.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d11",
+              "text": "{{who:OP}} put it this way: “We each had a hobby: I built ship models and listened to a lot of shortwave radio, and one of the others played chess by”",
+              "cites": [
+                "c10.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s2p5",
+              "kind": "question",
+              "relation": "support",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d12",
+                  "text": "{{who:AHYUX}} added: “How did you deal with the isolation?”",
+                  "cites": [
+                    "c09.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        },
+        {
+          "id": "s2p8",
+          "kind": "experience",
+          "relation": "main",
+          "position_id": "P4",
+          "sentences": [
+            {
+              "id": "d13",
+              "text": "Another view came from {{support:P4}}.",
+              "cites": [
+                "c29.1",
+                "c28.1",
+                "c34.1",
+                "c31.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d14",
+              "text": "{{who:OP}} shared: “I went out once in 2015 on a maintenance trip and it was strange to see my old bunk room full of feathers.”",
+              "cites": [
+                "c29.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s2p7",
+              "kind": "question",
+              "relation": "support",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d15",
+                  "text": "{{who:A6QKB}} added: “How did it feel when the light was automated?”",
+                  "cites": [
+                    "c28.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        },
+        {
+          "id": "s2p10",
+          "kind": "opinion",
+          "relation": "main",
+          "position_id": "P5",
+          "sentences": [
+            {
+              "id": "d16",
+              "text": "Another view came from {{support:P5}}.",
+              "cites": [
+                "c25.1",
+                "c23.1",
+                "c27.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d17",
+              "text": "{{who:OP}} put it this way: “Food came out on the relief boat at every crew change: fresh stuff for the first week, then tins.”",
+              "cites": [
+                "c25.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s2p9",
+              "kind": "question",
+              "relation": "support",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d18",
+                  "text": "{{who:ABAXG}} added: “What did you eat?”",
+                  "cites": [
+                    "c23.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        },
+        {
+          "id": "s2p12",
+          "kind": "fact_claim",
+          "relation": "main",
+          "position_id": "P6",
+          "sentences": [
+            {
+              "id": "d19",
+              "text": "Another view came from {{support:P6}}.",
+              "cites": [
+                "c41.1",
+                "c40.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d20",
+              "text": "{{who:OP}} said: “People have sent me that story about 200 times.”",
+              "cites": [
+                "c41.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s2p11",
+              "kind": "question",
+              "relation": "support",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d21",
+                  "text": "{{who:AZLSV}} added: “Did a navy ship ever insist that YOU move out of the way?”",
+                  "cites": [
+                    "c40.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        }
+      ],
+      "position_ids": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5",
+        "P6"
+      ],
+      "stats_line": "6 positions · 7 commenters",
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s3",
+      "kind": "theme",
+      "title": "“By my time we had strict procedures…”",
+      "intro": [],
+      "points": [
+        {
+          "id": "s3p2",
+          "kind": "experience",
+          "relation": "main",
+          "position_id": "P7",
+          "sentences": [
+            {
+              "id": "d23",
+              "text": "{{support:P7}} took this view.",
+              "cites": [
+                "c39.1",
+                "c38.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d24",
+              "text": "{{who:OP}} shared: “By my time we had strict procedures: we filtered the mercury once a year with gloves and masks, and kept the room ventilated.”",
+              "cites": [
+                "c39.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s3p1",
+              "kind": "question",
+              "relation": "support",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d25",
+                  "text": "{{who:ANFLV}} added: “Is it true lighthouse keepers went mad from mercury?”",
+                  "cites": [
+                    "c38.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        }
+      ],
+      "position_ids": [
+        "P7"
+      ],
+      "stats_line": "two commenters",
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s4",
+      "kind": "theme",
+      "title": "“Did you ever have a light-bulb moment out there”",
+      "intro": [],
+      "points": [
+        {
+          "id": "s4p2",
+          "kind": "question",
+          "relation": "main",
+          "position_id": "P8",
+          "sentences": [
+            {
+              "id": "d26",
+              "text": "{{support:P8}} took this view.",
+              "cites": [
+                "c44.1",
+                "c45.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            },
+            {
+              "id": "d27",
+              "text": "{{who:AYLQ7}} asked: “Did you ever have a light-bulb moment out there?”",
+              "cites": [
+                "c44.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": [
+            {
+              "id": "s4p1",
+              "kind": "opinion",
+              "relation": "support",
+              "position_id": null,
+              "sentences": [
+                {
+                  "id": "d28",
+                  "text": "{{who:OP}} added: “Every night, technically.”",
+                  "cites": [
+                    "c45.1"
+                  ],
+                  "signpost": false,
+                  "generated": false,
+                  "edited": false,
+                  "flags": [],
+                  "verdict": null
+                }
+              ],
+              "quote_from": null,
+              "sub_points": []
+            }
+          ]
+        }
+      ],
+      "position_ids": [
+        "P8"
+      ],
+      "stats_line": "two commenters",
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s5",
+      "kind": "facts",
+      "title": "Claims worth checking",
+      "intro": [],
+      "points": [
+        {
+          "id": "s5p1",
+          "kind": "fact_claim",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d29",
+              "text": "{{who:OP}} claims: “In 1994 we spotted a fishing boat with engine failure drifting toward the reef at night, and we kept the coastguard updated on its position”",
+              "cites": [
+                "c20.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        },
+        {
+          "id": "s5p2",
+          "kind": "fact_claim",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d30",
+              "text": "{{who:AQ4B3}} claims: “My grandfather was an assistant keeper at Hollin Skerry in the 1950s!”",
+              "cites": [
+                "c42.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        },
+        {
+          "id": "s5p3",
+          "kind": "fact_claim",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d31",
+              "text": "{{who:OP}} claims: “One of my colleagues had appendicitis in 1996 and was lifted off in a gale.”",
+              "cites": [
+                "c22.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        },
+        {
+          "id": "s5p4",
+          "kind": "fact_claim",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d32",
+              "text": "{{who:OP}} claims: “Some of it was certainly spray, and I couldn't tell you the height of a wave at 3am.”",
+              "cites": [
+                "c17.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        }
+      ],
+      "position_ids": [],
+      "stats_line": "6 claims",
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s6",
+      "kind": "op_updates",
+      "title": "Updates from the original poster",
+      "intro": [],
+      "points": [
+        {
+          "id": "s6p1",
+          "kind": "summary",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d33",
+              "text": "In an update, {{who:OP}} added: “Taking a break for dinner, back in an hour.”",
+              "cites": [
+                "post.3"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        },
+        {
+          "id": "s6p2",
+          "kind": "summary",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d34",
+              "text": "In an update, {{who:OP}} added: “Lots of great questions!”",
+              "cites": [
+                "post.4"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        }
+      ],
+      "position_ids": [],
+      "stats_line": null,
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    },
+    {
+      "id": "s7",
+      "kind": "wrap_up",
+      "title": "Where the thread landed",
+      "intro": [
+        {
+          "id": "d36",
+          "text": "This digest was put together offline, without an AI model, so it quotes commenters instead of summarizing them.",
+          "cites": [],
+          "signpost": true,
+          "generated": false,
+          "edited": false,
+          "flags": [],
+          "verdict": null
+        }
+      ],
+      "points": [
+        {
+          "id": "s7p1",
+          "kind": "summary",
+          "relation": "main",
+          "position_id": null,
+          "sentences": [
+            {
+              "id": "d35",
+              "text": "No single view clearly won out; the leading positions had about the same number of supporters.",
+              "cites": [
+                "c15.1",
+                "c14.1",
+                "c03.1",
+                "c02.1",
+                "c10.1",
+                "c09.1"
+              ],
+              "signpost": false,
+              "generated": false,
+              "edited": false,
+              "flags": [],
+              "verdict": null
+            }
+          ],
+          "quote_from": null,
+          "sub_points": []
+        }
+      ],
+      "position_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "stats_line": "3 positions · 4 commenters",
+      "confidence": "high",
+      "locked": false,
+      "hidden": false
+    }
+  ],
+  "script": {
+    "style": "narrator",
+    "chapters": [
+      {
+        "id": "ch0",
+        "title": "Introduction",
+        "section_ids": [],
+        "segments": [
+          {
+            "id": "ch0g1",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v1",
+                "text": "This is an automatically generated digest of a Reddit discussion on r/IAmA, captured on December 1st.",
+                "cites": [],
+                "signpost": true,
+                "generated": true,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v2",
+                "text": "The post, titled “I spent 11 years as a keeper on a remote rock lighthouse before it was automated in 1998. AMA,” went up on November 14th.",
+                "cites": [],
+                "signpost": true,
+                "generated": true,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v3",
+                "text": "It covers 49 comments.",
+                "cites": [],
+                "signpost": true,
+                "generated": true,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": true
+      },
+      {
+        "id": "ch1",
+        "title": "Who's answering",
+        "section_ids": [
+          "s1"
+        ],
+        "segments": [
+          {
+            "id": "ch1g1",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v4",
+                "text": "Let's start with the situation.",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch1g2",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v5",
+                "text": "{{who:OP}} explains: “From 1987 to 1998 I was one of the keepers at Hollin Skerry Light, a lighthouse on a bare rock about 14 miles offshore.”",
+                "cites": [
+                  "post.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch1g3",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v6",
+                "text": "{{who:OP}} explains: “In 1998 the light was automated, and we were the last crew.”",
+                "cites": [
+                  "post.2"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch2",
+        "title": "The main replies",
+        "section_ids": [
+          "s2"
+        ],
+        "segments": [
+          {
+            "id": "ch2g1",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v7",
+                "text": "Next: The main replies.",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch2g2",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v8",
+                "text": "Opinions were divided here.",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch2g3",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v9",
+                "text": "{{support:P1}} took this view.",
+                "cites": [
+                  "c15.1",
+                  "c14.1",
+                  "c20.1",
+                  "c22.1",
+                  "c17.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v10",
+                "text": "{{who:OP}} said: “The big winter storm of 1990.”",
+                "cites": [
+                  "c15.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v11",
+                "text": "{{who:AKSOE}} added: “What was the worst storm you went through?”",
+                "cites": [
+                  "c14.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch2g4",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v12",
+                "text": "Another view came from {{support:P2}}.",
+                "cites": [
+                  "c03.1",
+                  "c02.1",
+                  "c05.1",
+                  "c07.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v13",
+                "text": "{{who:OP}} put it this way: “Cleaning the lantern glass and the lens every morning, because the salt crust builds up fast.”",
+                "cites": [
+                  "c03.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v14",
+                "text": "{{who:AZ5AQ}} added: “What did an ordinary day actually look like?”",
+                "cites": [
+                  "c02.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch2g5",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v15",
+                "text": "Another view came from {{support:P3}}.",
+                "cites": [
+                  "c10.1",
+                  "c09.1",
+                  "c13.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v16",
+                "text": "{{who:OP}} put it this way: “We each had a hobby: I built ship models and listened to a lot of shortwave radio, and one of the others played chess by”",
+                "cites": [
+                  "c10.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v17",
+                "text": "{{who:AHYUX}} added: “How did you deal with the isolation?”",
+                "cites": [
+                  "c09.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch2g6",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v18",
+                "text": "Another view came from {{support:P4}}.",
+                "cites": [
+                  "c29.1",
+                  "c28.1",
+                  "c34.1",
+                  "c31.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v19",
+                "text": "{{who:OP}} shared: “I went out once in 2015 on a maintenance trip and it was strange to see my old bunk room full of feathers.”",
+                "cites": [
+                  "c29.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v20",
+                "text": "{{who:A6QKB}} added: “How did it feel when the light was automated?”",
+                "cites": [
+                  "c28.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch2g7",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v21",
+                "text": "Another view came from {{support:P5}}.",
+                "cites": [
+                  "c25.1",
+                  "c23.1",
+                  "c27.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v22",
+                "text": "{{who:OP}} put it this way: “Food came out on the relief boat at every crew change: fresh stuff for the first week, then tins.”",
+                "cites": [
+                  "c25.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v23",
+                "text": "{{who:ABAXG}} added: “What did you eat?”",
+                "cites": [
+                  "c23.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch2g8",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v24",
+                "text": "Another view came from {{support:P6}}.",
+                "cites": [
+                  "c41.1",
+                  "c40.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v25",
+                "text": "{{who:OP}} said: “People have sent me that story about 200 times.”",
+                "cites": [
+                  "c41.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v26",
+                "text": "{{who:AZLSV}} added: “Did a navy ship ever insist that YOU move out of the way?”",
+                "cites": [
+                  "c40.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch3",
+        "title": "“By my time we had strict procedures…”",
+        "section_ids": [
+          "s3"
+        ],
+        "segments": [
+          {
+            "id": "ch3g1",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v27",
+                "text": "Next: “By my time we had strict procedures…”.",
+                "cites": [
+                  "c39.1",
+                  "c38.1"
+                ],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch3g2",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v28",
+                "text": "{{support:P7}} took this view.",
+                "cites": [
+                  "c39.1",
+                  "c38.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v29",
+                "text": "{{who:OP}} shared: “By my time we had strict procedures: we filtered the mercury once a year with gloves and masks, and kept the room ventilated.”",
+                "cites": [
+                  "c39.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v30",
+                "text": "{{who:ANFLV}} added: “Is it true lighthouse keepers went mad from mercury?”",
+                "cites": [
+                  "c38.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch4",
+        "title": "“Did you ever have a light-bulb moment out there”",
+        "section_ids": [
+          "s4"
+        ],
+        "segments": [
+          {
+            "id": "ch4g1",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v31",
+                "text": "Next: “Did you ever have a light-bulb moment out there”.",
+                "cites": [
+                  "c44.1",
+                  "c45.1"
+                ],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch4g2",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v32",
+                "text": "{{support:P8}} took this view.",
+                "cites": [
+                  "c44.1",
+                  "c45.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v33",
+                "text": "{{who:AYLQ7}} asked: “Did you ever have a light-bulb moment out there?”",
+                "cites": [
+                  "c44.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v34",
+                "text": "{{who:OP}} added: “Every night, technically.”",
+                "cites": [
+                  "c45.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch5",
+        "title": "Claims worth checking",
+        "section_ids": [
+          "s5"
+        ],
+        "segments": [
+          {
+            "id": "ch5g1",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v35",
+                "text": "Next: Claims worth checking.",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch5g2",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v36",
+                "text": "{{who:OP}} claims: “In 1994 we spotted a fishing boat with engine failure drifting toward the reef at night, and we kept the coastguard updated on its position”",
+                "cites": [
+                  "c20.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch5g3",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v37",
+                "text": "{{who:AQ4B3}} claims: “My grandfather was an assistant keeper at Hollin Skerry in the 1950s!”",
+                "cites": [
+                  "c42.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch5g4",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v38",
+                "text": "{{who:OP}} claims: “One of my colleagues had appendicitis in 1996 and was lifted off in a gale.”",
+                "cites": [
+                  "c22.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch5g5",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v39",
+                "text": "{{who:OP}} claims: “Some of it was certainly spray, and I couldn't tell you the height of a wave at 3am.”",
+                "cites": [
+                  "c17.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch6",
+        "title": "Updates from the original poster",
+        "section_ids": [
+          "s6"
+        ],
+        "segments": [
+          {
+            "id": "ch6g1",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v40",
+                "text": "Next: Updates from the original poster.",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch6g2",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v41",
+                "text": "In an update, {{who:OP}} added: “Taking a break for dinner, back in an hour.”",
+                "cites": [
+                  "post.3"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch6g3",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v42",
+                "text": "In an update, {{who:OP}} added: “Lots of great questions!”",
+                "cites": [
+                  "post.4"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch7",
+        "title": "Where the thread landed",
+        "section_ids": [
+          "s7"
+        ],
+        "segments": [
+          {
+            "id": "ch7g1",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v43",
+                "text": "Finally, where the thread landed.",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch7g2",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v44",
+                "text": "This digest was put together offline, without an AI model, so it quotes commenters instead of summarizing them.",
+                "cites": [],
+                "signpost": true,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          },
+          {
+            "id": "ch7g3",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v45",
+                "text": "No single view clearly won out; the leading positions had about the same number of supporters.",
+                "cites": [
+                  "c15.1",
+                  "c14.1",
+                  "c03.1",
+                  "c02.1",
+                  "c10.1",
+                  "c09.1"
+                ],
+                "signpost": false,
+                "generated": false,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": false
+      },
+      {
+        "id": "ch8",
+        "title": "Wrap-up",
+        "section_ids": [],
+        "segments": [
+          {
+            "id": "ch8g1",
+            "speaker": "narrator",
+            "sentences": [
+              {
+                "id": "v46",
+                "text": "That's the digest.",
+                "cites": [],
+                "signpost": true,
+                "generated": true,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v47",
+                "text": "Remember that it was put together automatically from a snapshot taken on December 1st, and that the most upvoted views are not necessarily correct.",
+                "cites": [],
+                "signpost": true,
+                "generated": true,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              },
+              {
+                "id": "v48",
+                "text": "The full discussion, with every comment in context, is on Reddit.",
+                "cites": [],
+                "signpost": true,
+                "generated": true,
+                "edited": false,
+                "flags": [],
+                "verdict": null
+              }
+            ]
+          }
+        ],
+        "generated": true
+      }
+    ],
+    "stale": false,
+    "word_count": 635,
+    "target_words": 1200
+  },
+  "coverage_note": "Covers 49 comments, captured Dec 1, 2026.",
+  "coverage": {
+    "captured": 49,
+    "reported": 49,
+    "with_content": 49,
+    "analyzed": 48,
+    "skipped_budget": 0,
+    "noise": 1,
+    "failed": 0,
+    "contributions": 52,
+    "deleted": 0,
+    "removed": 0,
+    "bots": 1,
+    "unexpanded_comments": 0,
+    "continue_threads": 0,
+    "partial": false,
+    "mode": "full",
+    "distinct_authors": 11,
+    "injections": 0
+  },
+  "sources": {
+    "c15.1": {
+      "id": "c15.1",
+      "comment_id": "c15",
+      "author_key": "OP",
+      "kind": "fact_claim",
+      "summary": "Claims: “The big winter storm of 1990.”",
+      "quote": "The big winter storm of 1990.",
+      "excerpt": "The big winter storm of 1990. Waves were coming over the lantern gallery, which is about 30 meters up. The whole tower shook; you could feel it in your teeth. Two of the lower windows blew in and we spent the night pushing mattresses against them. The radio aerial went, so for two days the coastguard didn't know if we were okay. That was the only time I was truly scared out there.",
+      "score": 3900,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c15/",
+      "created_utc": 1794680640.0,
+      "is_op": true,
+      "depth": 1,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c14.1": {
+      "id": "c14.1",
+      "comment_id": "c14",
+      "author_key": "AKSOE",
+      "kind": "question",
+      "summary": "Asks: “What was the worst storm you went through?”",
+      "quote": "What was the worst storm you went through?",
+      "excerpt": "What was the worst storm you went through?",
+      "score": 2500,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c14/",
+      "created_utc": 1794679800.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c20.1": {
+      "id": "c20.1",
+      "comment_id": "c20",
+      "author_key": "OP",
+      "kind": "fact_claim",
+      "summary": "Claims: “In 1994 we spotted a fishing boat with engine failure drifting toward the reef at night, and we kept the coastguard updated on its position…”",
+      "quote": "In 1994 we spotted a fishing boat with engine failure drifting toward the reef at night, and we kept the coastguard updated on its position",
+      "excerpt": "Not hands-on: you can't launch anything from a rock like ours. But a couple of times we were the closest eyes. In 1994 we spotted a fishing boat with engine failure drifting toward the reef at night, and we kept the coastguard updated on its position by radio until the lifeboat reached it. Everyone was fine.",
+      "score": 1500,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c20/",
+      "created_utc": 1794682200.0,
+      "is_op": true,
+      "depth": 2,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c03.1": {
+      "id": "c03.1",
+      "comment_id": "c03",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Says: “Cleaning the lantern glass and the lens every morning, because the salt crust builds up fast.”",
+      "quote": "Cleaning the lantern glass and the lens every morning, because the salt crust builds up fast.",
+      "excerpt": "Ha, everyone imagines that. It was mostly maintenance and routine. Weather observations every three hours, day and night, radioed in to the coastguard. Cleaning the lantern glass and the lens every morning, because the salt crust builds up fast. Running and servicing the generators. Painting, always painting, salt eats everything. Writing up the log.\n\nBy my time the light itself mostly looked after itself: it was electric, with a backup. The \"watching\" was really watching the weather and the sea.",
+      "score": 4100,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c03/",
+      "created_utc": 1794680040.0,
+      "is_op": true,
+      "depth": 1,
+      "expertise": null,
+      "evidence": null
+    },
+    "c02.1": {
+      "id": "c02.1",
+      "comment_id": "c02",
+      "author_key": "AZ5AQ",
+      "kind": "question",
+      "summary": "Asks: “What did an ordinary day actually look like?”",
+      "quote": "What did an ordinary day actually look like?",
+      "excerpt": "What did an ordinary day actually look like? Was it mostly sitting around watching the light?",
+      "score": 3200,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c02/",
+      "created_utc": 1794679560.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c05.1": {
+      "id": "c05.1",
+      "comment_id": "c05",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Says: “The official logs went to the archives when we left.”",
+      "quote": "The official logs went to the archives when we left.",
+      "excerpt": "The official logs went to the archives when we left. I kept a personal diary though, eleven years of it. Mostly weather, what we ate, and complaints about one colleague's snoring.",
+      "score": 1200,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c05/",
+      "created_utc": 1794681480.0,
+      "is_op": true,
+      "depth": 3,
+      "expertise": null,
+      "evidence": null
+    },
+    "post.1": {
+      "id": "post.1",
+      "comment_id": "post",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Explains: “From 1987 to 1998 I was one of the keepers at Hollin Skerry Light, a lighthouse on a bare rock about 14 miles offshore.”",
+      "quote": "From 1987 to 1998 I was one of the keepers at Hollin Skerry Light, a lighthouse on a bare rock about 14 miles offshore.",
+      "excerpt": "Hi Reddit! From 1987 to 1998 I was one of the keepers at Hollin Skerry Light, a lighthouse on a bare rock about 14 miles offshore. There were always three of us on the rock, working four weeks on and four weeks off, relieved by boat (and by helicopter in the later years). In 1998 the light was automated, and we were the last crew. These days I volunteer at a heritage lighthouse museum and give tours. My daughter talked me into doing this. Ask me anything: the storms, the boredom, the food, the ghosts (sorry, no ghosts). Proof: me with my old diary, in front of the museum's lens [link: img.example.com] I'll be answering from 6pm until about 9pm, and again tomorrow morning. EDIT: Taking a break for dinner, back in an hour. Lots of great questions! EDIT 2: Signing off for tonight. I'll answer more in the morning. Thank you all, this has been a lot of fun.…",
+      "score": 24310,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/",
+      "created_utc": 1794679200.0,
+      "is_op": true,
+      "depth": 0,
+      "expertise": "says they were a keeper",
+      "evidence": null
+    },
+    "post.2": {
+      "id": "post.2",
+      "comment_id": "post",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Explains: “In 1998 the light was automated, and we were the last crew.”",
+      "quote": "In 1998 the light was automated, and we were the last crew.",
+      "excerpt": "Hi Reddit! From 1987 to 1998 I was one of the keepers at Hollin Skerry Light, a lighthouse on a bare rock about 14 miles offshore. There were always three of us on the rock, working four weeks on and four weeks off, relieved by boat (and by helicopter in the later years). In 1998 the light was automated, and we were the last crew. These days I volunteer at a heritage lighthouse museum and give tours. My daughter talked me into doing this. Ask me anything: the storms, the boredom, the food, the ghosts (sorry, no ghosts). Proof: me with my old diary, in front of the museum's lens [link: img.example.com] I'll be answering from 6pm until about 9pm, and again tomorrow morning. EDIT: Taking a break for dinner, back in an hour. Lots of great questions! EDIT 2: Signing off for tonight. I'll answer more in the morning. Thank you all, this has been a lot of fun.…",
+      "score": 24310,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/",
+      "created_utc": 1794679200.0,
+      "is_op": true,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c22.1": {
+      "id": "c22.1",
+      "comment_id": "c22",
+      "author_key": "OP",
+      "kind": "fact_claim",
+      "summary": "Claims: “One of my colleagues had appendicitis in 1996 and was lifted off in a gale.”",
+      "quote": "One of my colleagues had appendicitis in 1996 and was lifted off in a gale.",
+      "excerpt": "We all had first-aid training, and the medical kit could have stocked a small clinic. For anything serious, a helicopter. One of my colleagues had appendicitis in 1996 and was lifted off in a gale. Terrifying for him, but he was fine.",
+      "score": 800,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c22/",
+      "created_utc": 1794682620.0,
+      "is_op": true,
+      "depth": 2,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c17.1": {
+      "id": "c17.1",
+      "comment_id": "c17",
+      "author_key": "OP",
+      "kind": "fact_claim",
+      "summary": "Claims: “Some of it was certainly spray, and I couldn't tell you the height of a wave at 3am.”",
+      "quote": "Some of it was certainly spray, and I couldn't tell you the height of a wave at 3am.",
+      "excerpt": "Fair question. Some of it was certainly spray, and I couldn't tell you the height of a wave at 3am. But we had green water, meaning solid water, not spray, hitting the lantern glass that night. It's in the official log, and one pane was cracked in the morning.",
+      "score": 700,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c17/",
+      "created_utc": 1794682680.0,
+      "is_op": true,
+      "depth": 3,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c07.1": {
+      "id": "c07.1",
+      "comment_id": "c07",
+      "author_key": "OP",
+      "kind": "experience",
+      "summary": "Shares: “He'd tell you I was the one snoring.”",
+      "quote": "He'd tell you I was the one snoring.",
+      "excerpt": "He'd tell you I was the one snoring. History is written by whoever does the AMA.",
+      "score": 800,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c07/",
+      "created_utc": 1794682320.0,
+      "is_op": true,
+      "depth": 5,
+      "expertise": null,
+      "evidence": "personal_experience"
+    },
+    "c10.1": {
+      "id": "c10.1",
+      "comment_id": "c10",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Says: “We each had a hobby: I built ship models and listened to a lot of shortwave radio, and one of the others played chess by…”",
+      "quote": "We each had a hobby: I built ship models and listened to a lot of shortwave radio, and one of the others played chess by",
+      "excerpt": "Constantly, ha. Three people on a rock not much bigger than a tennis court. The trick was routine, and respecting each other's quiet time. We each had a hobby: I built ship models and listened to a lot of shortwave radio, and one of the others played chess by radio with a keeper on another station.\n\nThe hardest part wasn't the other two. It was missing things at home: birthdays, my daughter's first school play. A month is a long time when you have a toddler.",
+      "score": 3300,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c10/",
+      "created_utc": 1794680400.0,
+      "is_op": true,
+      "depth": 1,
+      "expertise": null,
+      "evidence": null
+    },
+    "c09.1": {
+      "id": "c09.1",
+      "comment_id": "c09",
+      "author_key": "AHYUX",
+      "kind": "question",
+      "summary": "Asks: “How did you deal with the isolation?”",
+      "quote": "How did you deal with the isolation?",
+      "excerpt": "How did you deal with the isolation? Did you ever get on each other's nerves?",
+      "score": 2700,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c09/",
+      "created_utc": 1794679680.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c13.1": {
+      "id": "c13.1",
+      "comment_id": "c13",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Says: “They played one game for about two years.”",
+      "quote": "They played one game for about two years.",
+      "excerpt": "They played one game for about two years. I don't think it ever finished. Two very patient men.",
+      "score": 600,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c13/",
+      "created_utc": 1794682500.0,
+      "is_op": true,
+      "depth": 3,
+      "expertise": null,
+      "evidence": null
+    },
+    "c29.1": {
+      "id": "c29.1",
+      "comment_id": "c29",
+      "author_key": "OP",
+      "kind": "experience",
+      "summary": "Shares: “I went out once in 2015 on a maintenance trip and it was strange to see my old bunk room full of feathers.”",
+      "quote": "I went out once in 2015 on a maintenance trip and it was strange to see my old bunk room full of feathers.",
+      "excerpt": "Mixed. We knew it was coming for years, and honestly the automated system is very reliable. But it felt like the end of something. Now the light is a solar-powered LED, monitored from the mainland. The keepers' quarters are empty and the birds have taken over. I went out once in 2015 on a maintenance trip and it was strange to see my old bunk room full of feathers.",
+      "score": 2300,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c29/",
+      "created_utc": 1794681120.0,
+      "is_op": true,
+      "depth": 1,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c28.1": {
+      "id": "c28.1",
+      "comment_id": "c28",
+      "author_key": "A6QKB",
+      "kind": "question",
+      "summary": "Asks: “How did it feel when the light was automated?”",
+      "quote": "How did it feel when the light was automated?",
+      "excerpt": "How did it feel when the light was automated? What's out there now?",
+      "score": 1900,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c28/",
+      "created_utc": 1794680160.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c34.1": {
+      "id": "c34.1",
+      "comment_id": "c34",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Says: “Almost no paid keeper jobs exist anymore, at least anywhere I know of.”",
+      "quote": "Almost no paid keeper jobs exist anymore, at least anywhere I know of.",
+      "excerpt": "Almost no paid keeper jobs exist anymore, at least anywhere I know of. But lots of heritage lighthouses need volunteers and caretakers, and a few even come with a cottage. That's what I do now. It's not the same, but you still get the view.",
+      "score": 1000,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c34/",
+      "created_utc": 1794682440.0,
+      "is_op": true,
+      "depth": 2,
+      "expertise": null,
+      "evidence": null
+    },
+    "c31.1": {
+      "id": "c31.1",
+      "comment_id": "c31",
+      "author_key": "OP",
+      "kind": "opinion",
+      "summary": "Argues: “The automated light is better than we were at the one job of keeping the light lit.”",
+      "quote": "The automated light is better than we were at the one job of keeping the light lit.",
+      "excerpt": "I'm a bit torn on that. The automated light is better than we were at the one job of keeping the light lit. But you're right that we were also eyes on the sea, and that part wasn't replaced. Radar and satellites cover most of it now, not all of it.",
+      "score": 900,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c31/",
+      "created_utc": 1794682860.0,
+      "is_op": true,
+      "depth": 3,
+      "expertise": null,
+      "evidence": null
+    },
+    "c25.1": {
+      "id": "c25.1",
+      "comment_id": "c25",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Says: “Food came out on the relief boat at every crew change: fresh stuff for the first week, then tins.”",
+      "quote": "Food came out on the relief boat at every crew change: fresh stuff for the first week, then tins.",
+      "excerpt": "Sorry to your uncle, but not on ours! It was bare rock with salt spray everywhere. Nothing grew, and a chicken would have been blown into the sea. Food came out on the relief boat at every crew change: fresh stuff for the first week, then tins. We fished off the landing when the weather allowed, mostly mackerel in summer. Water was rain collected in cisterns, and we tested it regularly.",
+      "score": 2600,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c25/",
+      "created_utc": 1794680880.0,
+      "is_op": true,
+      "depth": 2,
+      "expertise": null,
+      "evidence": null
+    },
+    "c23.1": {
+      "id": "c23.1",
+      "comment_id": "c23",
+      "author_key": "ABAXG",
+      "kind": "question",
+      "summary": "Asks: “What did you eat?”",
+      "quote": "What did you eat?",
+      "excerpt": "What did you eat? Did you grow anything?",
+      "score": 2100,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c23/",
+      "created_utc": 1794679920.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c27.1": {
+      "id": "c27.1",
+      "comment_id": "c27",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Says: “Some island stations with real soil did have gardens.”",
+      "quote": "Some island stations with real soil did have gardens.",
+      "excerpt": "Probably! Some island stations with real soil did have gardens. Ours was just rock.",
+      "score": 300,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c27/",
+      "created_utc": 1794682740.0,
+      "is_op": true,
+      "depth": 4,
+      "expertise": null,
+      "evidence": null
+    },
+    "c41.1": {
+      "id": "c41.1",
+      "comment_id": "c41",
+      "author_key": "OP",
+      "kind": "fact_claim",
+      "summary": "Claims: “People have sent me that story about 200 times.”",
+      "quote": "People have sent me that story about 200 times.",
+      "excerpt": "Ha! People have sent me that story about 200 times. It's a joke. It never happened to me, and as far as I know it never happened to anyone. The naval ships we spoke to on the radio were always very polite.",
+      "score": 1900,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c41/",
+      "created_utc": 1794682140.0,
+      "is_op": true,
+      "depth": 1,
+      "expertise": null,
+      "evidence": "data"
+    },
+    "c40.1": {
+      "id": "c40.1",
+      "comment_id": "c40",
+      "author_key": "AZLSV",
+      "kind": "question",
+      "summary": "Asks: “Did a navy ship ever insist that YOU move out of the way?”",
+      "quote": "Did a navy ship ever insist that YOU move out of the way?",
+      "excerpt": "Did a navy ship ever insist that YOU move out of the way? (the famous \"we're a lighthouse, your call\" story)",
+      "score": 1400,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c40/",
+      "created_utc": 1794681000.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c39.1": {
+      "id": "c39.1",
+      "comment_id": "c39",
+      "author_key": "OP",
+      "kind": "experience",
+      "summary": "Shares: “By my time we had strict procedures: we filtered the mercury once a year with gloves and masks, and kept the room ventilated.”",
+      "quote": "By my time we had strict procedures: we filtered the mercury once a year with gloves and masks, and kept the room ventilated.",
+      "excerpt": "There's a grain of truth to it. Many older lights, ours included, had the big lens floating on a bath of mercury so it could turn smoothly. Mercury vapor is toxic, and in the old days some keepers got ill from it. By my time we had strict procedures: we filtered the mercury once a year with gloves and masks, and kept the room ventilated. Nobody went mad on my watch, but I'm glad it's gone now.",
+      "score": 1500,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c39/",
+      "created_utc": 1794681840.0,
+      "is_op": true,
+      "depth": 1,
+      "expertise": null,
+      "evidence": "personal_experience"
+    },
+    "c38.1": {
+      "id": "c38.1",
+      "comment_id": "c38",
+      "author_key": "ANFLV",
+      "kind": "question",
+      "summary": "Asks: “Is it true lighthouse keepers went mad from mercury?”",
+      "quote": "Is it true lighthouse keepers went mad from mercury?",
+      "excerpt": "Is it true lighthouse keepers went mad from mercury?",
+      "score": 1200,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c38/",
+      "created_utc": 1794680760.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c44.1": {
+      "id": "c44.1",
+      "comment_id": "c44",
+      "author_key": "AYLQ7",
+      "kind": "question",
+      "summary": "Asks: “Did you ever have a light-bulb moment out there?”",
+      "quote": "Did you ever have a light-bulb moment out there?",
+      "excerpt": "Did you ever have a light-bulb moment out there?",
+      "score": 700,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c44/",
+      "created_utc": 1794681480.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c45.1": {
+      "id": "c45.1",
+      "comment_id": "c45",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Says: “Every night, technically.”",
+      "quote": "Every night, technically.",
+      "excerpt": "Every night, technically.",
+      "score": 500,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c45/",
+      "created_utc": 1794682920.0,
+      "is_op": true,
+      "depth": 1,
+      "expertise": null,
+      "evidence": null
+    },
+    "c42.1": {
+      "id": "c42.1",
+      "comment_id": "c42",
+      "author_key": "AQ4B3",
+      "kind": "fact_claim",
+      "summary": "Claims: “My grandfather was an assistant keeper at Hollin Skerry in the 1950s!”",
+      "quote": "My grandfather was an assistant keeper at Hollin Skerry in the 1950s!",
+      "excerpt": "My grandfather was an assistant keeper at Hollin Skerry in the 1950s! He used to say they had to wind the clockwork for the lens by hand every couple of hours, all night.",
+      "score": 900,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c42/",
+      "created_utc": 1794681240.0,
+      "is_op": false,
+      "depth": 0,
+      "expertise": "says their grandfather was an assistant keeper",
+      "evidence": "data"
+    },
+    "post.3": {
+      "id": "post.3",
+      "comment_id": "post",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Adds in an update: “Taking a break for dinner, back in an hour.”",
+      "quote": "Taking a break for dinner, back in an hour.",
+      "excerpt": "Hi Reddit! From 1987 to 1998 I was one of the keepers at Hollin Skerry Light, a lighthouse on a bare rock about 14 miles offshore. There were always three of us on the rock, working four weeks on and four weeks off, relieved by boat (and by helicopter in the later years). In 1998 the light was automated, and we were the last crew. These days I volunteer at a heritage lighthouse museum and give tours. My daughter talked me into doing this. Ask me anything: the storms, the boredom, the food, the ghosts (sorry, no ghosts). Proof: me with my old diary, in front of the museum's lens [link: img.example.com] I'll be answering from 6pm until about 9pm, and again tomorrow morning. EDIT: Taking a break for dinner, back in an hour. Lots of great questions! EDIT 2: Signing off for tonight. I'll answer more in the morning. Thank you all, this has been a lot of fun.…",
+      "score": 24310,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/",
+      "created_utc": 1794679200.0,
+      "is_op": true,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "post.4": {
+      "id": "post.4",
+      "comment_id": "post",
+      "author_key": "OP",
+      "kind": "claim",
+      "summary": "Adds in an update: “Lots of great questions!”",
+      "quote": "Lots of great questions!",
+      "excerpt": "Hi Reddit! From 1987 to 1998 I was one of the keepers at Hollin Skerry Light, a lighthouse on a bare rock about 14 miles offshore. There were always three of us on the rock, working four weeks on and four weeks off, relieved by boat (and by helicopter in the later years). In 1998 the light was automated, and we were the last crew. These days I volunteer at a heritage lighthouse museum and give tours. My daughter talked me into doing this. Ask me anything: the storms, the boredom, the food, the ghosts (sorry, no ghosts). Proof: me with my old diary, in front of the museum's lens [link: img.example.com] I'll be answering from 6pm until about 9pm, and again tomorrow morning. EDIT: Taking a break for dinner, back in an hour. Lots of great questions! EDIT 2: Signing off for tonight. I'll answer more in the morning. Thank you all, this has been a lot of fun.…",
+      "score": 24310,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/",
+      "created_utc": 1794679200.0,
+      "is_op": true,
+      "depth": 0,
+      "expertise": null,
+      "evidence": null
+    },
+    "c16.1": {
+      "id": "c16.1",
+      "comment_id": "c16",
+      "author_key": "A6GAP",
+      "kind": "fact_claim",
+      "summary": "Claims: “Waves over a 30m gallery sounds exaggerated tbh.”",
+      "quote": "Waves over a 30m gallery sounds exaggerated tbh.",
+      "excerpt": "Waves over a 30m gallery sounds exaggerated tbh. Are you sure it wasn't spray?",
+      "score": 500,
+      "url": "https://www.reddit.com/r/IAmA/comments/amalightho/i_spent_11_years_as_a_keeper_on/c16/",
+      "created_utc": 1794682080.0,
+      "is_op": false,
+      "depth": 2,
+      "expertise": null,
+      "evidence": "data"
+    }
+  },
+  "authors": {
+    "OP": {
+      "key": "OP",
+      "username": "keeper_of_hollin_skerry",
+      "is_op": true,
+      "speakable": "keeper of hollin skerry",
+      "descriptor": "a commenter who says they were a keeper",
+      "main": false,
+      "url": "https://www.reddit.com/user/keeper_of_hollin_skerry/"
+    },
+    "AYEO2": {
+      "key": "AYEO2",
+      "username": "AutoModerator",
+      "is_op": false,
+      "speakable": "Auto Moderator",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/AutoModerator/"
+    },
+    "AZ5AQ": {
+      "key": "AZ5AQ",
+      "username": "salt_and_static",
+      "is_op": false,
+      "speakable": "salt and static",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/salt_and_static/"
+    },
+    "AIBRW": {
+      "key": "AIBRW",
+      "username": "logbook_larissa",
+      "is_op": false,
+      "speakable": "logbook larissa",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/logbook_larissa/"
+    },
+    "A76GE": {
+      "key": "A76GE",
+      "username": "snore_police",
+      "is_op": false,
+      "speakable": "snore police",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/snore_police/"
+    },
+    "AMWJ4": {
+      "key": "AMWJ4",
+      "username": "history_is_written",
+      "is_op": false,
+      "speakable": "history is written",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/history_is_written/"
+    },
+    "AHYUX": {
+      "key": "AHYUX",
+      "username": "lonely_lighthouse_q",
+      "is_op": false,
+      "speakable": "lonely lighthouse q",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/lonely_lighthouse_q/"
+    },
+    "AVLW7": {
+      "key": "AVLW7",
+      "username": "my_dad_was_at_sea",
+      "is_op": false,
+      "speakable": "my dad was at sea",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/my_dad_was_at_sea/"
+    },
+    "AFJAW": {
+      "key": "AFJAW",
+      "username": "chess_by_radio",
+      "is_op": false,
+      "speakable": "chess by radio",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/chess_by_radio/"
+    },
+    "AKSOE": {
+      "key": "AKSOE",
+      "username": "wave_watcher_wes",
+      "is_op": false,
+      "speakable": "wave watcher wes",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/wave_watcher_wes/"
+    },
+    "A6GAP": {
+      "key": "A6GAP",
+      "username": "skeptical_seaman",
+      "is_op": false,
+      "speakable": "skeptical seaman",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/skeptical_seaman/"
+    },
+    "AHUUU": {
+      "key": "AHUUU",
+      "username": "rescue_curious",
+      "is_op": false,
+      "speakable": "rescue curious",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/rescue_curious/"
+    },
+    "AFP2S": {
+      "key": "AFP2S",
+      "username": "medevac_maddie",
+      "is_op": false,
+      "speakable": "medevac maddie",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/medevac_maddie/"
+    },
+    "ABAXG": {
+      "key": "ABAXG",
+      "username": "hungry_harbor",
+      "is_op": false,
+      "speakable": "hungry harbor",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/hungry_harbor/"
+    },
+    "A3W44": {
+      "key": "A3W44",
+      "username": "garden_guess_gus",
+      "is_op": false,
+      "speakable": "garden guess gus",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/garden_guess_gus/"
+    },
+    "A6QKB": {
+      "key": "A6QKB",
+      "username": "automation_feelings",
+      "is_op": false,
+      "speakable": "automation feelings",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/automation_feelings/"
+    },
+    "A5EBE": {
+      "key": "A5EBE",
+      "username": "old_ways_olwen",
+      "is_op": false,
+      "speakable": "old ways olwen",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/old_ways_olwen/"
+    },
+    "AKKGW": {
+      "key": "AKKGW",
+      "username": "career_switch_cas",
+      "is_op": false,
+      "speakable": "career switch cas",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/career_switch_cas/"
+    },
+    "A3KFT": {
+      "key": "A3KFT",
+      "username": "ghost_hunter_gia",
+      "is_op": false,
+      "speakable": "ghost hunter gia",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/ghost_hunter_gia/"
+    },
+    "AYZRL": {
+      "key": "AYZRL",
+      "username": "owl_appreciator",
+      "is_op": false,
+      "speakable": "owl appreciator",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/owl_appreciator/"
+    },
+    "ANFLV": {
+      "key": "ANFLV",
+      "username": "mercury_madness_q",
+      "is_op": false,
+      "speakable": "mercury madness q",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/mercury_madness_q/"
+    },
+    "AZLSV": {
+      "key": "AZLSV",
+      "username": "carrier_joke_fan",
+      "is_op": false,
+      "speakable": "carrier joke fan",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/carrier_joke_fan/"
+    },
+    "AQ4B3": {
+      "key": "AQ4B3",
+      "username": "grandpa_keeper_story",
+      "is_op": false,
+      "speakable": "grandpa keeper story",
+      "descriptor": "a commenter who says their grandfather was an assistant keeper",
+      "main": false,
+      "url": "https://www.reddit.com/user/grandpa_keeper_story/"
+    },
+    "AYLQ7": {
+      "key": "AYLQ7",
+      "username": "pun_lord_pierce",
+      "is_op": false,
+      "speakable": "pun lord pierce",
+      "descriptor": null,
+      "main": true,
+      "url": "https://www.reddit.com/user/pun_lord_pierce/"
+    },
+    "A2IVR": {
+      "key": "A2IVR",
+      "username": "seal_fan_sophie",
+      "is_op": false,
+      "speakable": "seal fan sophie",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/seal_fan_sophie/"
+    },
+    "AOWY4": {
+      "key": "AOWY4",
+      "username": "late_to_the_party_lu",
+      "is_op": false,
+      "speakable": "late to the party lu",
+      "descriptor": null,
+      "main": false,
+      "url": "https://www.reddit.com/user/late_to_the_party_lu/"
+    }
+  },
+  "positions": {
+    "P1": {
+      "id": "P1",
+      "label": "The big winter storm of 1990",
+      "statement": "The big winter storm of 1990.",
+      "phrase": "two commenters",
+      "count_phrase": "two commenters",
+      "authors": 2,
+      "minority": false,
+      "theme_id": "T1"
+    },
+    "P2": {
+      "id": "P2",
+      "label": "Cleaning the lantern glass and the lens every morning",
+      "statement": "Cleaning the lantern glass and the lens every morning, because the salt crust builds up fast.",
+      "phrase": "two commenters",
+      "count_phrase": "two commenters",
+      "authors": 2,
+      "minority": false,
+      "theme_id": "T1"
+    },
+    "P3": {
+      "id": "P3",
+      "label": "We each had a hobby",
+      "statement": "We each had a hobby: I built ship models and listened to a lot of shortwave radio, and one of the others played chess by",
+      "phrase": "two commenters",
+      "count_phrase": "two commenters",
+      "authors": 2,
+      "minority": false,
+      "theme_id": "T1"
+    },
+    "P4": {
+      "id": "P4",
+      "label": "I went out once in 2015 on a maintenance trip",
+      "statement": "I went out once in 2015 on a maintenance trip and it was strange to see my old bunk room full of feathers.",
+      "phrase": "two commenters",
+      "count_phrase": "two commenters",
+      "authors": 2,
+      "minority": false,
+      "theme_id": "T1"
+    },
+    "P5": {
+      "id": "P5",
+      "label": "Food came out on the relief boat at every crew",
+      "statement": "Food came out on the relief boat at every crew change: fresh stuff for the first week, then tins.",
+      "phrase": "two commenters",
+      "count_phrase": "two commenters",
+      "authors": 2,
+      "minority": false,
+      "theme_id": "T1"
+    },
+    "P6": {
+      "id": "P6",
+      "label": "People have sent me that story about 200 times",
+      "statement": "People have sent me that story about 200 times.",
+      "phrase": "two commenters",
+      "count_phrase": "two commenters",
+      "authors": 2,
+      "minority": false,
+      "theme_id": "T1"
+    },
+    "P7": {
+      "id": "P7",
+      "label": "By my time we had strict procedures",
+      "statement": "By my time we had strict procedures: we filtered the mercury once a year with gloves and masks, and kept the room ventilated.",
+      "phrase": "two commenters",
+      "count_phrase": "two commenters",
+      "authors": 2,
+      "minority": false,
+      "theme_id": "T2"
+    },
+    "P8": {
+      "id": "P8",
+      "label": "Did you ever have a light-bulb moment out there",
+      "statement": "Did you ever have a light-bulb moment out there?",
+      "phrase": "two commenters",
+      "count_phrase": "two commenters",
+      "authors": 2,
+      "minority": false,
+      "theme_id": "T3"
+    }
+  },
+  "verdict_tally": null,
+  "content_notes": [],
+  "verification": {
+    "checked_at": "2026-12-11T13:43:52Z",
+    "judge": "skipped (offline mode)",
+    "sentences_checked": 84,
+    "errors": 0,
+    "warnings": 1,
+    "unsupported": 0,
+    "revised": 0,
+    "dropped": 0,
+    "whole_digest": [
+      {
+        "code": "length",
+        "severity": "warning",
+        "message": "The script is 635 words; the target is about 1200.",
+        "source": "check"
+      }
+    ],
+    "hold_audio": false,
+    "summary": "84 sentences checked; judge: skipped (offline mode); 0 errors, 1 warnings."
+  },
+  "cost": {
+    "usd": 0.0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "calls": 4,
+    "cached_calls": 0,
+    "by_stage": {
+      "extract": 0.0,
+      "consolidate": 0.0,
+      "write": 0.0,
+      "script": 0.0
+    }
+  },
+  "created_at": "2026-12-11T13:43:52Z",
+  "previous_snapshot_id": null,
+  "analysis_key": "19b64b1ffd0580f5520c200e1a3175462c164972fa9f90c3d501530ac4eea385",
+  "new_contribution_ids": []
+}

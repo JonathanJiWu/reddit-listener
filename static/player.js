@@ -215,8 +215,8 @@
     const chapter = currentChapter >= 0 ? chapters[currentChapter].title : "";
     navigator.mediaSession.metadata = new MediaMetadata({
       title: player.dataset.title + (chapter ? ` — ${chapter}` : ""),
-      artist: "Reddit Listener",
-      album: player.dataset.subreddit || "Reddit Listener",
+      artist: "Forum Listener",
+      album: player.dataset.subreddit || "Forum Listener",
       artwork: [{ src: new URL("cover.png", document.querySelector('script[src*="player.js"]').src).href, sizes: "1400x1400", type: "image/png" }],
     });
   }

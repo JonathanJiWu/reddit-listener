@@ -4,12 +4,13 @@
 (() => {
   const panel = document.getElementById("extension-capture");
   if (!panel) return;
-  const APP = "reddit-listener-app";
-  const EXT = "reddit-listener-extension";
+  const APP = "forum-listener-app";
+  const EXT = "forum-listener-extension";
   const statusEl = document.getElementById("ext-status");
   const detailEl = document.getElementById("ext-detail");
   const progressEl = document.getElementById("ext-progress");
   const startButton = document.getElementById("ext-start");
+  const visibleButton = document.getElementById("ext-visible");
   const maxSelect = document.getElementById("ext-max");
   const pending = new Map();
   let extension = null;
@@ -64,18 +65,20 @@
     });
   }
 
-  function startCapture() {
+  // mode "visible" reads only the comments the page shows; otherwise the extension's own
+  // setting applies (full unless the user chose visible there).
+  function startCapture(mode) {
     if (capturing) return;
     capturing = true;
     startButton.disabled = true;
+    visibleButton.hidden = true;
     progressEl.hidden = false;
     progressEl.removeAttribute("value");
     setStatus("Capturing… keep this tab open.", "The extension opens the thread in a background tab.");
     try { sessionStorage.setItem("captured:" + panel.dataset.url, "1"); } catch (_) { /* private mode */ }
-    const requestId = send("capture", {
-      url: panel.dataset.url,
-      options: { maxComments: Number(maxSelect.value) || 2000, mode: "full" },
-    });
+    const options = { maxComments: Number(maxSelect.value) || 2000 };
+    if (mode === "visible") options.mode = "visible";
+    const requestId = send("capture", { url: panel.dataset.url, options });
     pending.set(requestId, (msg) => {
       if (msg.type === "capture-progress") {
         const counts = [];
@@ -92,14 +95,19 @@
           const target = new URL(msg.preflightUrl, window.location.origin);
           window.location.assign(target.origin === window.location.origin ? target.href : "/snapshots/" + msg.snapshotId);
         } else {
-          setStatus("The capture didn't work.", msg.error || "Unknown error.");
+          // Refused: not logged in, or blocked. The comments the page shows may still be readable.
+          const offerVisible = msg.code === "refused" && mode !== "visible";
+          setStatus("The capture didn't work.", (msg.error || "Unknown error.") + (offerVisible
+            ? " Or capture only the comments the page shows: fewer, and without the hidden replies." : ""));
           startButton.disabled = false;
           startButton.textContent = "Try again";
+          visibleButton.hidden = !offerVisible;
         }
       }
     });
   }
 
-  startButton.addEventListener("click", startCapture);
+  startButton.addEventListener("click", () => startCapture());
+  visibleButton.addEventListener("click", () => startCapture("visible"));
   ping();
 })();

@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Settings · Reddit Listener</title>
+  <title>Settings · Forum Listener</title>
   <meta name="theme-color" content="#1f5f5b">
-  <meta name="csrf-token" content="7d8b6fa6ac09cac94076c58aa4fd3ddd813fa976">
+  <meta name="csrf-token" content="401ee2c678014422ab1b8c1d2501e504a17cbc43">
   <link rel="icon" href="../static/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../static/style.css">
   <link rel="stylesheet" href="../static/demo.css">
@@ -16,7 +16,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="inner">
-      <a class="brand" href="../index.html"><img src="../static/icon.svg" alt="" width="28" height="28">Reddit Listener</a>
+      <a class="brand" href="../index.html"><img src="../static/icon.svg" alt="" width="28" height="28">Forum Listener</a>
       <nav class="site-nav" aria-label="Main">
         <ul>
           <li><a href="../index.html">Home</a></li>
@@ -31,7 +31,7 @@
   <main id="main" class="narrow">
   <div class="notice demo-note" role="note">
     <p><strong>This is a demo</strong> with made-up threads: read the digests and play the episodes. To capture
-      real threads and make your own, run Reddit Listener on your computer.
+      real threads and make your own, run Forum Listener on your computer.
       <a href="https://github.com/JonathanJiWu/reddit-listener#quick-start">How to run it</a> · <a href="https://github.com/JonathanJiWu/reddit-listener/releases/latest">Android app</a></p>
   </div>
 <h1>Settings</h1>
@@ -43,7 +43,7 @@
   <p class="notice warning">Right now this server answers only on this computer (http://localhost:8000). The pairing page
     explains how to make it reachable from your phone.</p>
   <form method="post" action="#" data-demo-off="" class="actions">
-    <input type="hidden" name="csrf" value="7d8b6fa6ac09cac94076c58aa4fd3ddd813fa976">
+    <input type="hidden" name="csrf" value="401ee2c678014422ab1b8c1d2501e504a17cbc43">
     <button type="submit" class="primary">Pair a phone</button>
   </form>
   <p class="hint">No phones are paired yet.</p>
@@ -65,7 +65,7 @@
       <button type="button" class="small" data-copy="#device-token">Copy</button></div>
   </details>
   <form method="post" action="#" data-demo-off="" class="actions" data-confirm="Make a new token? The extension stops working until you paste the new one.">
-    <input type="hidden" name="csrf" value="7d8b6fa6ac09cac94076c58aa4fd3ddd813fa976">
+    <input type="hidden" name="csrf" value="401ee2c678014422ab1b8c1d2501e504a17cbc43">
     <input type="hidden" name="which" value="device">
     <button type="submit" class="small">Make a new token</button>
   </form>
@@ -82,14 +82,14 @@
       <button type="button" class="small" data-copy="#feed-url">Copy</button></div>
   </details>
   <form method="post" action="#" data-demo-off="" class="actions" data-confirm="Make a new feed address? The old one stops working.">
-    <input type="hidden" name="csrf" value="7d8b6fa6ac09cac94076c58aa4fd3ddd813fa976">
+    <input type="hidden" name="csrf" value="401ee2c678014422ab1b8c1d2501e504a17cbc43">
     <input type="hidden" name="which" value="feed">
     <button type="submit" class="small">Make a new feed address</button>
   </form>
 </section>
 
 <form method="post" action="#" data-demo-off="">
-  <input type="hidden" name="csrf" value="7d8b6fa6ac09cac94076c58aa4fd3ddd813fa976">
+  <input type="hidden" name="csrf" value="401ee2c678014422ab1b8c1d2501e504a17cbc43">
   <section class="panel" id="analysis" aria-labelledby="analysis-title">
     <h2 id="analysis-title">Analysis</h2>
     <fieldset>
@@ -147,7 +147,7 @@
   <h2 id="model-title">Kokoro voice model</h2>
   <p>Installed: <strong>kokoro-v1.0.int8.onnx</strong> (small).</p>
   <form method="post" action="#" data-demo-off="" class="actions">
-    <input type="hidden" name="csrf" value="7d8b6fa6ac09cac94076c58aa4fd3ddd813fa976">
+    <input type="hidden" name="csrf" value="401ee2c678014422ab1b8c1d2501e504a17cbc43">
     <label for="quality">Quality</label>
     <select id="quality" name="quality">
 <option value="small">Small (fastest, 92 MB)</option><option value="standard" selected>Standard (recommended, 177 MB)</option><option value="high">High (largest, 326 MB)</option>    </select>
@@ -166,7 +166,7 @@
 </section>
   </main>
   <footer class="site-footer">
-    <p>Reddit Listener 0.1.0 · Digests are automatic summaries: check the original thread before relying on them.</p>
+    <p>Forum Listener 0.1.0 · Digests are automatic summaries: check the original thread before relying on them.</p>
   </footer>
 <script src="../static/settings.js" defer></script></body>
 </html>
