@@ -28,6 +28,7 @@ const KEEPALIVE_INTERVAL_MS = 20 * 1000;
 const TAB_LOAD_TIMEOUT_MS = 60 * 1000;
 const PAGE_CONNECT_TIMEOUT_MS = 20 * 1000;
 const PAGE_SILENCE_TIMEOUT_MS = 150 * 1000;
+const MAX_PAGE_RESTARTS = 3; // a reload or a move to the thread's full address, see captureWithRestarts
 const UPLOAD_TIMEOUT_MS = 10 * 60 * 1000;
 const CHECK_TIMEOUT_MS = 10 * 1000;
 const MAX_UPLOAD_BYTES = 64 * 1024 * 1024;
@@ -45,11 +46,15 @@ const TEXT = {
   notConfigured: "The extension isn't set up yet: open its popup and paste the device token from the Listener app's Settings page.",
   notMatching: "This page isn't the Listener app address set in the extension.",
   notThread: "That isn't a link to a Reddit thread.",
+  pageGone: "The Reddit tab was closed or left the thread before the capture finished.",
   cancelled: Core.CANCELLED_MESSAGE,
 };
 
 /** An error whose message is meant for the person using the extension. */
 class UserError extends Error {}
+
+/** The page the capture was running in went away: the tab reloaded, moved on or closed. */
+class PageGoneError extends UserError {}
 
 function errorText(err) {
   if (err instanceof UserError || (err && err.name === "CaptureError")) return err.message;
@@ -300,7 +305,7 @@ async function runJob(job) {
     const tab = await openThreadTab(job);
     checkCancelled(job);
     job.postId = assertCapturableUrl(tab.url).postId || job.postId;
-    const blob = await captureInTab(job, tab.id, {
+    const blob = await captureWithRestarts(job, tab.id, {
       mode: options.mode,
       // scripting.executeScript drops null-valued properties from `args`, so "unlimited" is
       // spelled out here (capture-core reads it as null).
@@ -478,14 +483,31 @@ function startPageRunner(jobId, options) {
   return globalThis.RedditListenerPageRunner.start(jobId, options);
 }
 
-function describeInjectionError(err) {
+const ERROR_PAGE_TEXT = "Reddit didn't load in the tab (the browser showed an error page).";
+
+async function describeInjectionError(err, tabId) {
   const text = String((err && err.message) || err);
+  if (/error page/i.test(text)) return ERROR_PAGE_TEXT;
   if (/cannot access|permission|host/i.test(text)) {
+    // Firefox says "Missing host permission for the tab" when the tab shows one of its own error
+    // pages (no connection, a certificate warning), so check the permission before blaming it.
+    if (await canReadTab(tabId)) return ERROR_PAGE_TEXT;
     return "The extension isn't allowed to read reddit.com. Allow it in the browser's extension settings (site access for reddit.com), then try again.";
   }
-  if (/error page/i.test(text)) return "Reddit didn't load in the tab (the browser showed an error page).";
   if (/no tab|tab was closed/i.test(text)) return "The Reddit tab was closed.";
   return "Couldn't start the capture in the Reddit tab: " + text;
+}
+
+/** Whether the extension has site access for the address the tab is on. */
+async function canReadTab(tabId) {
+  try {
+    const tab = await chrome.tabs.get(tabId);
+    const url = new URL(tab.url || "");
+    if (url.protocol !== "https:" && url.protocol !== "http:") return false;
+    return await chrome.permissions.contains({ origins: [url.origin + "/*"] });
+  } catch (_) {
+    return false;
+  }
 }
 
 async function injectRunner(tabId, jobId, pageOptions) {
@@ -493,7 +515,38 @@ async function injectRunner(tabId, jobId, pageOptions) {
     await chrome.scripting.executeScript({ target: { tabId }, files: ["lib/capture-core.js", "lib/page-runner.js"] });
     await chrome.scripting.executeScript({ target: { tabId }, func: startPageRunner, args: [jobId, pageOptions] });
   } catch (err) {
-    throw new UserError(describeInjectionError(err));
+    if (await tabIsLoading(tabId)) throw new PageGoneError(TEXT.pageGone); // the page moved on meanwhile
+    throw new UserError(await describeInjectionError(err, tabId));
+  }
+}
+
+async function tabIsLoading(tabId) {
+  try {
+    return (await chrome.tabs.get(tabId)).status === "loading";
+  } catch (_) {
+    return false;
+  }
+}
+
+/**
+ * Run the capture in the tab, starting again if the page goes away under it while the tab stays
+ * on the same thread. Reddit sometimes first serves a blank browser-check page that reloads
+ * itself into the thread, or moves the tab to the thread's full address once a page has loaded;
+ * either takes the capture running in the page with it.
+ */
+async function captureWithRestarts(job, tabId, pageOptions) {
+  for (let restarts = 0; ; restarts += 1) {
+    try {
+      return await captureInTab(job, tabId, pageOptions);
+    } catch (err) {
+      if (!(err instanceof PageGoneError) || restarts >= MAX_PAGE_RESTARTS || job.cancelled) throw err;
+    }
+    const tab = await waitForTabReady(job, tabId);
+    checkCancelled(job);
+    const target = Core.parseThreadUrl(tab.url || "");
+    if (!target || target.postId !== job.postId) throw new PageGoneError(TEXT.pageGone);
+    assertCapturableUrl(tab.url); // still on a reddit.com host the extension can run in
+    setProgress(job, { phase: "opening", message: "Reddit reloaded the page. Starting again…" });
   }
 }
 
@@ -588,7 +641,7 @@ function handlePagePort(port) {
   });
   port.onDisconnect.addListener(() => {
     void chrome.runtime.lastError;
-    page.reject(new UserError("The Reddit tab was closed or left the thread before the capture finished."));
+    page.reject(new PageGoneError(TEXT.pageGone));
   });
 }
 

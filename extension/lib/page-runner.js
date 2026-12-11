@@ -15,6 +15,9 @@
   const CHUNK_CHARS = 1 << 20;
   const HEARTBEAT_MS = 15 * 1000;
   const VISIBLE_WAIT_MS = 5000;
+  const PAGE_WAIT_MS = 15 * 1000;
+  // Reddit's own app, or an old-Reddit thread: the tab shows Reddit, not a check page.
+  const REDDIT_PAGE_SELECTOR = "shreddit-app, shreddit-post, shreddit-comment, .thing.link, .thing.comment, #siteTable";
 
   function cancelledError() {
     const Core = globalThis.RedditListenerCapture;
@@ -37,6 +40,27 @@
       }
       if (signal) signal.addEventListener("abort", onAbort, { once: true });
     });
+  }
+
+  /**
+   * Whether the tab shows a page to capture from. Reddit sometimes first serves a blank
+   * browser-check page that reloads itself into the thread a moment later: requests made from it
+   * are refused, and the reload takes this script with it (the service worker then starts again
+   * on the new page). Reddit's app, an old-Reddit thread, or any page with text on it (such as
+   * Reddit's block page, which the capture then reports) is ready.
+   */
+  function pageReady(doc) {
+    if (!doc || doc.readyState === "loading") return false;
+    if (doc.querySelector(REDDIT_PAGE_SELECTOR)) return true;
+    const body = doc.body;
+    if (!body) return false;
+    const text = typeof body.innerText === "string" ? body.innerText : body.textContent;
+    return Boolean(text && text.trim());
+  }
+
+  async function waitForPage(doc, timeoutMs, signal) {
+    const deadline = Date.now() + timeoutMs;
+    while (!pageReady(doc) && Date.now() < deadline) await sleep(250, signal);
   }
 
   // Visible mode reads what is rendered; give a freshly loaded page a moment to render comments.
@@ -106,6 +130,12 @@
 
     (async () => {
       try {
+        if (!pageReady(document)) {
+          onProgress({ phase: "opening", comments: 0, requests: 0, message: "Waiting for Reddit to finish loading the thread…" });
+          // opts.pageWaitMs only ever shortens the wait (the tests use it).
+          const waitMs = Number.isFinite(opts.pageWaitMs) ? Math.max(0, Math.min(opts.pageWaitMs, PAGE_WAIT_MS)) : PAGE_WAIT_MS;
+          await waitForPage(document, waitMs, controller.signal);
+        }
         let bundle;
         if (opts.mode === "visible") {
           onProgress({ phase: "fetching", comments: 0, requests: 0, message: "Reading the comments shown on this page…" });

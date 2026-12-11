@@ -213,11 +213,17 @@
     };
   }
 
+  /**
+   * Content-script entry point. `win` is the content script's global: the window in Chrome, but
+   * in Firefox a sandbox that reaches the window through its prototype. So the top-frame check
+   * compares with `win.window` (the window itself in both); `win.top !== win` would always be
+   * true in Firefox and the button would never show.
+   */
   function install(win) {
     if (win.RedditListenerOnPage) return;
     const Core = win.RedditListenerCapture;
     const runtime = win.chrome && win.chrome.runtime;
-    if (!Core || !runtime || !runtime.id || win.top !== win) return;
+    if (!Core || !runtime || !runtime.id || win.top !== (win.window || win)) return;
     win.RedditListenerOnPage = true;
 
     let controller = null;

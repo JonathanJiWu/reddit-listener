@@ -17,13 +17,17 @@
  * Only messages from this window, from this page's own origin, with the app's source tag are
  * read. Captures are forwarded only when this page's origin is the backend configured in the
  * extension; the background checks that again before it starts anything.
+ *
+ * The bridge is installed on `window`, not `globalThis`. In Chrome they are the same object; in a
+ * Firefox content script `globalThis` is the script's sandbox, and the page's messages come from
+ * `window`, so checking them against the sandbox would turn every one of them away.
  */
 (function (root, factory) {
   "use strict";
   const api = factory();
   if (typeof module === "object" && module && module.exports) module.exports = api;
   else api.install(root);
-})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+})(typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
   const APP_SOURCE = "reddit-listener-app";

@@ -21,6 +21,25 @@ const SOURCES = ["lib/capture-core.js", "lib/page-runner.js"].map((file) => ({
   code: fs.readFileSync(path.join(__dirname, "..", file), "utf8"),
 }));
 
+/** A loaded thread page, as far as full mode looks at it: there is text on it. */
+const THREAD_PAGE = { readyState: "complete", querySelector: () => null, body: { textContent: "A thread" } };
+
+/**
+ * Reddit's browser-check page: no text, one inline script. In a browser innerText leaves the
+ * script out while textContent includes it. `becomeThread()` turns it into the thread page.
+ */
+function checkPage() {
+  let isThread = false;
+  return {
+    readyState: "complete",
+    querySelector: (selector) => (isThread && selector.includes("shreddit-app") ? {} : null),
+    body: { innerText: "", textContent: "document.forms[0].submit();" },
+    becomeThread() {
+      isThread = true;
+    },
+  };
+}
+
 /** Chrome serializes extension messages as JSON; do the same so nothing leaks across realms. */
 const viaJson = (message) => JSON.parse(JSON.stringify(message));
 
@@ -86,7 +105,7 @@ function runInPage({ handler, options, document, pageUrl, onMessage }) {
     chrome,
     fetch: reddit.fetch,
     location: url,
-    document: document || { readyState: "complete", querySelector: () => null },
+    document: document || THREAD_PAGE,
     setTimeout,
     clearTimeout,
     setInterval,
@@ -155,6 +174,40 @@ test("a large capture reaches the background intact, one acknowledged chunk at a
   assert.equal(new URL(run.reddit.calls[0].url).origin, "https://www.reddit.com", "same-origin request from the tab");
   assert.equal(run.reddit.calls[0].init.credentials, "include");
   assert.ok(run.received.some((m) => m.type === "progress" && m.phase === "fetching"));
+  assert.ok(!run.received.some((m) => m.phase === "opening"), "a page with the thread on it is captured at once");
+});
+
+test("on Reddit's blank check page the runner waits for the thread before making any request", async () => {
+  const page = checkPage();
+  const run = runInPage({
+    document: page,
+    handler: (url) => (url.pathname === "/comments/abc123.json" ? R.respond(R.thread([R.comment("c1")])) : undefined),
+    options: { mode: "full" },
+  });
+  await new Promise((resolve) => setTimeout(resolve, 600));
+  assert.equal(run.reddit.calls.length, 0, "nothing requested from the check page");
+  assert.deepEqual(run.received[0], {
+    type: "progress",
+    phase: "opening",
+    comments: 0,
+    requests: 0,
+    message: "Waiting for Reddit to finish loading the thread…",
+  });
+  page.becomeThread();
+  const { json } = await run.bundle();
+  assert.equal(json.post_id, "abc123");
+  assert.equal(run.reddit.calls.length, 1);
+});
+
+test("a page that never turns into the thread is captured from after the wait anyway", async () => {
+  const run = runInPage({
+    document: checkPage(),
+    handler: () => R.respond({ message: "Forbidden", error: 403 }, { status: 403 }),
+    options: { mode: "full", pageWaitMs: 300 },
+  });
+  await run.finished;
+  assert.equal(run.reddit.calls.length, 1);
+  assert.equal(run.received.find((m) => m.type === "error").code, "refused");
 });
 
 test("cancel from the background stops the capture before the next Reddit request", async () => {

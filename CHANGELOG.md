@@ -20,6 +20,7 @@ The first release: the web app, the capture extension and the Android app.
 
 - It's called **Forum Listener**. It supports Reddit; other forums may follow.
 - One manifest works in Chrome and Edge 121+ and in Firefox 140+. `node extension/tools/package.cjs` builds the packages for the Chrome Web Store and addons.mozilla.org, and [extension/PRIVACY.md](extension/PRIVACY.md) is its privacy policy.
+- Captures wait out Reddit's blank browser-check page, and start again when Reddit reloads the thread's page or moves it to the thread's full address.
 
 ### The Android app
 
@@ -36,9 +37,9 @@ The first release: the web app, the capture extension and the Android app.
 
 ### Known limits
 
-- Capture is tested against a simulated Reddit. On reddit.com itself it has only been tried from a cloud server, which Reddit blocks; the extension recognises the block page and says so. A logged-in capture from a home connection hasn't been tried yet.
+- Capture is tested against a simulated Reddit. On reddit.com itself it has only been tried from a cloud server. There Reddit blocks full captures, and the extension recognises the block page and says so; a visible-mode capture of a public thread worked in Firefox. A logged-in capture from a home connection hasn't been tried yet.
 - The Claude engine's requests follow the current API documentation, but no full digest has been run against the live API yet. The cost estimates come from published prices.
 - The Android app's tests run on a computer (Robolectric). It hasn't been run on a physical phone yet.
-- The extension isn't in the browser stores yet, so you load it unpacked (Chrome, Edge) or as a temporary add-on (Firefox). It hasn't been tried in Firefox yet.
+- The extension isn't in the browser stores yet, so you load it unpacked (Chrome, Edge) or as a temporary add-on (Firefox).
 - The Python tests run on Linux and macOS. Windows isn't tested.
 - It's a personal tool. Running it for other people needs Reddit's permission.

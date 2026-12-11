@@ -143,6 +143,18 @@ A bundle can be tens of MB (the app accepts up to 64 MB), so it never travels as
 
 If a capture is too large, it says so and suggests a lower "Max comments".
 
+### When Reddit reloads the page
+
+Reddit doesn't always show the thread straight away:
+
+- It can first answer with a blank browser-check page, which reloads itself into the thread a moment later. Requests made from it are refused.
+- It moves a link without the title part (`/r/sub/comments/abc123/`, the form the app uses) to the thread's full address once the page has loaded.
+
+Either takes the capture running in the page with it. So:
+
+1. Before it fetches or reads anything, the runner waits until the page is Reddit's app, an old-Reddit thread or a page with text on it, such as Reddit's block page, which the capture then reports. It waits at most 15 s, then starts anyway.
+2. When the page goes away mid-capture but the tab is still on the same thread, the worker waits for the new page and starts again, up to three times. A tab that closes or moves to another thread ends the capture with a message.
+
 Chrome's `scripting.executeScript` drops `null`-valued properties from its `args`. "Unlimited" is therefore passed to the tab as the string `"unlimited"`, which the core reads as `null`.
 
 ### The app address, ports and permissions
@@ -158,12 +170,18 @@ Chrome's `scripting.executeScript` drops `null`-valued properties from its `args
 - **The budget is a cap, not a goal.** Very large threads come back partial. `stats.budget_hit` and `unexpanded` say what was left.
 - **Sort.** Full captures use the sort the app requests (default: best/`confidence`). The `?sort=` of a pasted link is ignored. Visible captures record the sort the page shows.
 - **One capture at a time.** A second request waits for the first. The same thread with the same options joins the running capture.
-- **Automatic background tab.** The automatic tab opens next to the app's tab, unfocused. Closing it, or navigating away, ends the capture with a message.
+- **Automatic background tab.** The automatic tab opens next to the app's tab, unfocused. Closing it, or moving it to another thread, ends the capture with a message.
 - **`m.reddit.com` links** are opened on `www.reddit.com`.
 
 ## Firefox
 
-The manifest works in Firefox 140 or later as it is. Mozilla's validator passes it, but it hasn't been tried in Firefox yet.
+The same files work in Firefox 140 or later, and Mozilla's validator passes the package. It was tried in Firefox 162, as a temporary add-on driven by a test script:
+
+- the app's capture page reaches the extension;
+- the **Digest this thread** button shows on a thread and starts a capture;
+- a visible-mode capture of a public thread reaches the app.
+
+Full captures couldn't be tried there: Reddit refuses JSON requests from that test machine, in Chrome too.
 
 To load it: `about:debugging` → This Firefox → **Load Temporary Add-on…** → `manifest.json`. A temporary add-on is removed when Firefox closes; for a lasting install, use the signed package from [Publishing](#publishing).
 
@@ -182,6 +200,8 @@ What differs from Chrome:
 4. **Token storage.** `storage.local.setAccessLevel` doesn't exist in Firefox (the call is skipped). There, the token is readable by the extension's own content scripts, but still not by web pages.
 5. **Keep-alive.** It relies on Chrome's rule that API calls and port messages keep the service worker alive. Firefox's event page follows its own idle rules. The heartbeats over the open port should keep it busy, but watch long captures (hundreds of requests, or long `Retry-After` waits).
 6. **Same-origin fetches.** Content scripts in Firefox MV3 make their `fetch` requests from the page's origin with its cookies, which is what the capture relies on.
+7. **Content-script globals.** A Firefox content script's `globalThis` is a sandbox that reaches the page's `window` through its prototype; it isn't `window` itself. So the bridge listens on `window` (messages from the page come from `window`), and the Digest button's top-frame check compares with `window`. `tests/firefox-sandbox.test.cjs` runs both scripts in such a sandbox.
+8. **Error pages.** On a tab showing one of Firefox's error pages (no connection, a certificate warning), running a script fails with "Missing host permission for the tab". So before it says site access is missing, the worker checks whether the extension has access to the tab's address. If it has, it reports that Reddit didn't load instead.
 
 ## Publishing
 
@@ -231,7 +251,8 @@ On Node 22, `node --test <dir>` treats a directory argument as a module path and
 | `tests/capture-core.test.cjs` | A fake Reddit behind an injected `fetch`, with a virtual clock. Initial fetch, exact bundle fields, stub priority and ≤ 100-id batching, continue-this-thread, 429 with `Retry-After` and backoff, 401/403, login redirects, comment and request budgets, comment permalinks, share links, pacing, `x-ratelimit` headers, server errors, cancellation, progress. |
 | `tests/urls.test.cjs` | URL parsing for every link form, endpoint strings, `Retry-After`, option limits. |
 | `tests/bridge.test.cjs` | The bridge's message validation, ping/pong, the backend-match and token checks, progress and result relaying, disconnects, duplicate requests, orphan clean-up. |
-| `tests/page-runner.test.cjs` | The in-tab runner in a `vm` context. Chunked transfer with acks and surrogate pairs, cancellation, refusal, visible mode. |
+| `tests/page-runner.test.cjs` | The in-tab runner in a `vm` context. Chunked transfer with acks and surrogate pairs, cancellation, refusal, visible mode, waiting out Reddit's blank check page. |
+| `tests/firefox-sandbox.test.cjs` | `bridge.js` and `onpage.js` in a sandbox built like Firefox's, where `window` isn't `globalThis`. |
 | `tests/visible.test.cjs` | The visible-mode scraper on new- and old-Reddit markup (a tiny DOM in `tests/helpers/mini-dom.cjs`), the synthetic listing, HTML → Markdown. |
 | `tests/settings.test.cjs` | Address parsing, exact-origin matching, permission patterns, settings defaults and limits. |
 | `tests/package.test.cjs` | The manifest for both browsers, the store packages' manifests and files, repeatable zips. |
