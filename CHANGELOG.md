@@ -16,6 +16,11 @@ The first release: the web app, the capture extension and the Android app.
 - Two analysis engines: Claude, with an API key, and an offline engine that needs no key.
 - The command line: `serve`, `import`, `digest`, `eval`, `tts`, `doctor`, `token` and `demo-site`.
 
+### The browser extension
+
+- It's called **Forum Listener**. It supports Reddit; other forums may follow.
+- One manifest works in Chrome and Edge 121+ and in Firefox 140+. `node extension/tools/package.cjs` builds the packages for the Chrome Web Store and addons.mozilla.org, and [extension/PRIVACY.md](extension/PRIVACY.md) is its privacy policy.
+
 ### The Android app
 
 - A built-in Reddit browser that captures threads. Links shared from other apps work too.
@@ -34,6 +39,6 @@ The first release: the web app, the capture extension and the Android app.
 - Capture is tested against a simulated Reddit. On reddit.com itself it has only been tried from a cloud server, which Reddit blocks; the extension recognises the block page and says so. A logged-in capture from a home connection hasn't been tried yet.
 - The Claude engine's requests follow the current API documentation, but no full digest has been run against the live API yet. The cost estimates come from published prices.
 - The Android app's tests run on a computer (Robolectric). It hasn't been run on a physical phone yet.
-- The extension isn't in the browser stores yet, so you load it unpacked.
+- The extension isn't in the browser stores yet, so you load it unpacked (Chrome, Edge) or as a temporary add-on (Firefox). It hasn't been tried in Firefox yet.
 - The Python tests run on Linux and macOS. Windows isn't tested.
 - It's a personal tool. Running it for other people needs Reddit's permission.

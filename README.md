@@ -61,7 +61,7 @@ To update, run `git pull`, then the same `pip install -e '.[kokoro]'`. The next 
 
 ### Capture extension
 
-Load `extension/` as an unpacked extension in Chrome or Edge (`chrome://extensions` → Developer mode → Load unpacked). Paste the device token from the app's **Settings** page into the extension. [extension/README.md](extension/README.md) has the details, plus Firefox notes.
+The browser extension is called **Forum Listener**. It supports Reddit for now. Load `extension/` as an unpacked extension in Chrome or Edge (`chrome://extensions` → Developer mode → Load unpacked), or in Firefox as a temporary add-on (`about:debugging` → This Firefox → Load Temporary Add-on). Paste the device token from the app's **Settings** page into the extension. [extension/README.md](extension/README.md) has the details, including Firefox and the store packages.
 
 Then paste a thread link into the app's home page. The app asks the extension to capture it. Comment permalinks, `/s/` share links and `redd.it` links all work.
 
@@ -190,6 +190,7 @@ The offline engine currently passes every gate. It presents 92% of the annotated
 pip install -e '.[kokoro,dev]'
 pytest                          # Python tests (offline engine and test-tone voice; no network)
 node extension/tests/index.js   # extension tests (Node 18+)
+node extension/tools/package.cjs   # the extension's store packages for Chrome and Firefox, in dist/
 node --test android/app/src/test/js/android-runner.test.cjs   # the Android app's capture runner
 (cd android && ./gradlew testDebugUnitTest)                     # Android unit and flow tests
 ```
@@ -215,7 +216,7 @@ The API is described by example: the server's tests compare its responses with `
 | `listener/web/` | the FastAPI app: semantic HTML templates and small vanilla JS files, with no build step, and the JSON API for the Android app (`/api/v1`) |
 | `listener/jobs.py`, `listener/store.py` | the background worker and the SQLite store |
 | `listener/evals.py`, `evals/golden/` | the eval runner and the golden set |
-| `extension/` | the Manifest V3 capture extension; `lib/capture-core.js` also runs in the Android app's browser |
+| `extension/` | Forum Listener, the Manifest V3 capture extension for Chrome, Edge and Firefox; `lib/capture-core.js` also runs in the Android app's browser |
 | `android/` | the Android app: Kotlin and Jetpack Compose, Media3 for playback, WorkManager for downloads and notifications |
 | `contracts/` | API fixtures and URL test vectors that the server's and the app's tests both use |
 | `docs/` | the plan and the capture-format contract between the capture code and the app |

@@ -64,6 +64,16 @@ jobs:
         run: node extension/tests/index.js
       - name: Android capture runner tests (the same capture core, driven by the app's browser)
         run: node --test android/app/src/test/js/android-runner.test.cjs
+      - name: Build the store packages
+        run: node extension/tools/package.cjs
+      - name: Check the Firefox package with Mozilla's validator (the one addons.mozilla.org runs)
+        run: npx --yes addons-linter@10.18.0 dist/forum-listener-*-firefox.zip
+      - name: Keep the store packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: extension-store-packages
+          path: dist/*.zip
+          if-no-files-found: error
 
   android:
     name: Android

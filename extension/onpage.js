@@ -1,5 +1,5 @@
 /*
- * Reddit Listener capture extension: the "Digest this thread" button on Reddit.
+ * Forum Listener extension: the "Digest this thread" button on Reddit.
  *
  * Content script on reddit.com pages (after lib/capture-core.js, for parseThreadUrl). While the
  * tab shows a thread it adds a small floating button, kept in a closed shadow root so Reddit's
@@ -166,7 +166,7 @@
     const box = doc.createElement("div");
     box.className = "box";
     box.setAttribute("role", "region");
-    box.setAttribute("aria-label", "Reddit Listener");
+    box.setAttribute("aria-label", "Forum Listener");
     const row = doc.createElement("div");
     row.className = "row";
     const main = doc.createElement("button");

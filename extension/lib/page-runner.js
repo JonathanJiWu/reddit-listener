@@ -1,5 +1,5 @@
 /*
- * Reddit Listener: in-page capture runner.
+ * Forum Listener: in-page capture runner.
  *
  * background.js injects this file, after lib/capture-core.js, into a reddit.com tab (the
  * extension's isolated world) and then calls RedditListenerPageRunner.start(jobId, options).

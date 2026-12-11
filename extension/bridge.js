@@ -1,5 +1,5 @@
 /*
- * Reddit Listener capture extension: bridge between the Listener web app and the extension.
+ * Forum Listener extension: bridge between the Listener web app and the extension.
  *
  * Content script on the Listener app's pages (docs/capture-format.md §4). The page and the
  * bridge talk through window.postMessage; the bridge relays to the background service worker.

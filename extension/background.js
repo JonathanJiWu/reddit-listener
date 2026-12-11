@@ -1,5 +1,5 @@
 /*
- * Reddit Listener capture extension: background service worker.
+ * Forum Listener extension: background service worker.
  *
  *  - Answers the bridge (ping, capture), the popup (capture, status, test connection) and the
  *    "Digest this thread" button on Reddit pages (onpage.js: capture this tab, then open the
@@ -719,9 +719,9 @@ async function testConnection() {
     return { ok: false, message: base + " answered with HTTP " + ping.res.status + ". Is that the Listener app's address?" };
   }
   if (!ping.json || ping.json.app !== "reddit-listener") {
-    return { ok: false, message: base + " answered, but it isn't the Reddit Listener app." };
+    return { ok: false, message: base + " answered, but it isn't the Listener app." };
   }
-  const name = "Reddit Listener" + (typeof ping.json.version === "string" && ping.json.version ? " " + ping.json.version : "");
+  const name = "the Listener app" + (typeof ping.json.version === "string" && ping.json.version ? " (version " + ping.json.version + ")" : "");
   if (!settings.deviceToken) {
     return { ok: false, message: "Found " + name + ". Now paste the device token from the app's Settings page." };
   }
@@ -954,7 +954,7 @@ async function doSyncBridgeRegistration() {
     ]);
     await injectBridgeIntoOpenTabs(settings.backendUrl);
   } catch (err) {
-    console.warn("Reddit Listener: couldn't update the bridge content script", err);
+    console.warn("Forum Listener: couldn't update the bridge content script", err);
   }
 }
 

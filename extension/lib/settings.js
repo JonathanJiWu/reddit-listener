@@ -1,5 +1,5 @@
 /*
- * Reddit Listener capture extension: settings and Listener-app address helpers.
+ * Forum Listener extension: settings and Listener-app address helpers.
  *
  * Shared by background.js (importScripts), popup.js (<script>) and the Node tests (require).
  * Loaded as a classic script it defines `RedditListenerSettings`; under CommonJS it exports it.

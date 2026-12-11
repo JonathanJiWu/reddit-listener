@@ -1,17 +1,17 @@
-# Reddit Listener capture extension
+# Forum Listener (browser extension)
 
-A Manifest V3 browser extension that captures a Reddit thread **in your own logged-in browser** and uploads it to your local Listener app. Reddit no longer serves its JSON to unauthenticated clients, so the app never contacts Reddit itself: this extension fetches the thread from a reddit.com page, with your session, and hands the raw JSON to the app.
+Forum Listener is the browser half of Listener. It captures a thread **in your own logged-in browser** and uploads it to the Listener app you run yourself. It supports Reddit for now; other forums may follow. Reddit no longer serves its JSON to unauthenticated clients, so the app never contacts Reddit itself: this extension fetches the thread from a reddit.com page, with your session, and hands the raw JSON to the app.
 
 The contract with the app is [`docs/capture-format.md`](../docs/capture-format.md): the bundle format, the app endpoints and the page ↔ extension bridge.
 
-Plain JavaScript, no build step, no dependencies. Chrome and Edge 116 or later; see [Firefox](#firefox) for the changes Firefox needs.
+Plain JavaScript, no build step, no dependencies. One Manifest V3 manifest works in Chrome and Edge 121 or later and in Firefox 140 or later (see [Firefox](#firefox)). [Publishing](#publishing) covers the store packages, and [PRIVACY.md](PRIVACY.md) is the privacy policy.
 
 ## Install (Chrome or Edge)
 
 1. Open `chrome://extensions` (Edge: `edge://extensions`).
 2. Turn on **Developer mode**.
 3. Click **Load unpacked** and choose this `extension/` folder.
-4. Pin **Reddit Listener** to the toolbar if you want the button visible.
+4. Pin **Forum Listener** to the toolbar if you want the button visible.
 
 After changing or updating any file here (a `git pull` counts), click the reload icon on the extension's card. Until you do, the browser can keep running the old background script, even after a restart.
 
@@ -20,7 +20,7 @@ After changing or updating any file here (a `git pull` counts), click the reload
 1. Start the Listener app and open its **Settings** page. It shows the **device token**.
 2. Click the extension's toolbar button. The **Settings** section opens the first time.
 3. Paste the device token. Leave the app address at `http://localhost:8000` unless the app runs elsewhere.
-4. Click **Test connection**. It saves the settings, then calls the app's `GET /api/ping` and `GET /api/whoami`. "Connected to Reddit Listener … The device token works." means you are done.
+4. Click **Test connection**. It saves the settings, then calls the app's `GET /api/ping` and `GET /api/whoami`. "Connected to the Listener app (version …). The device token works." means you are done.
 
 You must also be **logged in to Reddit** in this browser profile.
 
@@ -64,8 +64,10 @@ At the default pace, the 150-request budget takes about 3 minutes.
 
 ## Privacy
 
+[PRIVACY.md](PRIVACY.md) is the privacy policy the stores link to. In technical terms:
+
 - Captured data goes to one place: the Listener app address you configured. Nothing is sent anywhere else, and there is no analytics.
-- The device token and settings live in `chrome.storage.local`. Access is restricted to the extension's own pages and its service worker, so content scripts can't read the token. The token is sent only to the configured app.
+- The device token and settings live in `chrome.storage.local`. In Chrome and Edge, access is restricted to the extension's own pages and its service worker, so content scripts can't read the token. The token is sent only to the configured app.
 - The bridge only listens to the app's own pages and only accepts messages from that page's own window and origin (§4).
 - The button script (`onpage.js`) runs in the top frame of reddit.com pages. It reads only the page address, makes no requests, and lives in a closed shadow root, so the page can't read or restyle it. It can't see the device token: it asks the service worker whether the button is wanted, and the worker captures the tab's own address (from `chrome.tabs`), not anything the page says.
 - The extension's permissions:
@@ -91,7 +93,7 @@ background.js ◀──── bundle in acknowledged 1 Mi-char chunks ───�
 
 | File | Role |
 |---|---|
-| `manifest.json` | MV3 manifest. `bridge.js` is declared for `http://localhost/*` and `http://127.0.0.1/*`; `lib/capture-core.js` + `onpage.js` for reddit.com pages. |
+| `manifest.json` | MV3 manifest for Chrome, Edge and Firefox. `bridge.js` is declared for `http://localhost/*` and `http://127.0.0.1/*`; `lib/capture-core.js` + `onpage.js` for reddit.com pages. |
 | `background.js` | Service worker: job queue, tabs, injection, keep-alive, upload, connection test, bridge registration for a custom app address, the on-page button's port (`onpage`). |
 | `bridge.js` | Content script on the app's pages (§4 of the contract). |
 | `onpage.js` | Content script on reddit.com: the "Digest this thread" button. Its controller is DOM-free and tested in Node. |
@@ -100,6 +102,8 @@ background.js ◀──── bundle in acknowledged 1 Mi-char chunks ───�
 | `lib/settings.js` | Settings defaults, validation and origin matching (shared by the worker, the popup and the tests). |
 | `popup.html`, `popup.css`, `popup.js` | Toolbar popup. |
 | `icons/`, `tools/make-icons.cjs` | Toolbar icons and the script that draws them. |
+| `tools/package.cjs` | Builds the store packages (see [Publishing](#publishing)). |
+| `PRIVACY.md` | The privacy policy. |
 
 ### Why the upload comes from the service worker
 
@@ -159,27 +163,58 @@ Chrome's `scripting.executeScript` drops `null`-valued properties from its `args
 
 ## Firefox
 
-Firefox needs a few manifest changes. This hasn't been tested in Firefox.
+The manifest works in Firefox 140 or later as it is. Mozilla's validator passes it, but it hasn't been tried in Firefox yet.
 
-1. **Background.** Firefox MV3 has no `background.service_worker`. Replace the `background` key with:
-   ```json
-   "background": { "scripts": ["lib/settings.js", "lib/capture-core.js", "background.js"] }
-   ```
-   `background.js` only calls `importScripts` when it exists, so the same file works as an event page. You can also keep both keys in one manifest:
-   - Chrome 121+ uses `service_worker` and ignores `scripts`;
-   - Chrome 158 loads such a manifest, including `browser_specific_settings`, without warnings;
-   - older Chrome rejects `scripts` in MV3, so raise `minimum_chrome_version` to 121 if you do this.
-2. **Add-on ID.** Add one:
-   ```json
-   "browser_specific_settings": { "gecko": { "id": "reddit-listener-capture@localhost", "strict_min_version": "128.0" } }
-   ```
-3. **Load it.** Use `about:debugging` → This Firefox → **Load Temporary Add-on…** → `manifest.json`.
-4. **Grant host access yourself.** In Firefox MV3, host permissions are opt-in. In `about:addons` → Reddit Listener → Permissions, allow reddit.com, redd.it and localhost. Otherwise neither the bridge nor the capture can run.
-5. **No ports in match patterns.** The manifest doesn't use any. The exact-origin check (port included) happens in code, as in Chrome.
-6. **Custom app address.** The popup may close when Firefox shows the permission prompt. Allow, then open the popup and press Save again.
-7. **Token storage.** `storage.local.setAccessLevel` doesn't exist in Firefox (the call is skipped). There, the token is readable by the extension's own content scripts, but still not by web pages.
-8. **Keep-alive.** It relies on Chrome's rule that API calls and port messages keep the service worker alive. Firefox's event page follows its own idle rules. The heartbeats over the open port should keep it busy, but watch long captures (hundreds of requests, or long `Retry-After` waits).
-9. **Same-origin fetches.** Content scripts in Firefox MV3 make their `fetch` requests from the page's origin with its cookies, which is what the capture relies on.
+To load it: `about:debugging` → This Firefox → **Load Temporary Add-on…** → `manifest.json`. A temporary add-on is removed when Firefox closes; for a lasting install, use the signed package from [Publishing](#publishing).
+
+How the manifest serves both browsers:
+
+- **Background.** Firefox has no extension service workers. It runs `background.scripts` as an event page; Chrome runs `background.service_worker` and ignores `scripts` (since Chrome 121, hence the minimum). `background.js` calls `importScripts` only when it exists, so the same file works in both. A test checks that `scripts` lists exactly what `background.js` imports.
+- **Add-on ID.** `browser_specific_settings.gecko.id` is `forum-listener@jonathanjiwu.github.io`. addons.mozilla.org ties the add-on and its updates to this ID, so it must not change after the first upload.
+- **Data consent.** `data_collection_permissions` declares `websiteContent` as required: the thread you capture leaves the extension for your Listener app. Firefox 140+ shows this at install. Older versions would need a consent screen of the extension's own, hence the minimum.
+- **Firefox for Android** isn't supported yet. The manifest has no `gecko_android` key, which would list the add-on for Android on addons.mozilla.org. Mozilla's validator warns that the minimum version doesn't cover Android; that warning is expected.
+
+What differs from Chrome:
+
+1. **Site access.** Since Firefox 127 the install prompt lists reddit.com, redd.it and localhost, and installing grants them. Users can revoke them in `about:addons` → Forum Listener → Permissions; without them, neither the bridge nor the capture can run.
+2. **No ports in match patterns.** The manifest doesn't use any. The exact-origin check (port included) happens in code, as in Chrome.
+3. **Custom app address.** The popup may close when Firefox shows the permission prompt. Allow, then open the popup and press Save again.
+4. **Token storage.** `storage.local.setAccessLevel` doesn't exist in Firefox (the call is skipped). There, the token is readable by the extension's own content scripts, but still not by web pages.
+5. **Keep-alive.** It relies on Chrome's rule that API calls and port messages keep the service worker alive. Firefox's event page follows its own idle rules. The heartbeats over the open port should keep it busy, but watch long captures (hundreds of requests, or long `Retry-After` waits).
+6. **Same-origin fetches.** Content scripts in Firefox MV3 make their `fetch` requests from the page's origin with its cookies, which is what the capture relies on.
+
+## Publishing
+
+`node extension/tools/package.cjs` builds both store packages into `dist/`:
+
+- `forum-listener-<version>-chrome.zip`, for the Chrome Web Store and Microsoft Edge Add-ons;
+- `forum-listener-<version>-firefox.zip`, for addons.mozilla.org.
+
+Each package keeps only the manifest keys its browser uses, and leaves out tests, tools and Markdown files. The same files always make the same zip. CI builds both on every run, checks the Firefox one with Mozilla's validator (`addons-linter`, the check addons.mozilla.org runs), and keeps them as the `extension-store-packages` artifact.
+
+Raise `version` in `manifest.json` before each upload: the stores refuse a version number they already have.
+
+**Unlisted, for now.** A public listing would offer the capture tool to anyone, and [§2 of the plan](../docs/PLAN.md#2-reddit-access-in-december-2026) says that needs Reddit's permission. Both stores offer a link-only option, reviewed the same way as a public listing:
+
+- **Chrome Web Store:** visibility *Unlisted*. Anyone with the item's link can install it; it doesn't show up in search.
+- **addons.mozilla.org:** *On your own* (self-distribution). Mozilla signs the package, and you host the signed file. Firefox installs only signed add-ons.
+
+What the stores ask for:
+
+| Field | Answer |
+|---|---|
+| Privacy policy | `https://github.com/JonathanJiWu/reddit-listener/blob/main/extension/PRIVACY.md` |
+| Single purpose (Chrome) | Captures the forum thread you choose, in your logged-in browser, and sends it to the Listener app you run yourself. |
+| Permission reasons (Chrome) | The [permissions table](PRIVACY.md#permissions) in the privacy policy. |
+| Remote code (Chrome) | No: everything the extension runs is in the package. |
+| Data use (Chrome) | Website content: the thread the user captures, sent only to the user's own Listener app. |
+| Data collection (Firefox) | Already in the manifest: `websiteContent`, required. |
+| Source code (Firefox) | Not needed: the files aren't minified or bundled. |
+| Screenshots (Chrome) | At least one, 1280×800 or 640×400. |
+
+Notes for reviewers, since the extension does nothing on its own:
+
+> Forum Listener sends Reddit threads to the Listener app, which the user runs on their own computer. To try it: install Python 3.11+, then run `git clone https://github.com/JonathanJiWu/reddit-listener.git && cd reddit-listener && python3 -m venv .venv && . .venv/bin/activate && pip install -e . && listener serve`. Open http://localhost:8000/settings, click **Show the device token** and copy it into the extension's popup (Settings → Device token → Save → Test connection). Then, logged in to Reddit, open any thread and press **Capture this thread** in the popup. When it's done, **Open in Listener** shows the captured thread in the app. Logged out, Reddit refuses the requests and the extension says so. A read-only demo of the app: https://jonathanjiwu.github.io/reddit-listener/
 
 ## Development
 
@@ -199,6 +234,7 @@ On Node 22, `node --test <dir>` treats a directory argument as a module path and
 | `tests/page-runner.test.cjs` | The in-tab runner in a `vm` context. Chunked transfer with acks and surrogate pairs, cancellation, refusal, visible mode. |
 | `tests/visible.test.cjs` | The visible-mode scraper on new- and old-Reddit markup (a tiny DOM in `tests/helpers/mini-dom.cjs`), the synthetic listing, HTML → Markdown. |
 | `tests/settings.test.cjs` | Address parsing, exact-origin matching, permission patterns, settings defaults and limits. |
+| `tests/package.test.cjs` | The manifest for both browsers, the store packages' manifests and files, repeatable zips. |
 
 To redraw the icons (no dependencies):
 

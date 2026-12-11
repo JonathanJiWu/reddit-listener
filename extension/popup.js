@@ -1,4 +1,4 @@
-/* Reddit Listener capture extension: popup (settings, connection test, capture this tab). */
+/* Forum Listener extension: popup (settings, connection test, capture this tab). */
 (function () {
   "use strict";
 
