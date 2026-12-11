@@ -2,8 +2,8 @@
 (function () {
   "use strict";
 
-  const S = globalThis.RedditListenerSettings;
-  const C = globalThis.RedditListenerCapture;
+  const S = globalThis.ForumListenerSettings;
+  const C = globalThis.ForumListenerCapture;
   const $ = (id) => document.getElementById(id);
 
   const el = {

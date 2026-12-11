@@ -40,13 +40,13 @@ val signing = Properties().apply {
 fun signingValue(key: String): String? = signing.getProperty(key) ?: System.getenv("LISTENER_" + key.uppercase())
 
 android {
-    namespace = "app.redditlistener"
+    namespace = "app.forumlistener"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
 
     defaultConfig {
-        applicationId = "app.redditlistener"
+        applicationId = "app.forumlistener"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

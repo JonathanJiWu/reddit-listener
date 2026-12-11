@@ -404,6 +404,7 @@ class PairingError(ValueError):
 
 
 def _token_hash(token: str) -> str:
+    # The label is fixed. It keeps the product's old name so that phones paired before the rename stay paired.
     return sha256_hex("reddit-listener-device-v1", token.strip())
 
 

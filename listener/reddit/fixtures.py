@@ -306,7 +306,7 @@ def fixture_bundle(text: str, *, source: str = "fixture", default_post_id: str |
     raw = parse_fixture(text, default_post_id=default_post_id)
     post = raw[0]["data"]["children"][0]["data"]
     return {
-        "format": "reddit-listener.capture.v1",
+        "format": "forum-listener.capture.v1",
         "source": source,
         "captured_at": "2026-12-01T12:00:00Z",
         "url": f"https://www.reddit.com{post['permalink']}",

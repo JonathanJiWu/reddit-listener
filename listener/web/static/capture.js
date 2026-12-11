@@ -4,8 +4,8 @@
 (() => {
   const panel = document.getElementById("extension-capture");
   if (!panel) return;
-  const APP = "reddit-listener-app";
-  const EXT = "reddit-listener-extension";
+  const APP = "forum-listener-app";
+  const EXT = "forum-listener-extension";
   const statusEl = document.getElementById("ext-status");
   const detailEl = document.getElementById("ext-detail");
   const progressEl = document.getElementById("ext-progress");

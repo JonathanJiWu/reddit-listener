@@ -42,7 +42,7 @@ def engine():
 
 
 def test_kokoro_speaks_a_sentence(engine):
-    audio = engine.synthesize("Welcome to Reddit Listener, your daily thread digest.", "af_heart", 1.0)
+    audio = engine.synthesize("Welcome to Forum Listener, your daily thread digest.", "af_heart", 1.0)
     assert engine.loaded
     assert audio.dtype == np.float32 and audio.ndim == 1
     seconds = len(audio) / engine.sample_rate

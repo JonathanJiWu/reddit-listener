@@ -68,7 +68,7 @@ class PairBody(BaseModel):
 def info(request: Request):
     """Unauthenticated: lets an app check it reached a Listener server, and which version."""
     ctx = _ctx(request)
-    return {"app": "reddit-listener", "version": __version__, "api": presenters.API_VERSION,
+    return {"app": "forum-listener", "version": __version__, "api": presenters.API_VERSION,
             "server_url": public_base(request), "pairing_open": services.pairing_code_status(ctx.store) is not None}
 
 

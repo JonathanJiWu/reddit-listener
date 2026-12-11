@@ -4,12 +4,12 @@
  * Content script on the Listener app's pages (docs/capture-format.md §4). The page and the
  * bridge talk through window.postMessage; the bridge relays to the background service worker.
  *
- *   page -> bridge   { source: "reddit-listener-app", type: "ping", requestId }
- *                    { source: "reddit-listener-app", type: "capture", requestId, url, options }
- *   bridge -> page   { source: "reddit-listener-extension", type: "pong", requestId, version, configured, backendMatches }
- *                    { source: "reddit-listener-extension", type: "capture-progress", requestId, phase, comments, requests, message }
- *                    { source: "reddit-listener-extension", type: "capture-result", requestId, ok: true, snapshotId, preflightUrl }
- *                    { source: "reddit-listener-extension", type: "capture-result", requestId, ok: false, error, code? }
+ *   page -> bridge   { source: "forum-listener-app", type: "ping", requestId }
+ *                    { source: "forum-listener-app", type: "capture", requestId, url, options }
+ *   bridge -> page   { source: "forum-listener-extension", type: "pong", requestId, version, configured, backendMatches }
+ *                    { source: "forum-listener-extension", type: "capture-progress", requestId, phase, comments, requests, message }
+ *                    { source: "forum-listener-extension", type: "capture-result", requestId, ok: true, snapshotId, preflightUrl }
+ *                    { source: "forum-listener-extension", type: "capture-result", requestId, ok: false, error, code? }
  *
  * `code` is the capture's error code when it has one: "refused" means Reddit refused the
  * requests (not logged in, or blocked), so a visible-mode capture may still work.
@@ -30,8 +30,8 @@
 })(typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  const APP_SOURCE = "reddit-listener-app";
-  const EXT_SOURCE = "reddit-listener-extension";
+  const APP_SOURCE = "forum-listener-app";
+  const EXT_SOURCE = "forum-listener-extension";
   const MAX_REQUEST_ID_LENGTH = 200;
   const MAX_URL_LENGTH = 4096;
   const PHASES = ["opening", "fetching", "expanding", "uploading"];
@@ -257,11 +257,11 @@
   function install(win) {
     const runtime = typeof chrome !== "undefined" && chrome && chrome.runtime ? chrome.runtime : null;
     if (!win || !runtime || !runtime.id) return null;
-    const previous = win.__redditListenerBridge;
+    const previous = win.__forumListenerBridge;
     if (previous && previous.alive()) return previous;
     if (previous) win.removeEventListener("message", previous.onMessage); // left over from a reloaded extension
     const bridge = createBridge({ win, runtime });
-    win.__redditListenerBridge = bridge;
+    win.__forumListenerBridge = bridge;
     win.addEventListener("message", bridge.onMessage);
     return bridge;
   }

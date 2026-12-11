@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "_digest_macros.html" import sentence, section_block %}
-{% block title %}{{ doc.thread.title }} · Reddit Listener{% endblock %}
+{% block title %}{{ doc.thread.title }} · Forum Listener{% endblock %}
 {% block content %}
 {% set vq = ("&version=" ~ meta.version) if read_only else "" %}
 <header class="digest-head">

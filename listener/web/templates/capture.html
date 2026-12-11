@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "macros.html" import import_form %}
-{% block title %}Capture · Reddit Listener{% endblock %}
+{% block title %}Capture · Forum Listener{% endblock %}
 {% block main_class %}narrow{% endblock %}
 {% block content %}
 <h1>Capture this thread</h1>
@@ -19,7 +19,7 @@
 <section class="panel" id="extension-capture" aria-labelledby="ext-title"
          data-url="{{ url }}" data-server="{{ server_url }}">
   <h2 id="ext-title">With the browser extension</h2>
-  <p id="ext-status" role="status" aria-live="polite">Looking for the Reddit Listener extension…</p>
+  <p id="ext-status" role="status" aria-live="polite">Looking for the Forum Listener extension…</p>
   <progress id="ext-progress" max="1" hidden></progress>
   <p id="ext-detail" class="hint" aria-live="polite"></p>
   <div class="row">

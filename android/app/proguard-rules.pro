@@ -1,13 +1,13 @@
 # kotlinx.serialization: keep the generated serializers of the API models.
 -keepattributes *Annotation*, InnerClasses
 -dontnote kotlinx.serialization.**
--keepclassmembers class app.redditlistener.** {
+-keepclassmembers class app.forumlistener.** {
     *** Companion;
 }
--keepclasseswithmembers class app.redditlistener.** {
+-keepclasseswithmembers class app.forumlistener.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
--if @kotlinx.serialization.Serializable class app.redditlistener.**
+-if @kotlinx.serialization.Serializable class app.forumlistener.**
 -keepclassmembers class <1> {
     static <1>$Companion Companion;
 }

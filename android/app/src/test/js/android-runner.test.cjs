@@ -97,7 +97,7 @@ test("a capture streams progress, then the bundle in acknowledged chunks, labell
   const bundle = reassemble(bridge.sent);
   assert.equal(bundle.format, Core.FORMAT);
   assert.equal(bundle.source, "android_app");
-  assert.deepEqual(bundle.client, { name: "reddit-listener-android", version: "1.2.3", mode: "full" });
+  assert.deepEqual(bundle.client, { name: "forum-listener-android", version: "1.2.3", mode: "full" });
   assert.equal(bundle.requested_url, F.THREAD_URL);
   assert.equal(bridge.listeners, 0, "the runner stops listening when it is done");
   assert.equal(runner.running, false);
@@ -176,7 +176,7 @@ test("the start script runs the capture inside the page without adding globals t
     // What a browser page has beyond the JavaScript built-ins, as far as the core and runner use it.
     URL,
     AbortController,
-    RedditListenerBridge: bridge,
+    ForumListenerBridge: bridge,
     fetch: fake.fetch,
     setTimeout: (fn) => setImmediate(fn),
     clearTimeout: (t) => clearImmediate(t),
@@ -197,7 +197,7 @@ test("the start script runs the capture inside the page without adding globals t
   assert.equal(bundle.source, "android_app");
   assert.equal(bundle.client.version, "9.9.9");
   assert.deepEqual(Object.keys(page).sort(), before, "nothing was added to the page's globals");
-  assert.equal(vm.runInContext("typeof RedditListenerCapture + typeof RedditListenerAndroid", context), "undefinedundefined");
+  assert.equal(vm.runInContext("typeof ForumListenerCapture + typeof ForumListenerAndroid", context), "undefinedundefined");
 });
 
 test("the start script does nothing on a page without the bridge", () => {

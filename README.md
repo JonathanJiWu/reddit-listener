@@ -1,10 +1,12 @@
-# Reddit Listener
+# Forum Listener
 
 Turn a Reddit thread into an organized digest of who argued what, then listen to it as a podcast-style episode. Use it in the web app or in the Android app: each one does the whole job, on the same server.
 
-You find a thread in the built-in browser, or paste or share a link. Reddit Listener captures the post and its comments in your own browser and extracts each participant's arguments, evidence and experiences. It groups similar points but keeps disagreements and minority views. The result is a linear digest that separates facts from opinions, and every sentence links back to the comments behind it. You can review and edit the digest, then turn it into audio with a free local voice. Episodes go to a player with a synced transcript, and to a private podcast feed for your phone.
+You find a thread in the built-in browser, or paste or share a link. Forum Listener captures the post and its comments in your own browser and extracts each participant's arguments, evidence and experiences. It groups similar points but keeps disagreements and minority views. The result is a linear digest that separates facts from opinions, and every sentence links back to the comments behind it. You can review and edit the digest, then turn it into audio with a free local voice. Episodes go to a player with a synced transcript, and to a private podcast feed for your phone.
 
 It's a personal tool. It runs on your machine, keeps everything in a local folder, and never contacts Reddit itself. See [docs/PLAN.md](docs/PLAN.md) for the design and the reasoning behind it.
+
+It supports Reddit for now; other forums may follow. Until its first release it was called Reddit Listener, and the repository still has that name.
 
 **Try it:**
 - [The demo](https://jonathanjiwu.github.io/reddit-listener/) is a read-only copy of the web app with four made-up threads. You can read the digests and play the episodes. Capturing and making digests need your own copy (see the quick start).
@@ -77,9 +79,9 @@ The app does everything the web app does, against the same server:
 
 Digests, edits, favorite subreddits and listening positions are shared with the web app, so you can start on one and carry on with the other.
 
-**Get it.** Download `reddit-listener-0.1.0.apk` from the [latest release](https://github.com/JonathanJiWu/reddit-listener/releases/latest) and open it on the phone. The first time, Android asks you to allow installs from your browser or file manager. It needs Android 8.0 or newer. The release notes give the file's SHA-256 checksum and the signing certificate's fingerprint, so you can check what you downloaded.
+**Get it.** Download `forum-listener-0.1.0.apk` from the [latest release](https://github.com/JonathanJiWu/reddit-listener/releases/latest) and open it on the phone. The first time, Android asks you to allow installs from your browser or file manager. It needs Android 8.0 or newer. The release notes give the file's SHA-256 checksum and the signing certificate's fingerprint, so you can check what you downloaded.
 
-There are two other ways to get it: build it yourself (below), or download the `reddit-listener-debug-apk` artifact from any CI run. The debug build installs as a separate app, next to the release.
+There are two other ways to get it: build it yourself (below), or download the `forum-listener-debug-apk` artifact from any CI run. The debug build installs as a separate app, next to the release.
 
 **Pair it with your server:**
 1. Start the server so the phone can reach it, on the same Wi-Fi or over Tailscale. Use your computer's address:
@@ -97,7 +99,7 @@ Each phone gets its own token, kept encrypted on the phone. Remove a phone from 
 - The **Browse** tab shows your subreddits, suggestions and recent threads. Reddit opens in the built-in browser.
 - Log in to Reddit there with your username and password. Signing in with Google or Apple doesn't work inside apps.
 - Logged out, Reddit refuses full captures. You can still capture the comments shown on the page.
-- On a thread, tap **Digest this thread**. Or share a link to Reddit Listener from the Reddit app, or from any other app.
+- On a thread, tap **Digest this thread**. Or share a link to Forum Listener from the Reddit app, or from any other app.
 
 **Listen.** Playback carries on in the background, with notification, lock-screen and headset controls. Download an episode to listen offline; a setting limits downloads to Wi-Fi.
 

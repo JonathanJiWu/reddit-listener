@@ -54,7 +54,7 @@ def _spec(**overrides) -> EpisodeSpec:
     chapters = [
         SpokenChapter("intro", "Welcome", [
             SpokenSegment("g1", "narrator", [
-                _s("s1", "Welcome to Reddit Listener."),
+                _s("s1", "Welcome to Forum Listener."),
                 _s("s2", "Today: should you pay off a 4% car loan early, or invest?"),
             ]),
             SpokenSegment("g2", "host_a", [
@@ -193,8 +193,8 @@ def test_id3_tags_and_chapters(rendered):
     tags = ID3(result.audio_path)
     assert tags.version[:2] == (2, 4)
     assert tags["TIT2"].text == ["Pay off the car loan or invest? ☕"]
-    assert tags["TPE1"].text == ["Reddit Listener"]
-    assert tags["TALB"].text == ["Reddit Listener"]
+    assert tags["TPE1"].text == ["Forum Listener"]
+    assert tags["TALB"].text == ["Forum Listener"]
     comments = tags.getall("COMM")
     assert len(comments) == 1 and comments[0].text == ["https://www.reddit.com/r/personalfinance/comments/pf1/"]
     assert str(tags["TDRC"].text[0]) == date.today().isoformat()
@@ -252,7 +252,7 @@ def test_vtt(rendered):
     for a, b in zip(cues, cues[1:]):
         assert a[1] < a[2] <= b[1]
     payload = dict((c[0], c[3]) for c in cues)
-    assert payload["s1"] == "<v Narrator>Welcome to Reddit Listener."
+    assert payload["s1"] == "<v Narrator>Welcome to Forum Listener."
     assert payload["s3"] == "<v Host A>u/index_ian says invest it."
     assert payload["s4"] == "<v Host B>Others said: pay it off — a guaranteed &lt;return&gt; &amp; peace of mind."
     assert payload["s6"] == "<v Host B>Ünïcödé wörks: café, naïve, Zoë, 東京."

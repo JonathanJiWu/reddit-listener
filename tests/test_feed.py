@@ -20,9 +20,9 @@ NS = {"itunes": ITUNES_NS, "podcast": PODCAST_NS, "atom": "http://www.w3.org/200
 
 
 def _channel(**overrides) -> FeedChannel:
-    values = dict(title="Reddit Listener", link="http://localhost:8000/",
+    values = dict(title="Forum Listener", link="http://localhost:8000/",
                   description="Digests of Reddit threads, read aloud.", language="en",
-                  author="Reddit Listener", image_url="http://localhost:8000/static/cover.png",
+                  author="Forum Listener", image_url="http://localhost:8000/static/cover.png",
                   self_url="http://localhost:8000/feed/abc123.xml")
     values.update(overrides)
     return FeedChannel(**values)
@@ -57,11 +57,11 @@ def test_feed_has_required_channel_elements():
     rss = _parse(xml)
     assert rss.tag == "rss" and rss.get("version") == "2.0"
     channel = rss.find("channel")
-    assert channel.findtext("title") == "Reddit Listener"
+    assert channel.findtext("title") == "Forum Listener"
     assert channel.findtext("link") == "http://localhost:8000/"
     assert channel.findtext("description") == "Digests of Reddit threads, read aloud."
     assert channel.findtext("language") == "en"
-    assert channel.findtext("itunes:author", namespaces=NS) == "Reddit Listener"
+    assert channel.findtext("itunes:author", namespaces=NS) == "Forum Listener"
     assert channel.findtext("itunes:explicit", namespaces=NS) == "false"
     assert channel.findtext("itunes:block", namespaces=NS) == "Yes"
     assert channel.find("itunes:image", NS).get("href") == "http://localhost:8000/static/cover.png"

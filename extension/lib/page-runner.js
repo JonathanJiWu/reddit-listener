@@ -2,7 +2,7 @@
  * Forum Listener: in-page capture runner.
  *
  * background.js injects this file, after lib/capture-core.js, into a reddit.com tab (the
- * extension's isolated world) and then calls RedditListenerPageRunner.start(jobId, options).
+ * extension's isolated world) and then calls ForumListenerPageRunner.start(jobId, options).
  * The capture runs here so every Reddit request is a same-origin fetch made with your
  * logged-in session. Progress and the finished bundle go back to the service worker over a
  * runtime port: the bundle as a JSON string in 1 Mi-character chunks, each acknowledged
@@ -10,7 +10,7 @@
  */
 (function () {
   "use strict";
-  if (globalThis.RedditListenerPageRunner) return;
+  if (globalThis.ForumListenerPageRunner) return;
 
   const CHUNK_CHARS = 1 << 20;
   const HEARTBEAT_MS = 15 * 1000;
@@ -20,7 +20,7 @@
   const REDDIT_PAGE_SELECTOR = "shreddit-app, shreddit-post, shreddit-comment, .thing.link, .thing.comment, #siteTable";
 
   function cancelledError() {
-    const Core = globalThis.RedditListenerCapture;
+    const Core = globalThis.ForumListenerCapture;
     return new Core.CaptureError(Core.CANCELLED_MESSAGE, "cancelled");
   }
 
@@ -73,7 +73,7 @@
   }
 
   function start(jobId, options) {
-    const Core = globalThis.RedditListenerCapture;
+    const Core = globalThis.ForumListenerCapture;
     const opts = options || {};
     const port = chrome.runtime.connect({ name: "capture-page:" + jobId });
     const controller = new AbortController();
@@ -186,5 +186,5 @@
     return true;
   }
 
-  globalThis.RedditListenerPageRunner = { start };
+  globalThis.ForumListenerPageRunner = { start };
 })();

@@ -243,7 +243,7 @@ class Store:
                 version = self._version()  # another process may have upgraded it meanwhile
                 if version > SCHEMA_VERSION:
                     raise SchemaError(
-                        f"{self.db_path} was last used by a newer version of Reddit Listener (database "
+                        f"{self.db_path} was last used by a newer version of Forum Listener (database "
                         f"version {version}; this version reads up to {SCHEMA_VERSION}). Update Reddit "
                         "Listener, or set LISTENER_DATA_DIR to a different folder.")
                 for n in steps:

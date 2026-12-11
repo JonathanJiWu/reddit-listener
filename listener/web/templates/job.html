@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ job.kind|job_label }} · Reddit Listener{% endblock %}
+{% block title %}{{ job.kind|job_label }} · Forum Listener{% endblock %}
 {% block main_class %}narrow{% endblock %}
 {% block content %}
 <section id="job" data-job="{{ job.id }}" data-events="/jobs/{{ job.id }}/events" data-status="{{ job.status }}"

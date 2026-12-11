@@ -1,5 +1,5 @@
 /*
- * Reddit Listener for Android: the capture runner of the in-app browser.
+ * Forum Listener for Android: the capture runner of the in-app browser.
  *
  * The app's WebView loads extension/lib/capture-core.js (copied into the APK at build time) and
  * this file into the reddit.com page you are reading, inside a private scope (see
@@ -7,7 +7,7 @@
  * so every Reddit request is a same-origin fetch with your own session, exactly as in the
  * extension.
  *
- * Messages go to the app through the `RedditListenerBridge` object that the app injects into
+ * Messages go to the app through the `ForumListenerBridge` object that the app injects into
  * reddit.com pages (androidx.webkit WebMessageListener), as JSON strings that carry the capture's
  * id: progress, heartbeats, then the bundle as chunks the app acknowledges one at a time (so a
  * bundle of tens of MB never sits in one message), or an error. The app sends back
@@ -17,11 +17,11 @@
   "use strict";
   const api = factory();
   if (typeof module === "object" && module && module.exports) module.exports = api;
-  else root.RedditListenerAndroid = api;
+  else root.ForumListenerAndroid = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  const CLIENT_NAME = "reddit-listener-android";
+  const CLIENT_NAME = "forum-listener-android";
   const CHUNK_CHARS = 512 * 1024;
   const HEARTBEAT_MS = 15 * 1000;
   const VISIBLE_WAIT_MS = 5000;

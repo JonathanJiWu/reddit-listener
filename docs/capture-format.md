@@ -2,11 +2,11 @@
 
 This is the contract between the **capture extension** (`extension/`), which runs in your logged-in browser, and the **Listener app** (`listener/`), which runs on your machine. The app never contacts Reddit itself. The extension captures a thread from a reddit.com page and uploads it to the app as a *capture bundle*.
 
-## 1. Capture bundle (`reddit-listener.capture.v1`)
+## 1. Capture bundle (`forum-listener.capture.v1`)
 
 ```jsonc
 {
-  "format": "reddit-listener.capture.v1",
+  "format": "forum-listener.capture.v1",
   "source": "browser_extension",            // or "file_import", "fixture"
   "captured_at": "2026-12-02T19:30:00Z",    // ISO-8601 UTC
   "url": "https://www.reddit.com/r/sub/comments/abc123/slug/",   // canonical thread URL after redirects
@@ -26,9 +26,11 @@ This is the contract between the **capture extension** (`extension/`), which run
     "elapsed_ms": 18000,
     "errors": ["morechildren failed for 3 ids: HTTP 500"]
   },
-  "client": { "name": "reddit-listener-extension", "version": "0.1.0", "mode": "full" }   // mode: full | visible
+  "client": { "name": "forum-listener-extension", "version": "0.1.0", "mode": "full" }   // mode: full | visible
 }
 ```
+
+Captures saved before the product was renamed say `"format": "reddit-listener.capture.v1"`. The app reads them the same way.
 
 ### `listings`
 
@@ -81,7 +83,7 @@ The device token is shown on the app's **Settings** page. The extension stores i
 
 | Method & path | Auth | Purpose |
 |---|---|---|
-| `GET /api/ping` | none | `{"app": "reddit-listener", "version": "0.1.0"}`. Used to check that the backend URL is right. |
+| `GET /api/ping` | none | `{"app": "forum-listener", "version": "0.1.0"}`. Used to check that the backend URL is right. |
 | `GET /api/whoami` | `Authorization: Bearer <device token>` | `200 {"ok": true}` or `401`. Used to check the token. |
 | `POST /api/captures` | `Authorization: Bearer <device token>`, `Content-Type: application/json` | The body is a capture bundle (up to 64 MB). Returns `201 {"snapshot_id", "thread_id", "title", "comment_count", "preflight_url"}`. `preflight_url` is absolute. |
 
@@ -93,15 +95,15 @@ The extension injects `bridge.js` into the Listener app's pages. By default the 
 
 ```js
 // page → extension
-window.postMessage({ source: "reddit-listener-app", type: "ping", requestId }, location.origin)
-window.postMessage({ source: "reddit-listener-app", type: "capture", requestId, url,
+window.postMessage({ source: "forum-listener-app", type: "ping", requestId }, location.origin)
+window.postMessage({ source: "forum-listener-app", type: "capture", requestId, url,
                      options: { maxComments: 2000 } }, location.origin)   // mode: "full" | "visible" is optional
 
 // extension → page
-{ source: "reddit-listener-extension", type: "pong", requestId, version, configured, backendMatches }
-{ source: "reddit-listener-extension", type: "capture-progress", requestId,
+{ source: "forum-listener-extension", type: "pong", requestId, version, configured, backendMatches }
+{ source: "forum-listener-extension", type: "capture-progress", requestId,
   phase: "opening" | "fetching" | "expanding" | "uploading", comments, requests, message }
-{ source: "reddit-listener-extension", type: "capture-result", requestId,
+{ source: "forum-listener-extension", type: "capture-result", requestId,
   ok: true, snapshotId, preflightUrl }        // or { ok: false, error, code? }
 ```
 
@@ -109,6 +111,6 @@ Without `options.mode`, the extension's own Mode setting applies. The app asks f
 
 Rules:
 
-- **Bridge input.** The bridge accepts only messages where `event.source === window`, `event.origin === location.origin` and `data.source === "reddit-listener-app"`.
+- **Bridge input.** The bridge accepts only messages where `event.source === window`, `event.origin === location.origin` and `data.source === "forum-listener-app"`.
 - **Capture requests.** The bridge forwards a capture request only if the page's origin matches the backend URL configured in the extension (`backendMatches`). The capture always uploads to that configured backend.
 - **Where capture runs.** The background script opens the thread in a **background tab** (`active: false`), or reuses a tab already showing that thread. It waits for the tab to load, then reads the final `tab.url`, which resolves `/s/` share links and `redd.it` short links. It runs the capture in that tab and closes the tab afterwards if it opened it.

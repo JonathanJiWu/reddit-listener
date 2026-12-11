@@ -423,7 +423,7 @@ def pairing_link(server: str, code: str) -> str:
     """What the pairing QR code holds; the Android app opens it (and so does its scanner)."""
     from urllib.parse import urlencode
 
-    return "redditlistener://pair?" + urlencode({"server": server, "code": code})
+    return "forumlistener://pair?" + urlencode({"server": server, "code": code})
 
 
 def qr_svg(text: str, title: str) -> Markup:

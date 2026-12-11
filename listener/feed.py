@@ -26,7 +26,7 @@ class FeedChannel:
     link: str
     description: str
     language: str = "en"
-    author: str = "Reddit Listener"
+    author: str = "Forum Listener"
     image_url: str | None = None   # square artwork, 1400-3000 px for most apps
     self_url: str | None = None    # the feed's own URL (atom:link rel="self")
     explicit: bool = False
@@ -98,7 +98,7 @@ def build_rss(channel: FeedChannel, items: Iterable[FeedItem]) -> str:
     add(_element("link", channel.link))
     add(_element("description", channel.description))
     add(_element("language", channel.language))
-    add(_element("generator", "Reddit Listener"))
+    add(_element("generator", "Forum Listener"))
     if items:
         add(_element("lastBuildDate", _rfc2822(max(_aware(item.pub_date) for item in items))))
     if channel.self_url:

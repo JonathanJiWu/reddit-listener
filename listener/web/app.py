@@ -111,7 +111,7 @@ def create_app(settings: Settings | None = None, *, store: Store | None = None, 
         finally:
             worker.stop()
 
-    app = FastAPI(title="Reddit Listener", version=__version__, lifespan=lifespan, docs_url=None, redoc_url=None,
+    app = FastAPI(title="Forum Listener", version=__version__, lifespan=lifespan, docs_url=None, redoc_url=None,
                   openapi_url=None)
     env = jinja2.Environment(loader=jinja2.FileSystemLoader(HERE / "templates"),
                              autoescape=jinja2.select_autoescape(["html", "xml"]), trim_blocks=True,
@@ -727,7 +727,7 @@ async def settings_pair(request: Request):
     code = services.create_pairing_code(ctx.store)
     link = pairing_link(base, code["code"])
     response = page(request, "pair.html", code=code["code"], expires_at=code["expires_at"], ttl_s=code["ttl_s"],
-                    server_url=base, qr=qr_svg(link, "Pairing code for the Reddit Listener app"),
+                    server_url=base, qr=qr_svg(link, "Pairing code for the Forum Listener app"),
                     phone_cannot_reach=phone_cannot_reach(base), lan_addresses=lan_addresses(),
                     started_at=iso(), port=urlsplit(base).port or (443 if base.startswith("https") else 80))
     response.headers["Cache-Control"] = "no-store"
@@ -828,7 +828,7 @@ def feed(request: Request, token: str):
             duration_s=ep["duration_s"], link=f"{base}/digests/{ep['digest_id']}/listen?episode={ep['id']}",
             chapters_url=f"{prefix}/chapters/{ep['id']}.json" if ep.get("chapters_path") else None,
             transcript_url=f"{prefix}/transcripts/{ep['id']}.vtt" if ep.get("vtt_path") else None))
-    channel = FeedChannel(title="Reddit Listener",
+    channel = FeedChannel(title="Forum Listener",
                           link=f"{base}/",
                           description="Private audio digests of Reddit discussions, made by your own Reddit "
                                       "Listener. Each episode is an automatic summary; check the original "
@@ -874,7 +874,7 @@ def _require_device(request: Request) -> None:
 
 @router.get("/api/ping")
 def api_ping():
-    return {"app": "reddit-listener", "version": __version__}
+    return {"app": "forum-listener", "version": __version__}
 
 
 @router.get("/api/whoami")
@@ -918,7 +918,7 @@ def healthz(request: Request):
 @router.get("/manifest.webmanifest")
 def manifest():
     return JSONResponse({
-        "name": "Reddit Listener", "short_name": "Listener", "start_url": "/", "scope": "/",
+        "name": "Forum Listener", "short_name": "Listener", "start_url": "/", "scope": "/",
         "display": "standalone", "background_color": "#f7f7f4", "theme_color": "#1f5f5b",
         "description": "Turn Reddit threads into attributed digests you can read or listen to.",
         "icons": [{"src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},

@@ -209,6 +209,13 @@ def test_normalize_orphans_and_bad_input(small_bundle):
     assert coerce_bundle(raw)["source"] == "file_import"
 
 
+def test_captures_saved_under_the_old_name_still_load(small_bundle):
+    old = dict(copy.deepcopy(small_bundle), format="reddit-listener.capture.v1")
+    assert coerce_bundle(old)["post_id"] == small_bundle["post_id"]
+    with pytest.raises(CaptureError, match="Unsupported capture format"):
+        coerce_bundle(dict(copy.deepcopy(small_bundle), format="someone-else.capture.v1"))
+
+
 def test_fixture_bundle_roundtrip_is_deterministic(small_thread_text):
     a = normalize_bundle(fixture_bundle(small_thread_text, default_post_id="pf1"))
     b = normalize_bundle(fixture_bundle(small_thread_text, default_post_id="pf1"))

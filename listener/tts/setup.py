@@ -25,7 +25,7 @@ QUALITIES = {
     "high": "kokoro-v1.0.onnx",            # ~310 MB, full precision
 }
 QUALITY_OF = {file: quality for quality, file in QUALITIES.items()}
-USER_AGENT = "reddit-listener-tts-setup/1"
+USER_AGENT = "forum-listener-tts-setup/1"
 _CHUNK = 1 << 20
 
 Progress = Callable[[int, int, str], None]  # (bytes done, bytes total or 0, file name)

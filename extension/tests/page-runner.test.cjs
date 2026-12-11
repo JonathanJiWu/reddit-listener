@@ -115,7 +115,7 @@ function runInPage({ handler, options, document, pageUrl, onMessage }) {
     console,
   });
   for (const { file, code } of SOURCES) vm.runInContext(code, context, { filename: file });
-  context.RedditListenerPageRunner.start("job-1", Object.assign({ requestedUrl: url.href, version: "0.1.0" }, options));
+  context.ForumListenerPageRunner.start("job-1", Object.assign({ requestedUrl: url.href, version: "0.1.0" }, options));
 
   return {
     reddit,

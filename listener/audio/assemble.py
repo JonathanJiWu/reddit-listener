@@ -329,7 +329,7 @@ def render_episode(spec: EpisodeSpec, out_dir: Path, *, engine: TTSEngine, cache
             log.warning("loudnorm would not run in linear mode; applied a plain gain instead")
         write_id3(tmp_mp3, title=spec.title, artist=spec.artist, album=spec.album,
                   comment=spec.comment or spec.description, chapters=chapters, duration_s=duration,
-                  encoder=f"Reddit Listener ({engine.name})")
+                  encoder=f"Forum Listener ({engine.name})")
         os.replace(tmp_mp3, mp3_path)
     finally:
         for tmp in (tmp_wav, tmp_mp3):

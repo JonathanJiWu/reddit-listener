@@ -2,13 +2,13 @@
  * Forum Listener extension: settings and Listener-app address helpers.
  *
  * Shared by background.js (importScripts), popup.js (<script>) and the Node tests (require).
- * Loaded as a classic script it defines `RedditListenerSettings`; under CommonJS it exports it.
+ * Loaded as a classic script it defines `ForumListenerSettings`; under CommonJS it exports it.
  */
 (function (root, factory) {
   "use strict";
   const api = factory();
   if (typeof module === "object" && module && module.exports) module.exports = api;
-  else root.RedditListenerSettings = api;
+  else root.ForumListenerSettings = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 

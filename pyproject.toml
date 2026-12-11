@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "reddit-listener"
+name = "forum-listener"
 version = "0.1.0"
 description = "Turn a Reddit thread into an organized, attributed digest and a podcast-style audio episode."
 readme = "README.md"

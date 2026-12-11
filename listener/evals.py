@@ -215,7 +215,7 @@ class EvalReport:
         return data
 
     def to_json(self) -> dict[str, Any]:
-        return {"format": "reddit-listener.eval.v1", "engine": self.engine, "length": self.length,
+        return {"format": "forum-listener.eval.v1", "engine": self.engine, "length": self.length,
                 "created_at": self.created_at, "passed": self.passed, "gate_failures": self.gate_failures(),
                 "aggregate": self.aggregate(), "cases": {c.name: c.to_json() for c in self.cases}}
 

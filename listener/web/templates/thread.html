@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "macros.html" import digest_card %}
-{% block title %}{{ thread.title }} · Reddit Listener{% endblock %}
+{% block title %}{{ thread.title }} · Forum Listener{% endblock %}
 {% block content %}
 <header class="digest-head">
   <p class="meta">r/{{ thread.subreddit }} · posted {{ thread.created_utc|date }}{% if thread.author %} by u/{{ thread.author }}{% endif %}</p>

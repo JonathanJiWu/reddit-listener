@@ -83,7 +83,7 @@ def test_a_database_from_before_versions_were_recorded_is_upgraded(tmp_path):
 def test_a_database_from_a_newer_version_is_refused(tmp_path):
     path = _filled(tmp_path)
     _sql(path, f"PRAGMA user_version = {SCHEMA_VERSION + 1}")
-    with pytest.raises(SchemaError, match="newer version of Reddit Listener"):
+    with pytest.raises(SchemaError, match="newer version of Forum Listener"):
         Store(path)
     assert _version(path) == SCHEMA_VERSION + 1
     assert _sql(path, "SELECT id FROM threads") == [("t1",)]

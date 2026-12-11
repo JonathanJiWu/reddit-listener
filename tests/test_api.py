@@ -134,7 +134,7 @@ def test_contract_shape_checker():
 # ------------------------------------------------------------------ pairing
 def test_info_needs_no_token_and_everything_else_does(client):
     info = client.get("/api/v1/info").json()
-    assert info["app"] == "reddit-listener" and info["api"] == 1 and info["pairing_open"] is False
+    assert info["app"] == "forum-listener" and info["api"] == 1 and info["pairing_open"] is False
     contract("info", info)
     res = client.get("/api/v1/library")
     assert res.status_code == 401 and res.headers["www-authenticate"] == "Bearer"

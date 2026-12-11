@@ -1,6 +1,6 @@
 # Forum Listener (browser extension)
 
-Forum Listener is the browser half of Listener. It captures a thread **in your own logged-in browser** and uploads it to the Listener app you run yourself. It supports Reddit for now; other forums may follow. Reddit no longer serves its JSON to unauthenticated clients, so the app never contacts Reddit itself: this extension fetches the thread from a reddit.com page, with your session, and hands the raw JSON to the app.
+This extension is the browser half of Forum Listener. It captures a thread **in your own logged-in browser** and uploads it to the Forum Listener app you run yourself (the Listener app, below). It supports Reddit for now; other forums may follow. Reddit no longer serves its JSON to unauthenticated clients, so the app never contacts Reddit itself: this extension fetches the thread from a reddit.com page, with your session, and hands the raw JSON to the app.
 
 The contract with the app is [`docs/capture-format.md`](../docs/capture-format.md): the bundle format, the app endpoints and the page ↔ extension bridge.
 

@@ -103,7 +103,7 @@ def test_a_database_from_a_newer_version_is_refused(cli, capsys):
     capsys.readouterr()
     assert main(["token"]) == 1
     captured = capsys.readouterr()
-    assert "newer version of Reddit Listener" in captured.err and "Extension token" not in captured.out
+    assert "newer version of Forum Listener" in captured.err and "Extension token" not in captured.out
 
 
 def test_tts_commands(cli, capsys, tmp_path):

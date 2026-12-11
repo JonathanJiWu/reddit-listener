@@ -44,7 +44,7 @@ function capture(html, pageUrl, extra) {
 test("visible mode (new Reddit): one synthetic listing in Reddit's shape, mode visible, no more_children", () => {
   const bundle = capture(NEW_REDDIT, PAGE_URL, { maxComments: 500 });
   assert.deepEqual(Object.keys(bundle), BUNDLE_KEYS);
-  assert.equal(bundle.format, "reddit-listener.capture.v1");
+  assert.equal(bundle.format, "forum-listener.capture.v1");
   assert.equal(bundle.source, "browser_extension");
   assert.equal(bundle.captured_at, "2026-12-02T19:30:00Z");
   assert.equal(bundle.url, PAGE_URL);
@@ -55,7 +55,7 @@ test("visible mode (new Reddit): one synthetic listing in Reddit's shape, mode v
   assert.deepEqual(bundle.more_children, []);
   assert.deepEqual(bundle.unexpanded, []);
   assert.deepEqual(bundle.stats, { requests: 0, budget_hit: false, max_comments: 500, elapsed_ms: 0, errors: [] });
-  assert.deepEqual(bundle.client, { name: "reddit-listener-extension", version: "0.1.0", mode: "visible" });
+  assert.deepEqual(bundle.client, { name: "forum-listener-extension", version: "0.1.0", mode: "visible" });
 
   assert.equal(bundle.listings.length, 1);
   const [postListing, commentListing] = bundle.listings[0];

@@ -56,7 +56,7 @@ def cmd_serve(args: argparse.Namespace, settings: Settings) -> int:
         _err(f"Warning: listening on {args.host} without LISTENER_UI_PASSWORD, so anyone who can reach this "
              "machine can use the app. Set a password, or keep the default host (127.0.0.1).")
     shown = "localhost" if args.host in ("127.0.0.1", "::1") else args.host
-    print(f"Reddit Listener {__version__}: http://{shown}:{args.port}  (data in {settings.data_dir})")
+    print(f"Forum Listener {__version__}: http://{shown}:{args.port}  (data in {settings.data_dir})")
     uvicorn.run(create_app(settings), host=args.host, port=args.port, log_level=args.log_level)
     return 0
 
@@ -297,7 +297,7 @@ def cmd_tts_test(args: argparse.Namespace, settings: Settings) -> int:
     from listener.tts.base import TTSError
 
     engine = get_engine(args.engine or settings.tts, settings.models_dir)
-    text = args.text or "This is Reddit Listener. If you can hear this clearly, the voice is working."
+    text = args.text or "This is Forum Listener. If you can hear this clearly, the voice is working."
     try:
         # An explicit --voice must exist; the configured voice is used only if this engine has it.
         voice = engine.check_voice(args.voice or (settings.voice if settings.voice in engine.voices() else None))
@@ -324,7 +324,7 @@ def cmd_doctor(args: argparse.Namespace, settings: Settings) -> int:
         mark = {True: "ok ", False: "!! ", None: " - "}[ok]
         print(f"{mark} {label:<16} {detail}")
 
-    row(True, "version", f"reddit-listener {__version__}, Python {platform.python_version()}")
+    row(True, "version", f"forum-listener {__version__}, Python {platform.python_version()}")
     try:
         settings.ensure_dirs()
         probe = settings.data_dir / ".write-test"

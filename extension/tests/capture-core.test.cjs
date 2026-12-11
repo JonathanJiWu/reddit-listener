@@ -38,7 +38,7 @@ test("initial fetch: one request to the spec's endpoint; the raw response is lis
   assert.deepEqual(bundle.listings, [body]);
   assert.deepEqual(bundle.more_children, []);
   assert.deepEqual(bundle.unexpanded, []);
-  assert.equal(bundle.format, "reddit-listener.capture.v1");
+  assert.equal(bundle.format, "forum-listener.capture.v1");
   assert.equal(bundle.source, "browser_extension");
   assert.equal(bundle.captured_at, new Date(startedAt).toISOString().replace(/\.\d{3}Z$/, "Z"));
   assert.match(bundle.captured_at, /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/);
@@ -48,7 +48,7 @@ test("initial fetch: one request to the spec's endpoint; the raw response is lis
   assert.equal(bundle.focus_comment_id, null);
   assert.equal(bundle.sort, "confidence");
   assert.deepEqual(bundle.stats, { requests: 1, budget_hit: false, max_comments: 2000, elapsed_ms: 50, errors: [] });
-  assert.deepEqual(bundle.client, { name: "reddit-listener-extension", version: "0.1.0", mode: "full" });
+  assert.deepEqual(bundle.client, { name: "forum-listener-extension", version: "0.1.0", mode: "full" });
   assert.deepEqual(Core.summarizeBundle(bundle), {
     postId: "abc123",
     comments: 3,
@@ -467,10 +467,10 @@ test("progress: phases and running counts", async () => {
 
 test("captures can be labelled as coming from the Android app (and only known clients are accepted)", async () => {
   const body = F.thread([F.comment("c1")]);
-  const android = await capture(server(body), { clientName: "reddit-listener-android", version: "1.0.0" });
+  const android = await capture(server(body), { clientName: "forum-listener-android", version: "1.0.0" });
   assert.equal(android.source, "android_app");
-  assert.deepEqual(android.client, { name: "reddit-listener-android", version: "1.0.0", mode: "full" });
+  assert.deepEqual(android.client, { name: "forum-listener-android", version: "1.0.0", mode: "full" });
   const unknown = await capture(server(body), { clientName: "something-else" });
   assert.equal(unknown.source, "browser_extension");
-  assert.equal(unknown.client.name, "reddit-listener-extension");
+  assert.equal(unknown.client.name, "forum-listener-extension");
 });

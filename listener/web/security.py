@@ -31,9 +31,9 @@ class PasswordMiddleware:
         if self._authorized(scope):
             await self.app(scope, receive, send)
             return
-        body = b"Reddit Listener needs a password. Use the one in LISTENER_UI_PASSWORD."
+        body = b"Forum Listener needs a password. Use the one in LISTENER_UI_PASSWORD."
         await send({"type": "http.response.start", "status": 401, "headers": [
-            (b"www-authenticate", b'Basic realm="Reddit Listener", charset="UTF-8"'),
+            (b"www-authenticate", b'Basic realm="Forum Listener", charset="UTF-8"'),
             (b"content-type", b"text/plain; charset=utf-8"),
             (b"content-length", str(len(body)).encode()),
         ]})
@@ -60,6 +60,7 @@ def _exempt(path: str) -> bool:
 
 def csrf_token(secret: str) -> str:
     """A per-installation token that every form and fetch call sends back."""
+    # The label is fixed. It keeps the product's old name so that open pages keep working across the rename.
     return hmac.new(secret.encode(), b"reddit-listener-csrf-v1", hashlib.sha256).hexdigest()[:40]
 
 

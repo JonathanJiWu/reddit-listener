@@ -19,7 +19,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  const HOST_ID = "reddit-listener-digest";
+  const HOST_ID = "forum-listener-digest";
   const CHECK_EVERY_MS = 800;
   const RESET_AFTER_MS = 6000;
 
@@ -220,11 +220,11 @@
    * true in Firefox and the button would never show.
    */
   function install(win) {
-    if (win.RedditListenerOnPage) return;
-    const Core = win.RedditListenerCapture;
+    if (win.ForumListenerOnPage) return;
+    const Core = win.ForumListenerCapture;
     const runtime = win.chrome && win.chrome.runtime;
     if (!Core || !runtime || !runtime.id || win.top !== (win.window || win)) return;
-    win.RedditListenerOnPage = true;
+    win.ForumListenerOnPage = true;
 
     let controller = null;
     const handlers = {

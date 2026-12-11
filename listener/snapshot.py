@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-SNAPSHOT_FORMAT = "reddit-listener.snapshot.v1"
+SNAPSHOT_FORMAT = "forum-listener.snapshot.v1"
 CommentState = Literal["ok", "deleted", "removed"]
 
 

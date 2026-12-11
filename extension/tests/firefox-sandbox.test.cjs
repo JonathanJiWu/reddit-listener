@@ -78,18 +78,18 @@ test("bridge.js in a Firefox sandbox listens on the page's window and answers it
   };
   runInFirefoxSandbox("bridge.js", win, { chrome: { runtime } });
 
-  assert.ok(Object.prototype.hasOwnProperty.call(win, "__redditListenerBridge"), "installed on the window");
+  assert.ok(Object.prototype.hasOwnProperty.call(win, "__forumListenerBridge"), "installed on the window");
   assert.equal((listeners.message || []).length, 1);
 
   // The page posts from its window; the event's source is that window, not the sandbox.
-  const data = { source: "reddit-listener-app", type: "ping", requestId: "r1" };
+  const data = { source: "forum-listener-app", type: "ping", requestId: "r1" };
   listeners.message[0]({ source: win, origin: ORIGIN, data });
   await tick();
   await tick();
 
   assert.equal(posted.length, 1, "the ping was answered");
   assert.deepEqual(plain(posted[0]), {
-    data: { source: "reddit-listener-extension", type: "pong", requestId: "r1", version: "0.3.0", configured: true, backendMatches: true },
+    data: { source: "forum-listener-extension", type: "pong", requestId: "r1", version: "0.3.0", configured: true, backendMatches: true },
     targetOrigin: ORIGIN,
   });
 });
@@ -113,17 +113,17 @@ function onpageRuntime() {
 test("onpage.js in a Firefox sandbox treats the top window as the top frame", () => {
   const { win } = fakeWindow(THREAD);
   const runtime = onpageRuntime();
-  const { sandbox } = runInFirefoxSandbox("onpage.js", win, { chrome: { runtime }, RedditListenerCapture: Core });
+  const { sandbox } = runInFirefoxSandbox("onpage.js", win, { chrome: { runtime }, ForumListenerCapture: Core });
 
   assert.deepEqual(plain(runtime.asked), [{ type: "onpage-config" }], "it got past the top-frame check");
-  assert.equal(sandbox.RedditListenerOnPage, true);
+  assert.equal(sandbox.ForumListenerOnPage, true);
 });
 
 test("onpage.js in a Firefox sandbox stays out of frames", () => {
   const { win } = fakeWindow(THREAD);
   win.top = fakeWindow("https://www.reddit.com/").win;
   const runtime = onpageRuntime();
-  runInFirefoxSandbox("onpage.js", win, { chrome: { runtime }, RedditListenerCapture: Core });
+  runInFirefoxSandbox("onpage.js", win, { chrome: { runtime }, ForumListenerCapture: Core });
 
   assert.deepEqual(runtime.asked, []);
 });
@@ -132,17 +132,17 @@ test("onpage install() with Chrome's globals: the window is the global", () => {
   const OnPage = require("../onpage.js");
   const top = fakeWindow(THREAD).win;
   top.chrome = { runtime: onpageRuntime() };
-  top.RedditListenerCapture = Core;
+  top.ForumListenerCapture = Core;
   OnPage.install(top);
   assert.deepEqual(top.chrome.runtime.asked, [{ type: "onpage-config" }]);
-  assert.equal(top.RedditListenerOnPage, true);
+  assert.equal(top.ForumListenerOnPage, true);
   OnPage.install(top);
   assert.equal(top.chrome.runtime.asked.length, 1, "a second run does nothing");
 
   const framed = fakeWindow(THREAD).win;
   framed.top = top;
   framed.chrome = { runtime: onpageRuntime() };
-  framed.RedditListenerCapture = Core;
+  framed.ForumListenerCapture = Core;
   OnPage.install(framed);
   assert.deepEqual(framed.chrome.runtime.asked, [], "not in a frame");
 });

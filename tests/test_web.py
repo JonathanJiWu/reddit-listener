@@ -86,7 +86,7 @@ def _make_digest(client, app, snapshot_id: str, **fields) -> str:
 
 # ------------------------------------------------------------------ the API
 def test_api_ping_and_token(client, app):
-    assert client.get("/api/ping").json() == {"app": "reddit-listener", "version": "0.1.0"}
+    assert client.get("/api/ping").json() == {"app": "forum-listener", "version": "0.1.0"}
     assert client.get("/api/whoami").status_code == 401
     assert client.get("/api/whoami", headers={"Authorization": "Bearer nope"}).status_code == 401
     assert client.get("/api/whoami", headers=_device(app)).json() == {"ok": True}

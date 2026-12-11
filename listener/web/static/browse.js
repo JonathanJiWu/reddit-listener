@@ -11,7 +11,7 @@
   window.addEventListener("message", (event) => {
     if (event.source !== window || event.origin !== window.location.origin) return;
     const msg = event.data;
-    if (!msg || msg.source !== "reddit-listener-extension" || msg.type !== "pong" || msg.requestId !== requestId) return;
+    if (!msg || msg.source !== "forum-listener-extension" || msg.type !== "pong" || msg.requestId !== requestId) return;
     answered = true;
     if (!msg.configured) {
       status.textContent = "The extension is installed but not connected. Open its settings and paste the server " +
@@ -22,7 +22,7 @@
       status.textContent = "The extension is ready: open any thread on Reddit and press “Digest this thread”.";
     }
   });
-  window.postMessage({ source: "reddit-listener-app", type: "ping", requestId }, window.location.origin);
+  window.postMessage({ source: "forum-listener-app", type: "ping", requestId }, window.location.origin);
   setTimeout(() => {
     if (!answered) {
       status.textContent = "The capture extension isn't installed in this browser (Settings → Capture extension " +

@@ -43,8 +43,8 @@ class EpisodeSpec:
     speed: float = 1.0
     chime: bool = True  # short generated chime at the start, between chapters and at the end
     lexicon: dict[str, str] = field(default_factory=dict)  # extra pronunciations: term -> spoken form
-    artist: str = "Reddit Listener"
-    album: str = "Reddit Listener"
+    artist: str = "Forum Listener"
+    album: str = "Forum Listener"
     comment: str = ""  # e.g. the thread URL; written to the ID3 COMM frame
 
 

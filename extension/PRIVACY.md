@@ -4,7 +4,7 @@
 
 **In short:** the extension sends the threads you capture to one place, the Listener app at the address you set, which you run yourself. Nothing goes to the developer or to anyone else. There is no analytics, advertising or tracking.
 
-Forum Listener is the browser half of Listener, an app you run on your own computer that turns a forum thread into a digest and an audio episode. It supports Reddit for now. Forum Listener isn't affiliated with or endorsed by Reddit.
+The extension is the browser half of Forum Listener. The other half is the Listener app, which you run on your own computer and which turns a forum thread into a digest and an audio episode. Forum Listener supports Reddit for now. It isn't affiliated with or endorsed by Reddit.
 
 ## What the extension handles
 

@@ -111,5 +111,5 @@ jobs:
       - name: Keep the APK
         uses: actions/upload-artifact@v4
         with:
-          name: reddit-listener-debug-apk
+          name: forum-listener-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk

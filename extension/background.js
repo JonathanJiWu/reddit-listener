@@ -17,8 +17,8 @@
 "use strict";
 
 if (typeof importScripts === "function") importScripts("lib/settings.js", "lib/capture-core.js");
-const Settings = globalThis.RedditListenerSettings;
-const Core = globalThis.RedditListenerCapture;
+const Settings = globalThis.ForumListenerSettings;
+const Core = globalThis.ForumListenerCapture;
 
 const VERSION = chrome.runtime.getManifest().version;
 const CUSTOM_BRIDGE_ID = "listener-bridge-custom";
@@ -480,7 +480,7 @@ async function closeOpenedTab(job) {
 
 // Runs in the Reddit tab's isolated world, so it must not use anything from this file.
 function startPageRunner(jobId, options) {
-  return globalThis.RedditListenerPageRunner.start(jobId, options);
+  return globalThis.ForumListenerPageRunner.start(jobId, options);
 }
 
 const ERROR_PAGE_TEXT = "Reddit didn't load in the tab (the browser showed an error page).";
@@ -771,7 +771,7 @@ async function testConnection() {
   if (!ping.res.ok) {
     return { ok: false, message: base + " answered with HTTP " + ping.res.status + ". Is that the Listener app's address?" };
   }
-  if (!ping.json || ping.json.app !== "reddit-listener") {
+  if (!ping.json || ping.json.app !== "forum-listener") {
     return { ok: false, message: base + " answered, but it isn't the Listener app." };
   }
   const name = "the Listener app" + (typeof ping.json.version === "string" && ping.json.version ? " (version " + ping.json.version + ")" : "");

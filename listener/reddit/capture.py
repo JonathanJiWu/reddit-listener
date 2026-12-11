@@ -6,7 +6,9 @@ import json
 import zlib
 from typing import Any
 
-BUNDLE_FORMAT = "reddit-listener.capture.v1"
+BUNDLE_FORMAT = "forum-listener.capture.v1"
+# Captures saved before the product was renamed from Reddit Listener say this. They are read the same way.
+LEGACY_BUNDLE_FORMATS = ("reddit-listener.capture.v1",)
 MAX_BUNDLE_BYTES = 64 * 1024 * 1024
 MAX_INFLATED_BYTES = 256 * 1024 * 1024  # a gzip body is refused if it inflates past this
 
@@ -70,7 +72,7 @@ def coerce_bundle(obj: Any, *, source: str = "file_import") -> dict[str, Any]:
             "stats": {},
             "client": {"name": "file", "version": "0", "mode": "full"},
         }
-    if isinstance(obj, dict) and obj.get("format") == BUNDLE_FORMAT:
+    if isinstance(obj, dict) and obj.get("format") in (BUNDLE_FORMAT, *LEGACY_BUNDLE_FORMATS):
         listings = obj.get("listings")
         if not isinstance(listings, list) or not listings:
             raise CaptureError("The capture has no thread data (empty 'listings').")

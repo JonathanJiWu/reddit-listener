@@ -1,31 +1,31 @@
 /*
- * Reddit Listener capture core.
+ * Forum Listener capture core.
  *
  * Pure capture logic, shared by the extension and the Node tests:
  *   - Reddit URL parsing and endpoint URLs,
  *   - the sequential, paced request loop ("full" mode),
  *   - the DOM scraper ("visible" mode),
- *   - assembling the reddit-listener.capture.v1 bundle (see docs/capture-format.md).
+ *   - assembling the forum-listener.capture.v1 bundle (see docs/capture-format.md).
  *
  * Nothing here calls chrome.* APIs. The network, timers and clock are injected
  * (fetch, sleep, now), so the same code runs inside a reddit.com tab and under `node --test`.
- * Loaded as a classic script it defines `RedditListenerCapture`; under CommonJS it exports it.
+ * Loaded as a classic script it defines `ForumListenerCapture`; under CommonJS it exports it.
  */
 (function (root, factory) {
   "use strict";
   const api = factory();
   if (typeof module === "object" && module && module.exports) module.exports = api;
-  else root.RedditListenerCapture = api;
+  else root.ForumListenerCapture = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
 
-  const FORMAT = "reddit-listener.capture.v1";
+  const FORMAT = "forum-listener.capture.v1";
   const SOURCE = "browser_extension";
-  const CLIENT_NAME = "reddit-listener-extension";
+  const CLIENT_NAME = "forum-listener-extension";
   // The Android app runs this same file in its built-in browser and labels its captures.
   const CLIENTS = {
-    "reddit-listener-extension": "browser_extension",
-    "reddit-listener-android": "android_app",
+    "forum-listener-extension": "browser_extension",
+    "forum-listener-android": "android_app",
   };
   const DEFAULT_CLIENT_VERSION = "0.1.0";
 
@@ -439,10 +439,10 @@
    *   maxComments    number | null (unlimited), default 2000
    *   maxRequests    default 150;  delayMs default 1000 (min 500);  sort default "confidence"
    *   version        client version for the bundle
-   *   clientName     "reddit-listener-extension" (default) or "reddit-listener-android"
+   *   clientName     "forum-listener-extension" (default) or "forum-listener-android"
    *   onProgress({ phase, comments, requests, message })
    *   signal         AbortSignal to cancel
-   * Resolves with a reddit-listener.capture.v1 bundle. Rejects with a CaptureError on
+   * Resolves with a forum-listener.capture.v1 bundle. Rejects with a CaptureError on
    * 401/403 ("refused"), cancellation, or when the initial fetch fails.
    */
   async function captureThread(params) {

@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "RedditListener"
+rootProject.name = "ForumListener"
 include(":app")

@@ -306,7 +306,7 @@ def test_espeak_engine_with_fake_binary(fake_espeak, tmp_path):
 @pytest.mark.skipif(espeak_module.find_espeak() is None, reason="espeak-ng is not installed")
 def test_real_espeak():
     engine = EspeakEngine()
-    audio = engine.synthesize("Hello from Reddit Listener.", None, 1.0)
+    audio = engine.synthesize("Hello from Forum Listener.", None, 1.0)
     assert len(audio) > 0.5 * engine.sample_rate
     assert 0.01 < float(np.max(np.abs(audio))) <= 1.0
 

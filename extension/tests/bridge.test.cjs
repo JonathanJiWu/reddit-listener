@@ -91,7 +91,7 @@ function setup(status, origin) {
 const tick = () => new Promise((resolve) => setImmediate(resolve));
 
 function app(data) {
-  return Object.assign({ source: "reddit-listener-app" }, data);
+  return Object.assign({ source: "forum-listener-app" }, data);
 }
 
 test("readAppMessage: only this window, this origin and the app's source tag", () => {
@@ -106,7 +106,7 @@ test("readAppMessage: only this window, this origin and the app's source tag", (
   assert.equal(ok(app({ type: "ping", requestId: "r1" }), { origin: "http://localhost:3000" }), null, "another origin");
   assert.equal(ok(app({ type: "ping", requestId: "r1" }), { origin: "null" }), null);
   assert.equal(ok({ type: "ping", requestId: "r1" }), null, "no source tag");
-  assert.equal(ok({ source: "reddit-listener-extension", type: "pong", requestId: "r1" }), null, "the bridge's own replies");
+  assert.equal(ok({ source: "forum-listener-extension", type: "pong", requestId: "r1" }), null, "the bridge's own replies");
   assert.equal(ok(app({ type: "ping" })), null, "no requestId");
   assert.equal(ok(app({ type: "ping", requestId: "" })), null);
   assert.equal(ok(app({ type: "ping", requestId: { id: 1 } })), null);
@@ -150,7 +150,7 @@ test("ping gets a pong with version, configured and backendMatches, posted to th
   assert.equal(s.w.posted.length, 1);
   assert.equal(s.w.posted[0].targetOrigin, ORIGIN);
   assert.deepEqual(s.w.posted[0].data, {
-    source: "reddit-listener-extension",
+    source: "forum-listener-extension",
     type: "pong",
     requestId: "p1",
     version: "0.1.0",
@@ -182,7 +182,7 @@ test("capture is refused unless this page is the configured backend", async () =
   await tick();
   assert.equal(s.runtime.ports.length, 0, "nothing forwarded");
   assert.deepEqual(s.replies(), [
-    { source: "reddit-listener-extension", type: "capture-result", requestId: "c1", ok: false, error: Bridge.MESSAGES.notMatching(ORIGIN) },
+    { source: "forum-listener-extension", type: "capture-result", requestId: "c1", ok: false, error: Bridge.MESSAGES.notMatching(ORIGIN) },
   ]);
   assert.match(s.replies()[0].error, /http:\/\/localhost:8000/);
 });
@@ -202,7 +202,7 @@ test("a malformed capture request is answered with an error and never forwarded"
   await tick();
   assert.equal(s.runtime.pings, 0);
   assert.equal(s.runtime.ports.length, 0);
-  assert.deepEqual(s.replies(), [{ source: "reddit-listener-extension", type: "capture-result", requestId: "c1", ok: false, error: Bridge.MESSAGES.badMode }]);
+  assert.deepEqual(s.replies(), [{ source: "forum-listener-extension", type: "capture-result", requestId: "c1", ok: false, error: Bridge.MESSAGES.badMode }]);
 });
 
 test("capture is forwarded to the background; progress and the result are relayed with the requestId", async () => {
@@ -221,10 +221,10 @@ test("capture is forwarded to the background; progress and the result are relaye
   port.emit({ type: "progress", phase: "uploading", comments: 1, requests: 1, message: "late" }); // after the result: dropped
 
   assert.deepEqual(s.replies(), [
-    { source: "reddit-listener-extension", type: "capture-progress", requestId: "c1", phase: "expanding", comments: 120, requests: 3, message: "Loaded 120 comments…" },
-    { source: "reddit-listener-extension", type: "capture-progress", requestId: "c1", phase: "opening", comments: 0, requests: 0, message: "" },
+    { source: "forum-listener-extension", type: "capture-progress", requestId: "c1", phase: "expanding", comments: 120, requests: 3, message: "Loaded 120 comments…" },
+    { source: "forum-listener-extension", type: "capture-progress", requestId: "c1", phase: "opening", comments: 0, requests: 0, message: "" },
     {
-      source: "reddit-listener-extension",
+      source: "forum-listener-extension",
       type: "capture-result",
       requestId: "c1",
       ok: true,
@@ -242,7 +242,7 @@ test("a failed capture is relayed as ok: false with the background's message", a
   await tick();
   s.runtime.ports[0].emit({ type: "result", ok: false, error: "Reddit refused the request — are you logged in?" });
   assert.deepEqual(s.replies(), [
-    { source: "reddit-listener-extension", type: "capture-result", requestId: "c1", ok: false, error: "Reddit refused the request — are you logged in?" },
+    { source: "forum-listener-extension", type: "capture-result", requestId: "c1", ok: false, error: "Reddit refused the request — are you logged in?" },
   ]);
 });
 
@@ -252,7 +252,7 @@ test("a failure's code is relayed, so the app can offer a visible-mode capture a
   await tick();
   s.runtime.ports[0].emit({ type: "result", ok: false, error: "Reddit refused the request — are you logged in?", code: "refused" });
   assert.deepEqual(s.replies(), [
-    { source: "reddit-listener-extension", type: "capture-result", requestId: "c1", ok: false, error: "Reddit refused the request — are you logged in?", code: "refused" },
+    { source: "forum-listener-extension", type: "capture-result", requestId: "c1", ok: false, error: "Reddit refused the request — are you logged in?", code: "refused" },
   ]);
 });
 
@@ -261,14 +261,14 @@ test("if the extension goes away mid-capture the page gets an error instead of w
   s.send(app({ type: "capture", requestId: "c1", url: "https://www.reddit.com/comments/abc123" }));
   await tick();
   s.runtime.ports[0].drop();
-  assert.deepEqual(s.replies(), [{ source: "reddit-listener-extension", type: "capture-result", requestId: "c1", ok: false, error: Bridge.MESSAGES.stopped }]);
+  assert.deepEqual(s.replies(), [{ source: "forum-listener-extension", type: "capture-result", requestId: "c1", ok: false, error: Bridge.MESSAGES.stopped }]);
 });
 
 test("capture when the background can't be reached reports that the extension isn't responding", async () => {
   const s = setup(new Error("Extension context invalidated."));
   s.send(app({ type: "capture", requestId: "c1", url: "https://www.reddit.com/comments/abc123" }));
   await tick();
-  assert.deepEqual(s.replies(), [{ source: "reddit-listener-extension", type: "capture-result", requestId: "c1", ok: false, error: Bridge.MESSAGES.unavailable }]);
+  assert.deepEqual(s.replies(), [{ source: "forum-listener-extension", type: "capture-result", requestId: "c1", ok: false, error: Bridge.MESSAGES.unavailable }]);
 });
 
 test("the same requestId twice while it is running starts one capture", async () => {

@@ -1,8 +1,8 @@
-# Reddit Listener: Product & Technical Plan
+# Forum Listener: Product & Technical Plan
 
 *Draft v2 · 3 December 2026 · Status: implemented as a personal tool, with a web app and an Android app on one server; see [Implementation status](#implementation-status) at the end.*
 
-Reddit Listener turns a Reddit thread into an organized digest that says who argued what. You can read it, edit it, and listen to it as a podcast-style episode, in the web app or in the Android app. Both are complete clients of the same server.
+Forum Listener turns a Reddit thread into an organized digest that says who argued what. You can read it, edit it, and listen to it as a podcast-style episode, in the web app or in the Android app. Both are complete clients of the same server.
 
 *v2 adds the Android app, a built-in browser for finding threads on both platforms, and the API they share. See decisions 8 and 9 in §1, §2.5, §8.1, §9.7 and the new rows in §14.*
 
@@ -163,7 +163,7 @@ A design that fetches from a server without credentials won't work.
 - **When the page goes away:**
   - The runner sends a heartbeat. After 50 s of silence, or if the page's renderer crashes, the capture ends with a message and nothing half-captured is kept.
   - Loading another page ends the capture. Reddit rewriting the address of the same thread (it adds tracking parameters) doesn't.
-- **From other apps:** share a link from the Reddit app, or any app, to Reddit Listener.
+- **From other apps:** share a link from the Reddit app, or any app, to Forum Listener.
   - The app first asks the server whether it knows the thread.
   - A new thread opens in the built-in browser and is captured as soon as it has loaded.
   - A thread captured before shows its earlier captures and digests first, with the option to capture it again.
@@ -759,7 +759,7 @@ The interface is `synthesize(segment_text, voice, style) → audio + optional ti
 - **Comments are untrusted input** (§6.1). The analysis stages have no tools that can change anything.
 - **The RSS feed and audio URLs** are unguessable, can be revoked, and are kept out of podcast directories.
 - **Pairing a phone:**
-  - In the web app, Settings → Phones shows a one-time code, valid for 10 minutes, and a QR code. The QR code holds `redditlistener://pair?server=…&code=…`.
+  - In the web app, Settings → Phones shows a one-time code, valid for 10 minutes, and a QR code. The QR code holds `forumlistener://pair?server=…&code=…`.
   - The phone scans it, opens the link, or takes the address and code typed in.
   - Each phone gets its own token. The server stores only a hash of it.
   - A phone can be removed from either client. Its next request gets `401`, and the app unpairs and says why.
@@ -828,7 +828,7 @@ These figures are only rough. Phase 0 replaces them with measured numbers from t
 | **3. Podcast polish** | Private RSS feed. Two-host mode: every host line that carries content must cite sources, and banter is capped. Voice choice and pronunciation dictionary; intro and outro; queue and playlists; PWA share target; Safari extension. | Episodes feel like a show, and two-host mode passes the same faithfulness bar | 2–3 weeks |
 | **3b. Two platforms** | API v1 with phone pairing; listening positions synced through the server; the web Browse page and the extension's on-page button; the Android app: the built-in browser with capture, every screen of the web flow, background playback, downloads and notifications | Every row of §8.1 works on both clients; the flow tests pass against the shared fixtures | 3–4 weeks |
 | **4. Public (gated)** | Only with access Reddit has approved (an agreement or a Devvit rebuild): accounts, multiple users, quotas and billing, syncing Reddit deletions, abuse prevention, terms of service and privacy pages, a product rename | You have written permission from Reddit | n/a |
-| **5. More forums (later)** | Threads from forums other than Reddit. Each forum gets its own capture code and a `ThreadSource` adapter (§2.3) that emits the same raw format into the normalizer, so the pipeline, digest and audio stay as they are. Each forum's terms decide how its threads may be captured. The extension's name, Forum Listener, allows for this. | A second forum's threads pass the same golden-set gates as Reddit's | Per forum |
+| **5. More forums (later)** | Threads from forums other than Reddit. Each forum gets its own capture code and a `ThreadSource` adapter (§2.3) that emits the same raw format into the normalizer, so the pipeline, digest and audio stay as they are. Each forum's terms decide how its threads may be captured. The product's name, Forum Listener, allows for this. | A second forum's threads pass the same golden-set gates as Reddit's | Per forum |
 
 ---
 
@@ -970,7 +970,7 @@ These figures are only rough. Phase 0 replaces them with measured numbers from t
 | 2. Trust and editing | Done: sentence sources in the reading view and the synced transcript, inline editing with re-checks and versions, section regeneration, segment-level audio caching, length, focus, naming and coverage options, preflight estimates, coverage notes and incremental refresh ("what's new") |
 | 3. Podcast polish | Mostly done: the private RSS feed with chapters and transcripts, two-host mode (content lines must cite sources, banter is limited by the prompt), voice choice, a pronunciation lexicon, the intro and outro, and a PWA share target. Not done: playlists, and Safari packaging of the extension. |
 | 3b. Two platforms | Done: API v1 with phone pairing and per-device tokens; listening positions synced through the server; the web Browse page and the extension's "Digest this thread" button; the Android app with the built-in browser and capture, every screen of the web flow (home, browse, link check, preflight, progress, digest review and editing, library, player, settings), background playback with a sleep timer, downloads, job notifications and layouts for wide screens. Release 0.1.0 has a signed APK. Not done: a test on a physical phone (the flow tests run on the JVM), and iOS. |
-| 4. Public | Not started; it needs Reddit's permission (§2). The extension is ready for an unlisted store listing: renamed **Forum Listener**, with one manifest for Chrome, Edge and Firefox, store packages built by `extension/tools/package.cjs`, and a privacy policy (`extension/PRIVACY.md`). |
+| 4. Public | Not started; it needs Reddit's permission (§2). The extension is ready for an unlisted store listing, with one manifest for Chrome, Edge and Firefox, store packages built by `extension/tools/package.cjs`, and a privacy policy (`extension/PRIVACY.md`). |
 | 5. More forums | Not started. Reddit is the only source so far. |
 
 Changes from the plan that came out of building it:

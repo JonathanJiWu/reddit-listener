@@ -44,7 +44,7 @@ def test_golden_set_passes_the_gates(report):
 def test_outputs_are_written(report):
     out = report.out_dir
     summary = json.loads((out / "summary.json").read_text())
-    assert summary["format"] == "reddit-listener.eval.v1" and summary["passed"]
+    assert summary["format"] == "forum-listener.eval.v1" and summary["passed"]
     assert set(summary["cases"]) == set(golden_names())
     for name in ("aita_car", "small_smoke"):
         assert (out / f"{name}.digest.md").read_text().startswith("# ")

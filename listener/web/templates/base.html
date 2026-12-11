@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Reddit Listener{% endblock %}</title>
+  <title>{% block title %}Forum Listener{% endblock %}</title>
   <meta name="theme-color" content="#1f5f5b">
   <meta name="csrf-token" content="{{ csrf }}">
   <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
@@ -16,7 +16,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="inner">
-      <a class="brand" href="/"><img src="/static/icon.svg" alt="" width="28" height="28">Reddit Listener</a>
+      <a class="brand" href="/"><img src="/static/icon.svg" alt="" width="28" height="28">Forum Listener</a>
       <nav class="site-nav" aria-label="Main">
         <ul>
           <li><a href="/"{% if path == "/" %} aria-current="page"{% endif %}>Home</a></li>
@@ -37,7 +37,7 @@
     {% block content %}{% endblock %}
   </main>
   <footer class="site-footer">
-    <p>Reddit Listener {{ version }} · Digests are automatic summaries: check the original thread before relying on them.</p>
+    <p>Forum Listener {{ version }} · Digests are automatic summaries: check the original thread before relying on them.</p>
   </footer>
   {% block scripts %}{% endblock %}
 </body>

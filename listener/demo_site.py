@@ -25,7 +25,8 @@ from listener.config import Settings
 
 REPO_URL = "https://github.com/JonathanJiWu/reddit-listener"
 # Marks a folder this wrote, so a rebuild may empty it; any other folder with files in it is refused.
-MARKER = ".reddit-listener-demo"
+MARKER = ".forum-listener-demo"
+LEGACY_MARKERS = (".reddit-listener-demo",)  # written by builds made before the rename
 
 
 @dataclass(frozen=True)
@@ -260,7 +261,7 @@ def _prepare(out_dir: Path) -> None:
         if not out_dir.is_dir():
             raise DemoSiteError(f"{out_dir} is a file, not a folder.")
         entries = [p for p in out_dir.iterdir() if p.name != ".git"]
-        if entries and not (out_dir / MARKER).exists():
+        if entries and not any((out_dir / name).exists() for name in (MARKER, *LEGACY_MARKERS)):
             raise DemoSiteError(f"{out_dir} has files in it. Choose a new folder, or one an earlier demo build wrote.")
         for entry in entries:
             if entry.is_dir() and not entry.is_symlink():
@@ -346,7 +347,7 @@ def rewrite_page(text: str, key: str, target: str, targets: dict[str, str], repo
 DEMO_NOTE = """
   <div class="notice demo-note" role="note">
     <p><strong>This is a demo</strong> with made-up threads: read the digests and play the episodes. To capture
-      real threads and make your own, run Reddit Listener on your computer.
+      real threads and make your own, run Forum Listener on your computer.
       <a href="{repo}#quick-start">How to run it</a> · <a href="{repo}/releases/latest">Android app</a></p>
   </div>"""
 
@@ -367,7 +368,7 @@ DEMO_JS = """/* The read-only demo: what needs the server says so, instead of fa
 (() => {
   const HOW = "{repo}#quick-start";
   const MESSAGES = {
-    "": "This is a read-only demo, so this needs your own copy of Reddit Listener.",
+    "": "This is a read-only demo, so this needs your own copy of Forum Listener.",
     reddit: "The threads in this demo are made up, so there's no Reddit page to open.",
   };
   let toast = null;

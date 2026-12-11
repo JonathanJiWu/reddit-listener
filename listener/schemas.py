@@ -467,7 +467,7 @@ class CostInfo(BaseModel):
 
 
 class DigestDoc(BaseModel):
-    format: str = "reddit-listener.digest.v1"
+    format: str = "forum-listener.digest.v1"
     snapshot_id: str
     thread: ThreadMeta
     options: dict

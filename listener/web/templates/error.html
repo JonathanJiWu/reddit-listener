@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ status }} · Reddit Listener{% endblock %}
+{% block title %}{{ status }} · Forum Listener{% endblock %}
 {% block main_class %}narrow{% endblock %}
 {% block content %}
 <h1>{% if status == 404 %}Not found{% elif status == 403 %}Not allowed{% else %}Something went wrong{% endif %}</h1>

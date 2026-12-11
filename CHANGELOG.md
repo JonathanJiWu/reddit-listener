@@ -2,7 +2,7 @@
 
 ## 0.1.0 (December 2026)
 
-The first release: the web app, the capture extension and the Android app.
+The first release of Forum Listener: the web app, the capture extension and the Android app. It supports Reddit; other forums may follow.
 
 ### The web app
 
@@ -18,7 +18,6 @@ The first release: the web app, the capture extension and the Android app.
 
 ### The browser extension
 
-- It's called **Forum Listener**. It supports Reddit; other forums may follow.
 - One manifest works in Chrome and Edge 121+ and in Firefox 140+. `node extension/tools/package.cjs` builds the packages for the Chrome Web Store and addons.mozilla.org, and [extension/PRIVACY.md](extension/PRIVACY.md) is its privacy policy.
 - Captures wait out Reddit's blank browser-check page, and start again when Reddit reloads the thread's page or moves it to the thread's full address.
 

@@ -75,15 +75,21 @@ def test_prepare_empties_only_a_folder_it_wrote(tmp_path):
     demo_site._prepare(ours)
     assert [p.name for p in ours.iterdir()] == [".git"]
 
+    # A folder a build made before the rename (it has the old marker) is emptied too.
+    (ours / "old.html").write_text("old")
+    (ours / ".reddit-listener-demo").write_text("")
+    demo_site._prepare(ours)
+    assert [p.name for p in ours.iterdir()] == [".git"]
+
 
 @pytest.mark.skipif(not shutil.which("ffmpeg"), reason="needs ffmpeg")
 def test_build_demo_site(tmp_path):
     out = tmp_path / "site"
     site = build_demo_site(out, tts="tone", threads=(DemoThread("small_smoke", length="quick"),),
-                           base_path="/reddit-listener/")
+                           base_path="/forum-listener/")
     assert site.missing == [] and len(site.digests) == 1 and site.voices == ["tone"]
     assert (out / ".nojekyll").exists() and (out / demo_site.MARKER).exists()
-    assert '<base href="/reddit-listener/">' in (out / "404.html").read_text()
+    assert '<base href="/forum-listener/">' in (out / "404.html").read_text()
     digest = out / "digests" / site.digests[0]
     assert (digest / "index.html").exists() and (digest / "listen" / "index.html").exists()
     assert list((out / "media").glob("*.mp3"))
@@ -120,9 +126,9 @@ def test_demo_site_command(settings, monkeypatch, tmp_path, capsys):
         return DemoSite(out, digests=["dg_1", "dg_2"], voices=["kokoro"], pages=30, files=12, size=2_400_000)
 
     monkeypatch.setattr(demo_site, "build_demo_site", fake)
-    assert main(["demo-site", "site", "--base-path", "/reddit-listener/", "--tts", "tone", "--quiet"]) == 0
+    assert main(["demo-site", "site", "--base-path", "/forum-listener/", "--tts", "tone", "--quiet"]) == 0
     assert "Wrote 30 pages and 12 files (2.4 MB) to site: 2 digests, spoken with kokoro." in capsys.readouterr().out
-    assert calls["out"] == Path("site") and calls["base_path"] == "/reddit-listener/" and calls["tts"] == "tone"
+    assert calls["out"] == Path("site") and calls["base_path"] == "/forum-listener/" and calls["tts"] == "tone"
     assert calls["models_dir"] == settings.models_dir
 
     def refuse(out: Path, **kwargs):
