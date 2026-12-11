@@ -223,7 +223,7 @@ What the stores ask for:
 
 | Field | Answer |
 |---|---|
-| Privacy policy | `https://github.com/JonathanJiWu/reddit-listener/blob/main/extension/PRIVACY.md` |
+| Privacy policy | `https://github.com/JonathanJiWu/forum-listener/blob/main/extension/PRIVACY.md` |
 | Single purpose (Chrome) | Captures the forum thread you choose, in your logged-in browser, and sends it to the Listener app you run yourself. |
 | Permission reasons (Chrome) | The [permissions table](PRIVACY.md#permissions) in the privacy policy. |
 | Remote code (Chrome) | No: everything the extension runs is in the package. |
@@ -234,7 +234,7 @@ What the stores ask for:
 
 Notes for reviewers, since the extension does nothing on its own:
 
-> Forum Listener sends Reddit threads to the Listener app, which the user runs on their own computer. To try it: install Python 3.11+, then run `git clone https://github.com/JonathanJiWu/reddit-listener.git && cd reddit-listener && python3 -m venv .venv && . .venv/bin/activate && pip install -e . && listener serve`. Open http://localhost:8000/settings, click **Show the device token** and copy it into the extension's popup (Settings → Device token → Save → Test connection). Then, logged in to Reddit, open any thread and press **Capture this thread** in the popup. When it's done, **Open in Listener** shows the captured thread in the app. Logged out, Reddit refuses the requests and the extension says so. A read-only demo of the app: https://jonathanjiwu.github.io/reddit-listener/
+> Forum Listener sends Reddit threads to the Listener app, which the user runs on their own computer. To try it: install Python 3.11+, then run `git clone https://github.com/JonathanJiWu/forum-listener.git && cd forum-listener && python3 -m venv .venv && . .venv/bin/activate && pip install -e . && listener serve`. Open http://localhost:8000/settings, click **Show the device token** and copy it into the extension's popup (Settings → Device token → Save → Test connection). Then, logged in to Reddit, open any thread and press **Capture this thread** in the popup. When it's done, **Open in Listener** shows the captured thread in the app. Logged out, Reddit refuses the requests and the extension says so. A read-only demo of the app: https://jonathanjiwu.github.io/forum-listener/
 
 ## Development
 

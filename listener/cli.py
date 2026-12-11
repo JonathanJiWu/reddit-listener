@@ -482,7 +482,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("demo-site", help="build the read-only demo: static files, for GitHub Pages")
     p.add_argument("out", metavar="FOLDER", help="where to write it: a new folder, or one an earlier build wrote")
-    p.add_argument("--base-path", default="/", help="where it's served from, e.g. /reddit-listener/ (default /)")
+    p.add_argument("--base-path", default="/", help="where it's served from, e.g. /forum-listener/ (default /)")
     p.add_argument("--tts", default="auto", choices=["auto", "kokoro", "espeak", "tone"])
     p.add_argument("--voice-models", help="folder with the Kokoro files (default: the data folder's models)")
     p.add_argument("--golden", help="folder with the golden threads (default evals/golden)")

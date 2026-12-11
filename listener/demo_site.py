@@ -23,7 +23,7 @@ from urllib.parse import parse_qsl, urljoin, urlsplit
 
 from listener.config import Settings
 
-REPO_URL = "https://github.com/JonathanJiWu/reddit-listener"
+REPO_URL = "https://github.com/JonathanJiWu/forum-listener"
 # Marks a folder this wrote, so a rebuild may empty it; any other folder with files in it is refused.
 MARKER = ".forum-listener-demo"
 LEGACY_MARKERS = (".reddit-listener-demo",)  # written by builds made before the rename

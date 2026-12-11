@@ -6,11 +6,11 @@ You find a thread in the built-in browser, or paste or share a link. Forum Liste
 
 It's a personal tool. It runs on your machine, keeps everything in a local folder, and never contacts Reddit itself. See [docs/PLAN.md](docs/PLAN.md) for the design and the reasoning behind it.
 
-It supports Reddit for now; other forums may follow. Until its first release it was called Reddit Listener, and the repository still has that name.
+It supports Reddit for now; other forums may follow. Until its first release it was called Reddit Listener.
 
 **Try it:**
-- [The demo](https://jonathanjiwu.github.io/reddit-listener/) is a read-only copy of the web app with four made-up threads. You can read the digests and play the episodes. Capturing and making digests need your own copy (see the quick start).
-- [The Android app](https://github.com/JonathanJiWu/reddit-listener/releases/latest) is on the releases page.
+- [The demo](https://jonathanjiwu.github.io/forum-listener/) is a read-only copy of the web app with four made-up threads. You can read the digests and play the episodes. Capturing and making digests need your own copy (see the quick start).
+- [The Android app](https://github.com/JonathanJiWu/forum-listener/releases/latest) is on the releases page.
 
 ## How it works
 
@@ -42,7 +42,7 @@ There are two analysis engines:
 You need Python 3.11+ and [ffmpeg](https://ffmpeg.org/) (`apt install ffmpeg` or `brew install ffmpeg`).
 
 ```sh
-git clone https://github.com/JonathanJiWu/reddit-listener.git && cd reddit-listener
+git clone https://github.com/JonathanJiWu/forum-listener.git && cd forum-listener
 python3 -m venv .venv && . .venv/bin/activate
 pip install -e '.[kokoro]'
 listener tts setup            # downloads the free Kokoro voice model (about 200 MB, once)
@@ -79,7 +79,7 @@ The app does everything the web app does, against the same server:
 
 Digests, edits, favorite subreddits and listening positions are shared with the web app, so you can start on one and carry on with the other.
 
-**Get it.** Download `forum-listener-0.1.0.apk` from the [latest release](https://github.com/JonathanJiWu/reddit-listener/releases/latest) and open it on the phone. The first time, Android asks you to allow installs from your browser or file manager. It needs Android 8.0 or newer. The release notes give the file's SHA-256 checksum and the signing certificate's fingerprint, so you can check what you downloaded.
+**Get it.** Download `forum-listener-0.1.0.apk` from the [latest release](https://github.com/JonathanJiWu/forum-listener/releases/latest) and open it on the phone. The first time, Android asks you to allow installs from your browser or file manager. It needs Android 8.0 or newer. The release notes give the file's SHA-256 checksum and the signing certificate's fingerprint, so you can check what you downloaded.
 
 There are two other ways to get it: build it yourself (below), or download the `forum-listener-debug-apk` artifact from any CI run. The debug build installs as a separate app, next to the release.
 
@@ -203,7 +203,7 @@ The demo is made by `listener demo-site`, which needs the `dev` extra. It digest
 
 ```sh
 git worktree add ../gh-pages gh-pages
-listener demo-site ../gh-pages --base-path /reddit-listener/
+listener demo-site ../gh-pages --base-path /forum-listener/
 cd ../gh-pages && git add -A && git commit -m "Update the demo" && git push
 ```
 

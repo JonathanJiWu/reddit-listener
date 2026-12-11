@@ -50,8 +50,8 @@ The extension uses this data only to deliver the captures you start to your List
 
 ## Changes
 
-Changes to this policy are recorded in [this file's history](https://github.com/JonathanJiWu/reddit-listener/commits/main/extension/PRIVACY.md), and the date at the top changes with them.
+Changes to this policy are recorded in [this file's history](https://github.com/JonathanJiWu/forum-listener/commits/main/extension/PRIVACY.md), and the date at the top changes with them.
 
 ## Contact
 
-Questions or problems: [open an issue](https://github.com/JonathanJiWu/reddit-listener/issues).
+Questions or problems: [open an issue](https://github.com/JonathanJiWu/forum-listener/issues).
